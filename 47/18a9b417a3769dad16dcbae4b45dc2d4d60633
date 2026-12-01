@@ -1,0 +1,49 @@
+.agents/skills/docouture-docs-internals/reference/antora-extensions.md
+  s_a810b838c257a7::t_d80ef4b616464e 17
+code/packages/antora-extensions/lib/html-to-markdown.js
+  s_c406ee496e6fba::t_cef6d030be97f4 104-108
+code/packages/antora-extensions/lib/html-to-markdown.spec.js
+  s_c406ee496e6fba::t_3c0e76ed76ee6e 30-43
+code/packages/antora-extensions/lib/llms-txt.js
+  s_a810b838c257a7::t_f2d09494a50b90 24-39,57-60,83,85-99,101-102,105,109-124,128-139,169-174,176-179,181,184-185,188-189,191,199,202-203,206-221
+code/packages/antora-extensions/lib/llms-txt.spec.js
+  s_a810b838c257a7::t_792e483ab21fa4 24-34,37,47,49,67-80,90-91,97,101-102,236-365
+docs/src/modules/main/pages/reference-ai-first-approach.adoc
+  s_a810b838c257a7::t_0f03139690e5e1 13-16
+docs/src/modules/main/pages/reference-antora-descriptor-configuration.adoc
+  s_a810b838c257a7::t_153907023698b1 111-113
+docs/src/modules/main/pages/reference-integrations.adoc
+  s_a810b838c257a7::t_28e05583896794 90,92-98
+openspec/changes/fix-llms-txt-per-version/.openspec.yaml
+  s_a810b838c257a7::t_607e954af32837 1-2
+openspec/changes/fix-llms-txt-per-version/proposal.md
+  s_a810b838c257a7::t_89f164535b996a 1-34
+openspec/changes/fix-llms-txt-per-version/tasks.md
+  s_a810b838c257a7::t_288ec98ee07fbf 1-37
+skills/docouture-docs-internals/reference/antora-extensions.md
+  s_a810b838c257a7::t_0507038adc4200 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4718a9b417a3769dad16dcbae4b45dc2d4d60633",
+  "prompts": {},
+  "sessions": {
+    "s_a810b838c257a7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce321deeffeeOax7eExC6R6Cm",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    },
+    "s_c406ee496e6fba": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce63d4dcffeo0nXIM1EstlUpt",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

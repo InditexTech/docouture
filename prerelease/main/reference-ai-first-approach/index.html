@@ -843,9 +843,10 @@ again."</p>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Every build publishes <code>llms.txt</code> (a Markdown index) and <code>llms-full.txt</code> (a full
-aggregated Markdown dump) at the site root, the <a href="https://llmstxt.org">llms.txt
-convention</a> — so an agent can load the whole site&#8217;s content directly instead of
-scraping rendered HTML. Configuration (the <code>summary</code> blockquote, excluding specific
+Markdown dump) at the site root, the <a href="https://llmstxt.org">llms.txt
+convention</a> — so an agent can load the site&#8217;s latest content directly instead of
+scraping rendered HTML. Each published version also has its own pair under its URL
+prefix, for an agent that needs a specific release. Configuration (the <code>summary</code> blockquote, excluding specific
 pages) lives with the rest of this site&#8217;s build-time integrations, not here — see
 <a href="../reference-integrations/" class="xref page">Integrations</a>.</p>
 </div>

@@ -27,6 +27,20 @@ describe('htmlToMarkdown', () => {
     expect(htmlToMarkdown(html)).toBe('Run `npm install`\n\n```js\nconst x = 1;\n```')
   })
 
+  it('reads the fence language from data-lang', () => {
+    const html = '<pre class="shiki highlight"><code data-lang="ts">const x = 1</code></pre>'
+    expect(htmlToMarkdown(html)).toBe('```ts\nconst x = 1\n```')
+  })
+
+  it('prefers data-lang over a language class', () => {
+    const html = '<pre><code class="language-js" data-lang="ts">x</code></pre>'
+    expect(htmlToMarkdown(html)).toBe('```ts\nx\n```')
+  })
+
+  it('emits a bare fence when no language is declared', () => {
+    expect(htmlToMarkdown('<pre><code>x</code></pre>')).toBe('```\nx\n```')
+  })
+
   it('converts unordered and ordered lists, including nesting', () => {
     const html = '<ul><li>One</li><li>Two<ul><li>Nested</li></ul></li></ul>'
     expect(htmlToMarkdown(html)).toBe('- One\n- Two\n  - Nested')

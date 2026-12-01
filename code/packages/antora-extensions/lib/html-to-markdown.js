@@ -101,7 +101,11 @@ function nodeToMarkdown(node, listDepth) {
 
     case 'pre': {
       const code = node.querySelector('code')
-      const lang = (code?.classList?.value || []).map((c) => c.replace(/^language-/, '')).find(Boolean) || ''
+      // `data-lang` first: the Shiki highlighter emits it and no `language-*` class.
+      const lang =
+        code?.getAttribute('data-lang') ||
+        (code?.classList?.value || []).map((c) => c.replace(/^language-/, '')).find(Boolean) ||
+        ''
       const text = trimTrailingNewlines((code || node).text)
       return `\n\n\`\`\`${lang}\n${text}\n\`\`\`\n\n`
     }

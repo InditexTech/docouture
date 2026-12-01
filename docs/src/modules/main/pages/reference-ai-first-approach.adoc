@@ -10,9 +10,10 @@ again."
 == Reading the site — `llms.txt`
 
 Every build publishes `llms.txt` (a Markdown index) and `llms-full.txt` (a full
-aggregated Markdown dump) at the site root, the https://llmstxt.org[llms.txt
-convention] — so an agent can load the whole site's content directly instead of
-scraping rendered HTML. Configuration (the `summary` blockquote, excluding specific
+Markdown dump) at the site root, the https://llmstxt.org[llms.txt
+convention] — so an agent can load the site's latest content directly instead of
+scraping rendered HTML. Each published version also has its own pair under its URL
+prefix, for an agent that needs a specific release. Configuration (the `summary` blockquote, excluding specific
 pages) lives with the rest of this site's build-time integrations, not here — see
 xref:main:reference-integrations.adoc[].
 

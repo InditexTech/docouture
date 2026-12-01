@@ -21,10 +21,20 @@ function createContext(logger = { warn: () => {}, error: () => {}, info: () => {
   }
 }
 
-function createPage({ module: mod, relative, url, title, description, html, layout }) {
+function createPage({
+  component = 'weavejs',
+  version = '',
+  module: mod,
+  relative,
+  url,
+  title,
+  description,
+  html,
+  layout,
+}) {
   return {
     out: true,
-    src: { component: 'weavejs', version: '', module: mod, relative },
+    src: { component, version, module: mod, relative },
     pub: { url },
     asciidoc: {
       doctitle: title,
@@ -34,9 +44,9 @@ function createPage({ module: mod, relative, url, title, description, html, layo
   }
 }
 
-function createContentCatalog(componentVersion, pages) {
+function createContentCatalog(components, pages) {
   return {
-    getComponents: () => [{ versions: [componentVersion] }],
+    getComponents: () => components,
     getPages: (filterFn) => pages.filter(filterFn),
     resolvePage(spec, context) {
       const parts = spec.split(':')
@@ -54,7 +64,20 @@ function createContentCatalog(componentVersion, pages) {
   }
 }
 
-async function run({ llms, navigation, pages, logger, siteUrl }) {
+// Antora's own `component.latest`: the first non-prerelease version, else the
+// first (newest) one. `versions` are listed newest first, as Antora keeps them.
+function createComponent(name, versionDefs) {
+  const versions = versionDefs.map(({ version, prerelease, navigation }) => ({
+    name,
+    version,
+    title: name,
+    navigation: navigation || [],
+    ...(prerelease ? { prerelease: true } : {}),
+  }))
+  return { name, versions, latest: versions.find((v) => !v.prerelease) || versions[0] }
+}
+
+async function run({ llms, navigation, pages, logger, siteUrl, components, aggregate }) {
   const context = createContext(logger)
   registerLlmsTxt(context)
 
@@ -64,19 +87,19 @@ async function run({ llms, navigation, pages, logger, siteUrl }) {
     title: 'Weave.js',
     navigation: navigation || [],
   }
-  const contentCatalog = createContentCatalog(componentVersion, pages)
+  const allComponents = components || [{ name: 'weavejs', latest: componentVersion, versions: [componentVersion] }]
+  const contentCatalog = createContentCatalog(allComponents, pages)
   const files = []
   const siteCatalog = { addFile: (f) => files.push(f) }
   const playbook = { site: { title: 'Weave.js', url: siteUrl }, ui: {} }
 
   await context.emit('contentAggregated', {
-    contentAggregate: llms ? [{ name: 'weavejs', version: '', llms }] : [],
+    contentAggregate: aggregate || (llms ? [{ name: 'weavejs', version: '', llms }] : []),
   })
   await context.emit('navigationBuilt', { contentCatalog, siteCatalog, playbook })
 
-  const llmsTxt = files.find((f) => f.out.path === 'llms.txt').contents.toString()
-  const llmsFullTxt = files.find((f) => f.out.path === 'llms-full.txt').contents.toString()
-  return { llmsTxt, llmsFullTxt, files }
+  const read = (path) => files.find((f) => f.out.path === path)?.contents.toString()
+  return { llmsTxt: read('llms.txt'), llmsFullTxt: read('llms-full.txt'), files, read }
 }
 
 describe('registerLlmsTxt', () => {
@@ -208,5 +231,135 @@ describe('registerLlmsTxt site.url', () => {
     const { llmsTxt, llmsFullTxt } = await run({ pages: pages() })
     expect(llmsTxt).toContain('- [Start](/weavejs/main/)')
     expect(llmsFullTxt).toContain('Source: /weavejs/main/')
+  })
+})
+
+describe('registerLlmsTxt versions', () => {
+  const page = (component, version, relative, title, urlPrefix) =>
+    createPage({
+      component,
+      version,
+      module: 'main',
+      relative,
+      url: `${urlPrefix}/main/${relative.replace('.adoc', '')}/`,
+      title,
+      html: `<p>${title} body</p>`,
+    })
+
+  const rootVersions = () => {
+    const components = [
+      createComponent('ROOT', [
+        { version: 'prerelease', prerelease: true },
+        { version: '1.2.0' },
+        { version: '1.1.0' },
+      ]),
+    ]
+    const pages = [
+      page('ROOT', 'prerelease', 'a.adoc', 'Pre page', '/prerelease'),
+      page('ROOT', '1.2.0', 'a.adoc', 'Latest page', '/1.2.0'),
+      page('ROOT', '1.1.0', 'a.adoc', 'Old page', '/1.1.0'),
+    ]
+    return { components, pages }
+  }
+
+  it('limits the root files to the latest release', async () => {
+    const { llmsTxt, llmsFullTxt } = await run(rootVersions())
+    expect(llmsTxt).toContain('Latest page')
+    expect(llmsTxt).not.toContain('Old page')
+    expect(llmsTxt).not.toContain('Pre page')
+    expect(llmsFullTxt).toContain('Latest page body')
+    expect(llmsFullTxt).not.toContain('Old page body')
+    expect(llmsFullTxt).not.toContain('Pre page body')
+  })
+
+  it('covers the prerelease at the root when it is the only version', async () => {
+    const components = [createComponent('ROOT', [{ version: 'prerelease', prerelease: true }])]
+    const pages = [page('ROOT', 'prerelease', 'a.adoc', 'Pre page', '/prerelease')]
+    const { llmsTxt } = await run({ components, pages })
+    expect(llmsTxt).toContain('Pre page')
+  })
+
+  it('covers the latest version of each component at the root', async () => {
+    const components = [
+      createComponent('sdk', [{ version: '2.0.0' }, { version: '1.0.0' }]),
+      createComponent('react', [{ version: '3.0.0' }, { version: '2.0.0' }]),
+    ]
+    const pages = [
+      page('sdk', '2.0.0', 'a.adoc', 'Sdk new', '/sdk/2.0.0'),
+      page('sdk', '1.0.0', 'a.adoc', 'Sdk old', '/sdk/1.0.0'),
+      page('react', '3.0.0', 'a.adoc', 'React new', '/react/3.0.0'),
+      page('react', '2.0.0', 'a.adoc', 'React old', '/react/2.0.0'),
+    ]
+    const { llmsTxt } = await run({ components, pages })
+    expect(llmsTxt).toContain('Sdk new')
+    expect(llmsTxt).toContain('React new')
+    expect(llmsTxt).not.toContain('Sdk old')
+    expect(llmsTxt).not.toContain('React old')
+    expect(llmsTxt).toContain('## sdk — sdk')
+  })
+
+  it('publishes a pair per version under its prefix for the ROOT component', async () => {
+    const { read, files } = await run(rootVersions())
+    expect(read('1.2.0/llms.txt')).toContain('Latest page')
+    expect(read('1.2.0/llms.txt')).not.toContain('Old page')
+    expect(read('1.1.0/llms.txt')).toContain('Old page')
+    expect(read('1.1.0/llms.txt')).not.toContain('Latest page')
+    expect(read('1.1.0/llms-full.txt')).toContain('Old page body')
+    expect(read('prerelease/llms-full.txt')).toContain('Pre page body')
+    expect(files.find((f) => f.out.path === '1.1.0/llms.txt').pub.url).toBe('/1.1.0/llms.txt')
+  })
+
+  it('prefixes a named component with its name and does not qualify headings', async () => {
+    const components = [
+      createComponent('sdk', [{ version: '2.0.0' }]),
+      createComponent('react', [{ version: '3.0.0' }]),
+    ]
+    const pages = [
+      page('sdk', '2.0.0', 'a.adoc', 'Sdk page', '/sdk/2.0.0'),
+      page('react', '3.0.0', 'a.adoc', 'React page', '/react/3.0.0'),
+    ]
+    const { read } = await run({ components, pages })
+    expect(read('sdk/2.0.0/llms.txt')).toContain('Sdk page')
+    expect(read('sdk/2.0.0/llms.txt')).not.toContain('React page')
+    expect(read('sdk/2.0.0/llms.txt')).toContain('## sdk\n')
+    expect(read('sdk/2.0.0/llms-full.txt')).toBeDefined()
+  })
+
+  it('applies each version its own summary and exclusions', async () => {
+    const aggregate = [
+      { name: 'ROOT', version: '1.2.0', llms: { summary: 'Newest summary.' } },
+      { name: 'ROOT', version: '1.1.0', llms: { summary: 'Older summary.', exclude: ['main:a.adoc'] } },
+    ]
+    const { read } = await run({ ...rootVersions(), aggregate })
+    expect(read('1.2.0/llms.txt')).toContain('> Newest summary.')
+    expect(read('1.2.0/llms.txt')).toContain('Latest page')
+    expect(read('1.1.0/llms.txt')).toContain('> Older summary.')
+    expect(read('1.1.0/llms.txt')).not.toContain('Old page')
+    expect(read('llms.txt')).toContain('> Newest summary.')
+  })
+
+  it('publishes a single root pair for a versionless ROOT component', async () => {
+    const components = [createComponent('ROOT', [{ version: '' }])]
+    const pages = [page('ROOT', '', 'a.adoc', 'Only page', '')]
+    const { files, llmsTxt } = await run({ components, pages })
+    expect(files.filter((f) => f.out.path === 'llms.txt')).toHaveLength(1)
+    expect(files.filter((f) => f.out.path === 'llms-full.txt')).toHaveLength(1)
+    expect(llmsTxt).toContain('Only page')
+  })
+
+  it('skips a version whose pages are not under its prefix and warns', async () => {
+    const logger = { warn: vi.fn(), error: vi.fn(), info: () => {} }
+    const components = [createComponent('ROOT', [{ version: '1.2.0' }])]
+    const pages = [page('ROOT', '1.2.0', 'a.adoc', 'Aliased page', '/latest')]
+    const { files, llmsTxt } = await run({ components, pages, logger })
+    expect(files.map((f) => f.out.path)).toEqual(['llms.txt', 'llms-full.txt'])
+    expect(llmsTxt).toContain('Aliased page')
+    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('Skipping llms files'), 'ROOT@1.2.0', '1.2.0/')
+  })
+
+  it('keeps per-version links absolute when site.url is set', async () => {
+    const { read } = await run({ ...rootVersions(), siteUrl: 'https://o.github.io/repo/' })
+    expect(read('1.1.0/llms.txt')).toContain('(https://o.github.io/repo/1.1.0/main/a/)')
+    expect(read('1.1.0/llms-full.txt')).toContain('Source: https://o.github.io/repo/1.1.0/main/a/')
   })
 })

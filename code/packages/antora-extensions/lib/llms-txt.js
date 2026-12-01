@@ -21,17 +21,22 @@ const HOME_LAYOUT_NAME = 'home'
  * index and a full aggregated Markdown dump of the site, meant for LLM
  * ingestion (https://llmstxt.org) without scraping rendered HTML chrome.
  *
- * Site-wide, not per-component: unlike search-index.js, which publishes one
- * JSON file per component version, both files here are a SINGLE aggregate
- * across every component/version the aggregate has, because the issue asks
- * for files "alongside index.html and sitemap.xml" at the output root, and
- * llmstxt.org's own convention is one pair of files per site. A component's
- * pages are grouped under a heading named after their nav module (the title
- * nav-modules.js stamps onto `componentVersion.navigation`), falling back to
- * the component's own title for a site with no `nav_modules`; the component
- * title is prefixed too, but ONLY when the aggregate has more than one
- * component, so the common single-component site doesn't get a redundant
- * "Weave.js — Framework" when "Framework" alone is unambiguous.
+ * Which versions each file covers (GH-319): the root pair describes only
+ * each component's LATEST version (Antora's `component.latest` — the newest
+ * non-prerelease, or the prerelease when no release exists yet), and every
+ * component version additionally publishes its own pair under its URL prefix
+ * (`<version>/` for the `ROOT` component, `<component>/<version>/` otherwise;
+ * llmstxt.org lets an `llms.txt` live at any subpath and cover the URLs under
+ * it). The old single aggregate over every version grew without bound on a
+ * versioned site and mixed versions under the same headings, so it is not
+ * produced at all. Within the root pair a component's pages are grouped under
+ * a heading named after their nav module (the title nav-modules.js stamps onto
+ * `componentVersion.navigation`), falling back to the component's own title
+ * for a site with no `nav_modules`; the component title is prefixed too, but
+ * ONLY when the site has more than one component, so the common
+ * single-component site doesn't get a redundant "Weave.js — Framework" when
+ * "Framework" alone is unambiguous. A per-version pair is single-component by
+ * construction, so it never prefixes.
  *
  * ORDERING DEPENDENCY, same one search-index.js documents at length: this
  * reads `tree.module` / `tree.title` off `componentVersion.navigation`,
@@ -49,9 +54,10 @@ const HOME_LAYOUT_NAME = 'home'
  *       exclude:
  *         - main:some-internal-page.adoc
  *
- * `summary` becomes the blockquote under the site title in `llms.txt`; the
- * first component to declare one wins when several do (there is only one
- * site-wide summary line, not one per component). `exclude` is a list of
+ * `summary` becomes the blockquote under the site title in `llms.txt`. A
+ * per-version file uses its own version's summary; the root file uses the
+ * first one a latest version declares (there is only one site-wide summary
+ * line, not one per component). `exclude` is a list of
  * page IDs — the same strings `xref:...[]` accepts — resolved against the
  * component the way footer.js resolves its own link targets; a page ID that
  * resolves to nothing is dropped with a warning rather than silently
@@ -74,44 +80,61 @@ module.exports = function registerLlmsTxt(context) {
   context.on('navigationBuilt', ({ contentCatalog, siteCatalog, playbook }) => {
     const defaultLayout = playbook.ui?.defaultLayout || DEFAULT_LAYOUT_NAME
     const { baseUrl } = siteUrlParts(playbook.site?.url)
+    const siteTitle = playbook.site?.title
     const components = contentCatalog.getComponents()
-    const multiComponent = components.length > 1
+    const ctx = { baseUrl, descriptors, contentCatalog, defaultLayout, logger }
 
-    const sectionsByHeading = new Map()
-    const fullParts = []
-    let summary
-
-    const ctx = {
-      baseUrl,
-      descriptors,
-      contentCatalog,
-      defaultLayout,
-      multiComponent,
-      logger,
-      sectionsByHeading,
-      fullParts,
-    }
-    for (const component of components) {
-      for (const componentVersion of component.versions) {
-        const componentSummary = collectComponentVersionLlms(componentVersion, ctx)
-        if (componentSummary && !summary) summary = componentSummary
+    // `SiteCatalog#addFile` only pushes, so two files at one path would both be
+    // published (last write wins). Remember what was added and never repeat a path.
+    const published = new Set()
+    const publishPair = (prefix, pair) => {
+      for (const [name, text] of [
+        ['llms.txt', pair.llmsTxt],
+        ['llms-full.txt', pair.llmsFullTxt],
+      ]) {
+        const outPath = prefix + name
+        if (published.has(outPath)) continue
+        published.add(outPath)
+        siteCatalog.addFile({ contents: Buffer.from(text), out: { path: outPath }, pub: { url: '/' + outPath } })
       }
     }
 
-    const llmsTxt = buildLlmsTxt(playbook.site?.title, summary, sectionsByHeading)
-    const llmsFullTxt = fullParts.join('\n\n---\n\n') + '\n'
+    const collected = []
+    for (const component of components) {
+      for (const componentVersion of component.versions) {
+        collected.push({ component, componentVersion, ...collectComponentVersionLlms(componentVersion, ctx) })
+      }
+    }
 
-    siteCatalog.addFile({
-      contents: Buffer.from(llmsTxt),
-      out: { path: 'llms.txt' },
-      pub: { url: '/llms.txt' },
-    })
-    siteCatalog.addFile({
-      contents: Buffer.from(llmsFullTxt),
-      out: { path: 'llms-full.txt' },
-      pub: { url: '/llms-full.txt' },
-    })
+    // Root first, so that a per-version pair whose path collides with it
+    // (a versionless ROOT component) is the one dropped, never the root.
+    const latest = collected.filter(({ component, componentVersion }) => componentVersion === component.latest)
+    const rootSummary = latest.find(({ summary }) => summary)?.summary
+    const rootItems = latest.flatMap(({ items }) => items)
+    publishPair('', buildPair(siteTitle, rootSummary, rootItems, components.length > 1))
+
+    for (const { componentVersion, summary, items } of collected) {
+      const prefix = versionPrefix(componentVersion)
+      const where = `${componentVersion.name}@${componentVersion.version || 'default'}`
+      if (items.some((item) => !item.pubUrl.startsWith('/' + prefix))) {
+        logger.warn('Skipping llms files for %s: its pages are not published under /%s', where, prefix)
+        continue
+      }
+      publishPair(prefix, buildPair(siteTitle, summary, items, false))
+    }
   })
+}
+
+// `<component>/<version>/`, mirroring duplicate-latest-version.js: `ROOT`
+// contributes no component segment, and a versionless component no version
+// segment. `versionSegment` is Antora's own override when a descriptor sets one.
+function versionPrefix(componentVersion) {
+  const componentSegment = componentVersion.name === 'ROOT' ? '' : componentVersion.name
+  const versionSegment = componentVersion.versionSegment ?? componentVersion.version
+  return [componentSegment, versionSegment]
+    .filter(Boolean)
+    .map((segment) => segment + '/')
+    .join('')
 }
 
 // Mirrors @antora/page-composer's own resolution (see search-index.js's own
@@ -143,34 +166,29 @@ function getEligiblePages(componentVersion, contentCatalog, defaultLayout, exclu
   )
 }
 
-// One page's worth of llms.txt output: the summary-list entry (grouped by
-// heading) and the full Markdown dump entry — pushed straight onto the
-// caller's shared accumulators, since both output files are built from the
-// same single pass over every component/page.
-function addPageEntry(page, heading, sectionsByHeading, fullParts, baseUrl) {
+// One page's worth of output, kept structured so the same entry can feed both
+// the root pair and the version's own pair: the grouping heading is only
+// decided when a pair is built, since it depends on whether that pair spans
+// several components. Returns undefined for a page with no AsciiDoc header at
+// all — nothing to list or dump, same rule search-index.js applies.
+function buildPageItem(page, moduleTitle, componentTitle, baseUrl) {
   const title = page.asciidoc?.doctitle
-  if (!title) return // no AsciiDoc header at all — nothing to list or dump, same rule search-index.js applies
-
-  if (!sectionsByHeading.has(heading)) sectionsByHeading.set(heading, [])
-  sectionsByHeading.get(heading).push({
+  if (!title) return undefined
+  return {
+    moduleTitle,
+    componentTitle,
     title,
+    pubUrl: page.pub.url,
     url: baseUrl + page.pub.url,
     description: page.asciidoc?.attributes?.description || '',
-  })
-
-  fullParts.push(buildFullEntry(title, page, baseUrl))
+    full: buildFullEntry(title, page, baseUrl),
+  }
 }
 
-// Everything one component version contributes: every eligible page's entry
-// in both output files — grouped under a heading named after the page's own
-// nav module (see this file's own header), qualified with the component
-// title only when the aggregate has more than one component — and its own
-// declared `llms.summary`, handed back for the caller to keep only if it's
-// the first one seen (there is only one site-wide summary line, not one per
-// component).
+// Everything one component version contributes: an item for every eligible
+// page, plus its own declared `llms.summary`.
 function collectComponentVersionLlms(componentVersion, ctx) {
-  const { baseUrl, descriptors, contentCatalog, defaultLayout, multiComponent, logger, sectionsByHeading, fullParts } =
-    ctx
+  const { baseUrl, descriptors, contentCatalog, defaultLayout, logger } = ctx
   const where = `${componentVersion.name}@${componentVersion.version || 'default'}`
   const descriptor = descriptors.get(componentVersion.version + '@' + componentVersion.name) || {}
 
@@ -178,13 +196,29 @@ function collectComponentVersionLlms(componentVersion, ctx) {
   const moduleTitleByModule = collectModuleTitles(componentVersion)
   const pages = getEligiblePages(componentVersion, contentCatalog, defaultLayout, excluded)
 
+  const items = []
   for (const page of pages) {
     const moduleTitle = moduleTitleByModule.get(page.src.module) || componentVersion.title
-    const heading = multiComponent ? `${componentVersion.title} — ${moduleTitle}` : moduleTitle
-    addPageEntry(page, heading, sectionsByHeading, fullParts, baseUrl)
+    const item = buildPageItem(page, moduleTitle, componentVersion.title, baseUrl)
+    if (item) items.push(item)
   }
 
-  return descriptor.summary
+  return { summary: descriptor.summary, items }
+}
+
+// One `llms.txt` / `llms-full.txt` pair from a list of items. `qualify` prefixes
+// each heading with its component title (a root pair spanning several components).
+function buildPair(siteTitle, summary, items, qualify) {
+  const sectionsByHeading = new Map()
+  for (const item of items) {
+    const heading = qualify ? `${item.componentTitle} — ${item.moduleTitle}` : item.moduleTitle
+    if (!sectionsByHeading.has(heading)) sectionsByHeading.set(heading, [])
+    sectionsByHeading.get(heading).push(item)
+  }
+  return {
+    llmsTxt: buildLlmsTxt(siteTitle, summary, sectionsByHeading),
+    llmsFullTxt: items.map((item) => item.full).join('\n\n---\n\n') + '\n',
+  }
 }
 
 function buildExcludedSet(exclude, contentCatalog, componentVersion, logger, where) {

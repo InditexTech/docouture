@@ -108,7 +108,9 @@ only with fewer than two switchable modules, 2 → column 4), not keyed.
 `llms-full.txt`).
 |===
 
-Both keys are optional. See xref:main:reference-integrations.adoc[].
+Both keys are optional, and apply to the version whose `antora.yml` declares them: each
+version's own `llms.txt` / `llms-full.txt` uses its own `summary` and `exclude`, and the
+site-root pair uses the latest version's. See xref:main:reference-integrations.adoc[].
 
 == Why these three live here, not in the playbook
 

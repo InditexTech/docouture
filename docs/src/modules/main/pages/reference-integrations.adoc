@@ -87,9 +87,15 @@ Result links include the path of the playbook's `site.url` (for example `/<repo>
 === AI ingestion — `llms.txt`
 
 Every build publishes `llms.txt` (a Markdown index) and `llms-full.txt` (a full
-aggregated Markdown dump) at the site root, alongside `sitemap.xml` — the
+Markdown dump) at the site root, alongside `sitemap.xml` — the
 https://llmstxt.org[llms.txt convention], letting an agent read the site without
-scraping rendered HTML. Links are absolute (built from `site.url`) when it is set, and root-relative otherwise. Configured under `docs/src/antora.yml`'s `llms` key (see
+scraping rendered HTML. On a versioned site the root pair covers only each component's
+latest version (the newest release, or the prerelease while no release exists yet), so it
+stays small however many versions are published. Every version also publishes its own
+pair under its URL prefix — for example `/<version>/llms.txt` and `/<version>/llms-full.txt`,
+or `/<component>/<version>/…` for a named component — for an agent that needs a specific
+release. Code blocks in `llms-full.txt` keep the language the page declared. Links are
+absolute (built from `site.url`) when it is set, and root-relative otherwise. Configured under `docs/src/antora.yml`'s `llms` key (see
 xref:main:reference-antora-descriptor-configuration.adoc[]) — `summary` becomes the blockquote under
 the site title; `exclude` leaves specific pages out of both files. See also
 xref:main:reference-ai-first-approach.adoc[] for the broader philosophy this feeds into.

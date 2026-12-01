@@ -18,7 +18,7 @@ const HOME_LAYOUT_NAME = 'home'
 /**
  * Generates `llms.txt` and `llms-full.txt` at Antora build time (GH-95) and
  * publishes both at the site root, alongside `sitemap.xml` — a Markdown
- * index and a full aggregated Markdown dump of the site, meant for LLM
+ * index and a full Markdown dump of the site, meant for LLM
  * ingestion (https://llmstxt.org) without scraping rendered HTML chrome.
  *
  * Which versions each file covers (GH-319): the root pair describes only

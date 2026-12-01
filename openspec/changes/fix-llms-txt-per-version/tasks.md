@@ -34,4 +34,4 @@
 
 - [x] 6.1 Build the docs site with a multi-version fixture or local playbook and check root vs per-version `llms.txt` sizes and fence languages in `llms-full.txt` (local single-version build: root pair and `prerelease/` pair identical; the multi-version cases are covered by unit tests)
 - [x] 6.2 Run `openspec validate fix-llms-txt-per-version --strict`
-- [ ] 6.3 Open the PR with `Closes #319`
+- [x] 6.3 Open the PR with `Closes #319`

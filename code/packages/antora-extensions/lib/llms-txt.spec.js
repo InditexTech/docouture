@@ -31,6 +31,7 @@ function createPage({
   description,
   html,
   layout,
+  attributes = {},
 }) {
   return {
     out: true,
@@ -38,12 +39,14 @@ function createPage({
     pub: { url },
     asciidoc: {
       doctitle: title,
-      attributes: { description, ...(layout ? { 'page-layout': layout } : {}) },
+      attributes: { description, ...(layout ? { 'page-layout': layout } : {}), ...attributes },
     },
     contents: Buffer.from(html || '<p>Body</p>'),
   }
 }
 
+// `resolvePage` returns the page itself, as Antora's does (a file with `src`,
+// `pub` and `asciidoc`), which `page-replaced-by` lookups rely on.
 function createContentCatalog(components, pages) {
   return {
     getComponents: () => components,
@@ -52,14 +55,13 @@ function createContentCatalog(components, pages) {
       const parts = spec.split(':')
       const relative = parts.pop()
       const mod = parts.pop() || context.module
-      const page = pages.find(
+      return pages.find(
         (p) =>
           p.src.component === context.component &&
           p.src.version === context.version &&
           p.src.module === mod &&
           p.src.relative === relative
       )
-      return page ? { pub: page.pub } : undefined
     },
   }
 }
@@ -77,9 +79,13 @@ function createComponent(name, versionDefs) {
   return { name, versions, latest: versions.find((v) => !v.prerelease) || versions[0] }
 }
 
-async function run({ llms, navigation, pages, logger, siteUrl, components, aggregate }) {
+// `config` is the extension entry's playbook config. It defaults to opting out
+// of agent artifacts so that every case written before they existed keeps
+// asserting the HTML links it always did; cases about the renditions pass
+// `config: {}` — what a default site has.
+async function run({ llms, navigation, pages, logger, siteUrl, components, aggregate, config = { agentDocs: false } }) {
   const context = createContext(logger)
-  registerLlmsTxt(context)
+  registerLlmsTxt(context, config)
 
   const componentVersion = {
     name: 'weavejs',
@@ -361,5 +367,158 @@ describe('registerLlmsTxt versions', () => {
     const { read } = await run({ ...rootVersions(), siteUrl: 'https://o.github.io/repo/' })
     expect(read('1.1.0/llms.txt')).toContain('(https://o.github.io/repo/1.1.0/main/a/)')
     expect(read('1.1.0/llms-full.txt')).toContain('Source: https://o.github.io/repo/1.1.0/main/a/')
+  })
+})
+
+describe('registerLlmsTxt agent renditions', () => {
+  // `config: {}` is what a default site has: agent documentation on.
+  const ON = {}
+  const OFF = { agentDocs: false }
+
+  const mk = (version, relative, title, extra = {}) =>
+    createPage({
+      component: 'ROOT',
+      version,
+      module: 'main',
+      relative,
+      url: `/${version}/main/${relative.replace('.adoc', '')}/`,
+      title,
+      ...extra,
+    })
+
+  const releases = (extraPages = []) => ({
+    components: [createComponent('ROOT', [{ version: '1.2.0' }, { version: '1.1.0' }])],
+    pages: [mk('1.2.0', 'a.adoc', 'Latest page'), mk('1.1.0', 'a.adoc', 'Old page'), ...extraPages],
+  })
+
+  it("links each per-version entry to its page's rendition in that version", async () => {
+    const { read } = await run({ ...releases(), config: ON })
+    expect(read('1.2.0/llms.txt')).toContain('- [Latest page](/1.2.0/_agent/pages/main/a.md)')
+    expect(read('1.1.0/llms.txt')).toContain('- [Old page](/1.1.0/_agent/pages/main/a.md)')
+  })
+
+  it('links the root file to the latest version own renditions, never to a latest/ copy', async () => {
+    const { llmsTxt } = await run({ ...releases(), config: { duplicateLatestVersion: true } })
+    expect(llmsTxt).toContain('- [Latest page](/1.2.0/_agent/pages/main/a.md)')
+    expect(llmsTxt).not.toContain('/latest/')
+    expect(llmsTxt).not.toContain('Old page')
+  })
+
+  it('names the rendition by module and path, with .adoc replaced by .md', async () => {
+    const pages = [
+      createPage({
+        component: 'ROOT',
+        version: '1.2.0',
+        module: 'sdk',
+        relative: 'guides/deep/page.adoc',
+        url: '/1.2.0/sdk/guides/deep/page/',
+        title: 'Deep',
+        description: 'A deep page',
+      }),
+    ]
+    const { read } = await run({ components: [createComponent('ROOT', [{ version: '1.2.0' }])], pages, config: ON })
+    expect(read('1.2.0/llms.txt')).toContain('- [Deep](/1.2.0/_agent/pages/sdk/guides/deep/page.md): A deep page')
+  })
+
+  it('leaves llms-full.txt exactly as it is with agent documentation off', async () => {
+    const on = await run({ ...releases(), config: ON, siteUrl: 'https://o.github.io/repo/' })
+    const off = await run({ ...releases(), config: OFF, siteUrl: 'https://o.github.io/repo/' })
+    expect(on.llmsFullTxt).toBe(off.llmsFullTxt)
+    expect(on.read('1.2.0/llms-full.txt')).toBe(off.read('1.2.0/llms-full.txt'))
+    expect(on.llmsFullTxt).toContain('Source: https://o.github.io/repo/1.2.0/main/a/')
+  })
+
+  it('links entries to HTML pages when the site opts out', async () => {
+    const { llmsTxt, read } = await run({ ...releases(), config: OFF })
+    expect(llmsTxt).toContain('- [Latest page](/1.2.0/main/a/)')
+    expect(read('1.1.0/llms.txt')).toContain('- [Old page](/1.1.0/main/a/)')
+    expect(llmsTxt).not.toContain('_agent')
+  })
+
+  it('treats a null config, an empty one and any other value as on', async () => {
+    // `undefined` would pick the helper's opt-out default, so `null` stands for "no config".
+    for (const config of [null, {}, { agentDocs: true }, { something: 1 }]) {
+      const { read } = await run({ ...releases(), config })
+      expect(read('1.2.0/llms.txt')).toContain('_agent/pages/main/a.md')
+    }
+  })
+
+  it('writes rendition URLs with the site URL, or the site path when it is only a path', async () => {
+    const full = await run({ ...releases(), config: ON, siteUrl: 'https://o.github.io/repo/' })
+    expect(full.read('1.2.0/llms.txt')).toContain('(https://o.github.io/repo/1.2.0/_agent/pages/main/a.md)')
+    const pathOnly = await run({ ...releases(), config: ON, siteUrl: '/repo' })
+    expect(pathOnly.read('1.2.0/llms.txt')).toContain('(/repo/1.2.0/_agent/pages/main/a.md)')
+  })
+
+  it('keeps linking to HTML for a version whose pages are not under its prefix (no renditions are published for it)', async () => {
+    const components = [createComponent('ROOT', [{ version: '1.2.0' }])]
+    const pages = [mk('1.2.0', 'a.adoc', 'Aliased page', { url: '/stable/main/a/' })]
+    const { llmsTxt } = await run({ components, pages, config: ON })
+    expect(llmsTxt).toContain('- [Aliased page](/stable/main/a/)')
+    expect(llmsTxt).not.toContain('_agent')
+  })
+
+  describe('deprecation notes', () => {
+    const deprecated = (attributes, extra = []) => ({
+      components: [createComponent('ROOT', [{ version: '1.2.0' }])],
+      pages: [mk('1.2.0', 'old.adoc', 'Old API', { description: 'The old way', attributes }), ...extra],
+      config: ON,
+    })
+    const streaming = () => mk('1.2.0', 'streaming.adoc', 'Streaming')
+
+    it('ends the entry with the reason and a link to the replacement rendition', async () => {
+      const { read } = await run(
+        deprecated({ 'page-deprecated': 'Superseded', 'page-replaced-by': 'main:streaming.adoc' }, [streaming()])
+      )
+      expect(read('1.2.0/llms.txt')).toContain(
+        '- [Old API](/1.2.0/_agent/pages/main/old.md): The old way (deprecated: Superseded; use [Streaming](/1.2.0/_agent/pages/main/streaming.md))\n'
+      )
+    })
+
+    it('reads (deprecated) for a bare deprecation', async () => {
+      const { read } = await run(deprecated({ 'page-deprecated': '' }))
+      expect(read('1.2.0/llms.txt')).toContain('The old way (deprecated)\n')
+    })
+
+    it('reads (deprecated: reason) with a reason and no replacement', async () => {
+      const { read } = await run(deprecated({ 'page-deprecated': 'Gone in 2.0' }))
+      expect(read('1.2.0/llms.txt')).toContain('The old way (deprecated: Gone in 2.0)\n')
+    })
+
+    it('reads (deprecated; use [Title](url)) with a replacement and no reason', async () => {
+      const { read } = await run(
+        deprecated({ 'page-deprecated': '', 'page-replaced-by': 'main:streaming.adoc' }, [streaming()])
+      )
+      expect(read('1.2.0/llms.txt')).toContain('(deprecated; use [Streaming](/1.2.0/_agent/pages/main/streaming.md))\n')
+    })
+
+    it('puts the note after a missing description too', async () => {
+      const opts = deprecated({ 'page-deprecated': 'Gone' })
+      opts.pages[0] = mk('1.2.0', 'old.adoc', 'Old API', { attributes: { 'page-deprecated': 'Gone' } })
+      const { read } = await run(opts)
+      expect(read('1.2.0/llms.txt')).toContain('- [Old API](/1.2.0/_agent/pages/main/old.md) (deprecated: Gone)\n')
+    })
+
+    it('links a replacement that has no rendition to its page URL', async () => {
+      const home = mk('1.2.0', 'start.adoc', 'Start', { layout: 'home' })
+      const { read } = await run(deprecated({ 'page-deprecated': '', 'page-replaced-by': 'main:start.adoc' }, [home]))
+      expect(read('1.2.0/llms.txt')).toContain('(deprecated; use [Start](/1.2.0/main/start/))\n')
+    })
+
+    it('leaves a replacement that does not resolve out of the note, without failing', async () => {
+      const { read } = await run(deprecated({ 'page-deprecated': 'Gone', 'page-replaced-by': 'main:missing.adoc' }))
+      expect(read('1.2.0/llms.txt')).toContain('The old way (deprecated: Gone)\n')
+    })
+
+    it('has no note on a page that is not deprecated', async () => {
+      const { read } = await run(deprecated({ 'page-kind': 'guide' }))
+      expect(read('1.2.0/llms.txt')).toContain('- [Old API](/1.2.0/_agent/pages/main/old.md): The old way\n')
+      expect(read('1.2.0/llms.txt')).not.toContain('deprecated')
+    })
+
+    it('adds no note when the site opts out', async () => {
+      const { read } = await run({ ...deprecated({ 'page-deprecated': 'Gone' }), config: OFF })
+      expect(read('1.2.0/llms.txt')).toContain('- [Old API](/1.2.0/main/old/): The old way\n')
+    })
   })
 })

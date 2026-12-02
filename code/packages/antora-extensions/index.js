@@ -5,6 +5,7 @@
 'use strict'
 
 const registerChangelogPages = require('./lib/changelog-pages')
+const registerAgentDocs = require('./lib/agent-docs')
 const registerDuplicateLatestVersion = require('./lib/duplicate-latest-version')
 const registerFooter = require('./lib/footer')
 const registerKrokiPrewarm = require('./lib/kroki-prewarm')
@@ -108,13 +109,23 @@ const registerVersionReport = require('./lib/version-report')
  * sections directly onto that page's own `.contents` — nothing any other
  * extension here reads or writes, so its position is not load-bearing
  * either. Listed last simply because it's the newest addition.
+ *
+ * agent-docs listens on `contentAggregated` and `navigationBuilt` and, like
+ * llms-txt, reads the module titles nav-modules stamps on that same event (for
+ * each chunk's `hierarchy`), so it too MUST come after nav-modules. It shares
+ * no run-time state with llms-txt — both derive what they need (the page filter,
+ * the rendition paths, the page metadata) from pure helpers — so their relative
+ * order is not load-bearing. It is also the one extension here that is on by
+ * default yet can be switched off from the playbook (`agent_docs: false`); it
+ * then registers nothing at all.
  */
 module.exports.register = function (context, { config }) {
   registerLifecycleLog(context)
   registerNavModules(context)
   registerFooter(context)
   registerSearchIndex(context)
-  registerLlmsTxt(context)
+  registerLlmsTxt(context, config)
+  registerAgentDocs(context, config)
   registerShikiPrewarm(context)
   registerKrokiPrewarm(context)
   registerNotFoundPage(context)

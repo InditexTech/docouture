@@ -72,7 +72,7 @@
 
 <title>Integrations | Docouture</title>
 
-    <link rel="canonical" href="https://inditextech.github.io/docouture/1.4.1/main/reference-integrations/">
+    <link rel="canonical" href="https://inditextech.github.io/docouture/1.5.0/main/reference-integrations/">
     <link rel="prev" href="../reference-custom-asciidoc-components/">
     <link rel="next" href="../reference-ai-first-approach/">
     <meta name="generator" content="Antora 3.2.0">
@@ -116,7 +116,7 @@
 
 <div class="page-versions">
   <button type="button" class="dt-tag dt-tag--solid dt-tag--selected header-toolbar__version header-toolbar__version--latest version-menu-toggle" title="Show other versions of page" aria-expanded="false">
-    <span class="dt-tag__label">1.4.1</span>
+    <span class="dt-tag__label">1.5.0</span>
     <span class="dt-tag__icon"><svg class="dt-icon" aria-hidden="true" focusable="false"><use href="../../../_/img/icons.svg#icon-chevron-down"></use></svg></span>
   </button>
   <div class="version-menu">
@@ -125,9 +125,12 @@
       <span class="dt-label dt-label--orange"><span class="dt-label__content">Prerelease</span></span>
     </a>
     <span class="version is-current" aria-current="page">
-      <span class="version__label">1.4.1</span>
+      <span class="version__label">1.5.0</span>
       <span class="dt-label dt-label--green"><span class="dt-label__content">Latest</span></span>
           </span>
+    <a class="version" href="../../../1.4.1/main/reference-integrations/">
+      <span class="version__label">1.4.1</span>
+    </a>
     <a class="version" href="../../../1.4.0/main/reference-integrations/">
       <span class="version__label">1.4.0</span>
     </a>
@@ -177,7 +180,7 @@
   </div>
 </header>
 
-<dialog id="search-dialog" class="search-dialog" aria-label="Search" data-search-index="ROOT-1.4.1.json">
+<dialog id="search-dialog" class="search-dialog" aria-label="Search" data-search-index="ROOT-1.5.0.json">
   <div class="dt-overlay dt-overlay--visible search-dialog__overlay">
     <div class="dt-overlay__content"></div>
     <div class="dt-modal dt-modal--small search-dialog__panel">
@@ -234,7 +237,7 @@
 
 <div class="body">
 
-<div id="side-menu" class="side-menu" data-component="ROOT" data-version="1.4.1" data-module="main">
+<div id="side-menu" class="side-menu" data-component="ROOT" data-version="1.5.0" data-module="main">
   <div class="side-menu__header">
     <div class="side-menu__header-start">
       <img class="side-menu__header-logo side-menu__header-logo--light" src="../../../_/product-logo.png" width="24" height="24" alt="">
@@ -637,6 +640,15 @@
   <li class="side-menu__item">
     <div class="side-menu__row">
       <a class="dt-list-item side-menu__link dt-list-item--tree--level-1"
+        href="../release-notes/1-5-0/">
+        <span class="dt-list-item__text"><span class="dt-list-item__label">v1.5.0</span></span>
+      </a>
+    </div>
+
+  </li>
+  <li class="side-menu__item">
+    <div class="side-menu__row">
+      <a class="dt-list-item side-menu__link dt-list-item--tree--level-1"
         href="../release-notes/1-4-1/">
         <span class="dt-list-item__text"><span class="dt-list-item__label">v1.4.1</span></span>
       </a>
@@ -748,7 +760,7 @@
 
 <div class="page-versions">
   <button type="button" class="dt-tag dt-tag--solid dt-tag--selected header-toolbar__version header-toolbar__version--latest version-menu-toggle" title="Show other versions of page" aria-expanded="false">
-    <span class="dt-tag__label">1.4.1</span>
+    <span class="dt-tag__label">1.5.0</span>
     <span class="dt-tag__icon"><svg class="dt-icon" aria-hidden="true" focusable="false"><use href="../../../_/img/icons.svg#icon-chevron-down"></use></svg></span>
   </button>
   <div class="version-menu">
@@ -757,9 +769,12 @@
       <span class="dt-label dt-label--orange"><span class="dt-label__content">Prerelease</span></span>
     </a>
     <span class="version is-current" aria-current="page">
-      <span class="version__label">1.4.1</span>
+      <span class="version__label">1.5.0</span>
       <span class="dt-label dt-label--green"><span class="dt-label__content">Latest</span></span>
           </span>
+    <a class="version" href="../../../1.4.1/main/reference-integrations/">
+      <span class="version__label">1.4.1</span>
+    </a>
     <a class="version" href="../../../1.4.0/main/reference-integrations/">
       <span class="version__label">1.4.0</span>
     </a>
@@ -933,12 +948,121 @@ Result links include the path of the playbook&#8217;s <code>site.url</code> (for
 <h3 id="ai-ingestion-llms-txt"><a class="anchor" href="#ai-ingestion-llms-txt"></a>AI ingestion — <code>llms.txt</code></h3>
 <div class="paragraph">
 <p>Every build publishes <code>llms.txt</code> (a Markdown index) and <code>llms-full.txt</code> (a full
-aggregated Markdown dump) at the site root, alongside <code>sitemap.xml</code> — the
+Markdown dump) at the site root, alongside <code>sitemap.xml</code> — the
 <a href="https://llmstxt.org">llms.txt convention</a>, letting an agent read the site without
-scraping rendered HTML. Links are absolute (built from <code>site.url</code>) when it is set, and root-relative otherwise. Configured under <code>docs/src/antora.yml&#8217;s `llms</code> key (see
+scraping rendered HTML. On a versioned site the root pair covers only each component&#8217;s
+latest version (the newest release, or the prerelease while no release exists yet), so it
+stays small however many versions are published. Every version also publishes its own
+pair under its URL prefix — for example <code>/&lt;version&gt;/llms.txt</code> and <code>/&lt;version&gt;/llms-full.txt</code>,
+or <code>/&lt;component&gt;/&lt;version&gt;/…</code> for a named component — for an agent that needs a specific
+release. Code blocks in <code>llms-full.txt</code> keep the language the page declared. Links are
+absolute (built from <code>site.url</code>) when it is set, and root-relative otherwise. With the
+agent-ready artifacts below (on by default), each <code>llms.txt</code> entry links to the page&#8217;s
+Markdown rendition instead of its HTML page, and the entry of a deprecated page ends with
+<code>(deprecated: &lt;reason&gt;; use [&lt;title&gt;](&lt;url&gt;))</code> (reason and replacement only when the page
+declares them); <code>llms-full.txt</code> is unchanged. Configured under <code>docs/src/antora.yml&#8217;s `llms</code> key (see
 <a href="../reference-antora-descriptor-configuration/" class="xref page">Antora Descriptor</a>) — <code>summary</code> becomes the blockquote under
-the site title; <code>exclude</code> leaves specific pages out of both files. See also
+the site title; <code>exclude</code> leaves specific pages out of both files and out of the <code>_agent/</code>
+artifacts. See also
 <a href="../reference-ai-first-approach/" class="xref page">AI-First approach</a> for the broader philosophy this feeds into.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="agent-ready-artifacts-_agent"><a class="anchor" href="#agent-ready-artifacts-_agent"></a>Agent-ready artifacts — <code>_agent/</code></h3>
+<div class="paragraph">
+<p>Next to the HTML, every build publishes what a coding agent needs to read documentation
+that matches the version a project installed. Under each version&#8217;s URL prefix
+(<code>/&lt;version&gt;/</code> for the <code>ROOT</code> component, <code>/&lt;component&gt;/&lt;version&gt;/</code> otherwise):</p>
+</div>
+<div class="tableblock-wrap"><div class="tablecontainer"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">File</th>
+<th class="tableblock halign-left valign-top">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_agent/pages/&lt;module&gt;/&lt;path&gt;.md</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One Markdown rendition per page: its title, a
+<code>Source:</code> line with its URL, then the body. Code fences keep their language. A link to
+another page of the same version is a relative link to that page&#8217;s rendition; every
+other link and every image is an absolute URL. A deprecated page opens with a
+<code><strong>Deprecated</strong></code> quotation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_agent/chunks.jsonl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One JSON record per heading-delimited section, code included:
+<code>id</code>, <code>page</code>, <code>title</code>, <code>module</code>, <code>kind</code>, <code>since</code>, <code>deprecated</code>, <code>hierarchy</code>, <code>heading</code>,
+<code>level</code>, an anchored <code>url</code> and the section&#8217;s Markdown <code>content</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_agent/manifest.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One entry per page: <code>id</code>, <code>title</code>, <code>module</code>, <code>kind</code>, <code>since</code>,
+<code>deprecated</code>, <code>deprecatedReason</code>, <code>replacedBy</code>, <code>symbols</code>, <code>description</code>, <code>url</code> and the
+<code>markdown</code> URL of its rendition.</p></td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="paragraph">
+<p>At the site root, <code>_agent/versions.json</code> lists every published version of every
+component: which is the latest, which are prereleases, where each version&#8217;s <code>llms.txt</code>
+and <code>manifest.json</code> are, and the <code>/latest/</code> URL of the latest version when that alias is
+published. <code>llms.txt</code> stays the single entry point: it links to each page&#8217;s rendition and
+marks deprecated pages.</p>
+</div>
+<div class="paragraph">
+<p>The pages in a set are the ones <code>llms.txt</code> lists: pages on the <code>home</code> layout, pages in
+the <code>llms</code> key&#8217;s <code>exclude</code> list and pages with no document title are left out. The
+<code>kind</code>, <code>since</code>, deprecation and <code>symbols</code> values come from the page attributes
+described in <a href="../reference-ai-first-approach/" class="xref page">AI-First approach</a>. Output is reproducible byte
+for byte (no timestamps). <code>_agent/</code> is on by default; set <code>agent_docs: false</code> on the
+extension&#8217;s playbook entry to turn it off (see
+<a href="../reference-antora-playbook-configuration/" class="xref page">Antora Playbook</a>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="reusing-the-markdown-converter"><a class="anchor" href="#reusing-the-markdown-converter"></a>Reusing the Markdown converter</h3>
+<div class="paragraph">
+<p>The HTML-to-Markdown converter behind <code>llms-full.txt</code> is public API. It is the export of
+<code>@inditextech/docouture-antora-extensions/html-to-markdown</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="shiki highlight"><code data-lang="js"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4;--shiki-light-bg:#1E1E1E;--shiki-dark-bg:#1E1E1E"><span class="line"><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">const</span><span style="--shiki-light:#4FC1FF;--shiki-dark:#4FC1FF"> htmlToMarkdown</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4"> = </span><span style="--shiki-light:#DCDCAA;--shiki-dark:#DCDCAA">require</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178">'@inditextech/docouture-antora-extensions/html-to-markdown'</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">const</span><span style="--shiki-light:#4FC1FF;--shiki-dark:#4FC1FF"> markdown</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4"> = </span><span style="--shiki-light:#DCDCAA;--shiki-dark:#DCDCAA">htmlToMarkdown</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#9CDCFE;--shiki-dark:#9CDCFE">page</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#9CDCFE;--shiki-dark:#9CDCFE">contents</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#DCDCAA;--shiki-dark:#DCDCAA">toString</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">(), {</span></span>
+<span class="line"><span style="--shiki-light:#6A9955;--shiki-dark:#6A9955">  // Called with every link target (tag 'a') and image source (tag 'img') in the</span></span>
+<span class="line"><span style="--shiki-light:#6A9955;--shiki-dark:#6A9955">  // output. Return a string to replace the target; anything else keeps it.</span></span>
+<span class="line"><span style="--shiki-light:#DCDCAA;--shiki-dark:#DCDCAA">  rewriteHref</span><span style="--shiki-light:#9CDCFE;--shiki-dark:#9CDCFE">:</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4"> (</span><span style="--shiki-light:#9CDCFE;--shiki-dark:#9CDCFE">value</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">, { </span><span style="--shiki-light:#9CDCFE;--shiki-dark:#9CDCFE">tag</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4"> }) </span><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">=></span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4"> (</span><span style="--shiki-light:#9CDCFE;--shiki-dark:#9CDCFE">tag</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4"> === </span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178">'a'</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4"> &#x26;&#x26; </span><span style="--shiki-light:#9CDCFE;--shiki-dark:#9CDCFE">value</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">.</span><span style="--shiki-light:#DCDCAA;--shiki-dark:#DCDCAA">endsWith</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">(</span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178">'/'</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">) ? </span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178">`</span><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">${</span><span style="--shiki-light:#9CDCFE;--shiki-dark:#9CDCFE">value</span><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">}</span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178">index.md`</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4"> : </span><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">undefined</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">),</span></span>
+<span class="line"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">})</span></span></span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It converts the article body Antora has already rendered for one page (what
+<code>page.contents</code> holds when an extension runs on <code>navigationBuilt</code>), keeps each code
+fence&#8217;s language, and never calls <code>rewriteHref</code> for an anchor that has no text.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The package now declares an <code>exports</code> map, so only its root (the Antora extension),
+<code>./html-to-markdown</code>, <code>./resources/*</code> and <code>./package.json</code> resolve by package name. A deep
+import of any other file, such as <code>@inditextech/docouture-antora-extensions/lib/html-to-markdown</code>,
+fails with <code>ERR_PACKAGE_PATH_NOT_EXPORTED</code>: switch to the <code>./html-to-markdown</code> specifier.</p>
+</div>
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
@@ -963,7 +1087,15 @@ strategy turns one real version segment into a permanent redirect stub the momen
 release exists — see <a href="../guides-versioning-modes/" class="xref page">Versioning modes</a>), <code>duplicate_latest_version:
 true</code> on the <code>antora.extensions</code> registration entry republishes whichever version
 Antora computes as latest a <strong>second</strong> time, under <code>/latest/…</code>, as a genuinely
-independent copy — so both the real version segment and <code>/latest/</code> stay real content.</p>
+independent copy — so both the real version segment and <code>/latest/</code> stay real content.
+The copy also carries that version&#8217;s <code>llms.txt</code>, <code>llms-full.txt</code> and everything under
+<code>_agent/</code>, byte for byte, so an agent with no pinned version has one stable URL to start
+from (for example <code>/latest/llms.txt</code>). Nothing inside those copies is rewritten: the
+<code>url</code> and <code>markdown</code> values in <code>manifest.json</code> and <code>chunks.jsonl</code> and the links in
+<code>llms.txt</code> keep pointing at the real version, the renditions' relative links keep
+working inside the copy, and <code>_agent/versions.json</code> gives the latest version an <code>alias</code>
+URL when the copy exists. Nothing is copied while the latest version is still a
+prerelease.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1032,7 +1164,7 @@ in authoring order — an exact override belongs ahead of a broad <code></strong
       </div>
       <div class="page-footer__contribute-buttons">
 
-<a class="dt-button dt-button--ghost dt-button--icon-and-label dt-button--icon-action page-footer__propose-change" href="https://github.com/InditexTech/docouture/blob/docs/v1.4.1/docs/src/modules/main/pages/reference-integrations.adoc">
+<a class="dt-button dt-button--ghost dt-button--icon-and-label dt-button--icon-action page-footer__propose-change" href="https://github.com/InditexTech/docouture/blob/docs/v1.5.0/docs/src/modules/main/pages/reference-integrations.adoc">
   <span class="dt-button__content">
     Propose a change
     <span class="dt-button__icon dt-button__icon-action"><svg class="dt-icon" aria-hidden="true" focusable="false"><use href="../../../_/img/icons.svg#icon-external-link"></use></svg></span>

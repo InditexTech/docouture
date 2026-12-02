@@ -72,7 +72,7 @@
 
 <title>AI-First approach | Docouture</title>
 
-    <link rel="canonical" href="https://inditextech.github.io/docouture/1.4.1/main/reference-ai-first-approach/">
+    <link rel="canonical" href="https://inditextech.github.io/docouture/1.5.0/main/reference-ai-first-approach/">
     <link rel="prev" href="../reference-integrations/">
     <link rel="next" href="../additional-information-overview/">
     <meta name="generator" content="Antora 3.2.0">
@@ -99,7 +99,7 @@
           <span class="dt-button__icon dt-button__icon-icon"><svg class="dt-icon" aria-hidden="true" focusable="false"><use href="../../../_/img/icons.svg#icon-menu"></use></svg></span>
         </span>
       </button>
-      <a class="header-toolbar__brand" href="../../../1.4.1/">
+      <a class="header-toolbar__brand" href="../../../1.5.0/">
         <img class="header-toolbar__logo header-toolbar__logo--light" src="../../../_/product-logo.png" width="24" height="24" alt="">
         <img class="header-toolbar__logo header-toolbar__logo--dark" src="../../../_/product-logo-dark.png" width="24" height="24" alt="">
         <span class="header-toolbar__product-name dt-text dt-text--label-l-high">Docouture</span>
@@ -124,10 +124,13 @@
       <span class="version__label">prerelease</span>
       <span class="dt-label dt-label--orange"><span class="dt-label__content">Prerelease</span></span>
     </span>
-    <a class="version" href="../../../1.4.1/main/reference-ai-first-approach/">
-      <span class="version__label">1.4.1</span>
+    <a class="version" href="../../../1.5.0/main/reference-ai-first-approach/">
+      <span class="version__label">1.5.0</span>
       <span class="dt-label dt-label--green"><span class="dt-label__content">Latest</span></span>
           </a>
+    <a class="version" href="../../../1.4.1/main/reference-ai-first-approach/">
+      <span class="version__label">1.4.1</span>
+    </a>
     <a class="version" href="../../../1.4.0/main/reference-ai-first-approach/">
       <span class="version__label">1.4.0</span>
     </a>
@@ -245,7 +248,7 @@
   </div>
 
 <div class="side-menu__brand">
-  <a class="side-menu__brand-link" href="../../../1.4.1/">
+  <a class="side-menu__brand-link" href="../../../1.5.0/">
     <img class="side-menu__brand-logo side-menu__brand-logo--light" src="../../../_/product-logo.png" width="40" height="40" alt="">
     <img class="side-menu__brand-logo side-menu__brand-logo--dark" src="../../../_/product-logo-dark.png" width="40" height="40" alt="">
     <span class="side-menu__brand-title dt-text dt-text--title-m">Docouture</span>
@@ -637,6 +640,15 @@
   <li class="side-menu__item">
     <div class="side-menu__row">
       <a class="dt-list-item side-menu__link dt-list-item--tree--level-1"
+        href="../release-notes/1-5-0/">
+        <span class="dt-list-item__text"><span class="dt-list-item__label">v1.5.0</span></span>
+      </a>
+    </div>
+
+  </li>
+  <li class="side-menu__item">
+    <div class="side-menu__row">
+      <a class="dt-list-item side-menu__link dt-list-item--tree--level-1"
         href="../release-notes/1-4-1/">
         <span class="dt-list-item__text"><span class="dt-list-item__label">v1.4.1</span></span>
       </a>
@@ -756,10 +768,13 @@
       <span class="version__label">prerelease</span>
       <span class="dt-label dt-label--orange"><span class="dt-label__content">Prerelease</span></span>
     </span>
-    <a class="version" href="../../../1.4.1/main/reference-ai-first-approach/">
-      <span class="version__label">1.4.1</span>
+    <a class="version" href="../../../1.5.0/main/reference-ai-first-approach/">
+      <span class="version__label">1.5.0</span>
       <span class="dt-label dt-label--green"><span class="dt-label__content">Latest</span></span>
           </a>
+    <a class="version" href="../../../1.4.1/main/reference-ai-first-approach/">
+      <span class="version__label">1.4.1</span>
+    </a>
     <a class="version" href="../../../1.4.0/main/reference-ai-first-approach/">
       <span class="version__label">1.4.0</span>
     </a>
@@ -839,7 +854,7 @@ again."</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="reading-the-site-llms-txt"><a class="anchor" href="#reading-the-site-llms-txt"></a>Reading the site — <code>llms.txt</code></h2>
+<h2 id="reading-the-site-llms-txt-and-the-agent-artifacts"><a class="anchor" href="#reading-the-site-llms-txt-and-the-agent-artifacts"></a>Reading the site — <code>llms.txt</code> and the agent artifacts</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Every build publishes <code>llms.txt</code> (a Markdown index) and <code>llms-full.txt</code> (a full
@@ -849,6 +864,80 @@ scraping rendered HTML. Each published version also has its own pair under its U
 prefix, for an agent that needs a specific release. Configuration (the <code>summary</code> blockquote, excluding specific
 pages) lives with the rest of this site&#8217;s build-time integrations, not here — see
 <a href="../reference-integrations/" class="xref page">Integrations</a>.</p>
+</div>
+<div class="paragraph">
+<p>For an agent working inside a project that installed one particular version, each
+version also publishes a Markdown rendition of every page, a chunk per section (code
+included) and a manifest of page metadata under <code>_agent/</code>, and the site root lists every
+published version in <code>_agent/versions.json</code>. <code>llms.txt</code> is where an agent starts: it
+links to the renditions and marks deprecated pages. They cover the same pages as the HTML a human reads, version by
+version, with nothing to scrape. The file tree and fields are in
+<a href="../reference-integrations/" class="xref page">Integrations</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="describing-a-page-for-agents"><a class="anchor" href="#describing-a-page-for-agents"></a>Describing a page for agents</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Five optional page attributes tell a reading agent what a page is, from which version it
+applies and whether to trust it. They go in the page header like any other AsciiDoc
+attribute, and a page that sets none of them builds exactly as before.</p>
+</div>
+<div class="tableblock-wrap"><div class="tablecontainer"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Attribute</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>:page-kind:</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What sort of page this is: <code>concept</code>, <code>tutorial</code>, <code>guide</code>,
+<code>reference</code>, <code>migration</code>, <code>release-notes</code>, <code>faq</code> or <code>contributing</code>. A site adds its own
+kinds with <code>agent.kinds</code> (see <a href="../reference-antora-descriptor-configuration/" class="xref page">Antora Descriptor</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>:page-since:</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The version that introduced what the page documents, as <code>5.2</code> or
+<code>5.2.1</code>. Only the shape is checked, not that docs for that version are published.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>:page-deprecated:</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Present means deprecated, even with no value. A value, if any, is
+the free-text reason.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>:page-replaced-by:</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A page ID (the string <code>xref:</code> accepts), resolved from this page&#8217;s
+own component, version and module. Needs <code>:page-deprecated:</code>, and must name another page.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>:page-symbols:</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comma-separated names the page documents, such as API symbols.</p></td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="listingblock">
+<div class="content">
+<pre class="shiki highlight"><code data-lang="asciidoc"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4;--shiki-light-bg:#1E1E1E;--shiki-dark-bg:#1E1E1E"><span class="line"><span style="--shiki-light:#569CD6;--shiki-light-font-weight:bold;--shiki-dark:#569CD6;--shiki-dark-font-weight:bold">= Streaming (legacy)</span></span>
+<span class="line"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">:page-kind:</span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178"> guide</span></span>
+<span class="line"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">:page-since:</span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178"> 4.1</span></span>
+<span class="line"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">:page-deprecated:</span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178"> Superseded by the streaming API</span></span>
+<span class="line"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">:page-replaced-by:</span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178"> main:guides-streaming.adoc</span></span>
+<span class="line"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">:page-symbols:</span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178"> createStream, StreamOptions</span></span></span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An unknown <code>:page-kind:</code>, a <code>:page-since:</code> that is not a version, and a
+<code>:page-replaced-by:</code> that resolves to no page (or to the page itself, or sits on a page
+that is not deprecated) are reported as errors, so the strict build fails on them. These
+values are only checked, and only published, while agent documentation is on.</p>
 </div>
 </div>
 </div>
@@ -1055,7 +1144,7 @@ than silently drifting into undocumented territory.</p>
 <footer class="site-footer">
   <div class="dt-grid-layout dt-grid-layout--with-margin site-footer__grid">
     <div class="dt-grid-layout__item site-footer__col site-footer__brand">
-      <a class="site-footer__brand-link" href="../../../1.4.1/">
+      <a class="site-footer__brand-link" href="../../../1.5.0/">
         <img class="site-footer__logo site-footer__logo--light" src="../../../_/product-logo.png" width="24" height="24" alt="">
         <img class="site-footer__logo site-footer__logo--dark" src="../../../_/product-logo-dark.png" width="24" height="24" alt="">
         <span class="dt-text dt-text--label-l-high">Docouture</span>

@@ -7,7 +7,7 @@ directly, a set of agent skills can write and maintain it, and a ledger keeps th
 writing honest instead of letting it decay into "AI-authored once and never touched
 again."
 
-== Reading the site — `llms.txt`
+== Reading the site — `llms.txt` and the agent artifacts
 
 Every build publishes `llms.txt` (a Markdown index) and `llms-full.txt` (a full
 Markdown dump) at the site root, the https://llmstxt.org[llms.txt
@@ -16,6 +16,51 @@ scraping rendered HTML. Each published version also has its own pair under its U
 prefix, for an agent that needs a specific release. Configuration (the `summary` blockquote, excluding specific
 pages) lives with the rest of this site's build-time integrations, not here — see
 xref:main:reference-integrations.adoc[].
+
+For an agent working inside a project that installed one particular version, each
+version also publishes a Markdown rendition of every page, a chunk per section (code
+included) and a manifest of page metadata under `_agent/`, and the site root lists every
+published version in `_agent/versions.json`. `llms.txt` is where an agent starts: it
+links to the renditions and marks deprecated pages. They cover the same pages as the HTML a human reads, version by
+version, with nothing to scrape. The file tree and fields are in
+xref:main:reference-integrations.adoc[].
+
+== Describing a page for agents
+
+Five optional page attributes tell a reading agent what a page is, from which version it
+applies and whether to trust it. They go in the page header like any other AsciiDoc
+attribute, and a page that sets none of them builds exactly as before.
+
+[cols="1,2"]
+|===
+|Attribute |Meaning
+
+|`:page-kind:` |What sort of page this is: `concept`, `tutorial`, `guide`,
+`reference`, `migration`, `release-notes`, `faq` or `contributing`. A site adds its own
+kinds with `agent.kinds` (see xref:main:reference-antora-descriptor-configuration.adoc[]).
+|`:page-since:` |The version that introduced what the page documents, as `5.2` or
+`5.2.1`. Only the shape is checked, not that docs for that version are published.
+|`:page-deprecated:` |Present means deprecated, even with no value. A value, if any, is
+the free-text reason.
+|`:page-replaced-by:` |A page ID (the string `xref:` accepts), resolved from this page's
+own component, version and module. Needs `:page-deprecated:`, and must name another page.
+|`:page-symbols:` |Comma-separated names the page documents, such as API symbols.
+|===
+
+[,asciidoc]
+----
+= Streaming (legacy)
+:page-kind: guide
+:page-since: 4.1
+:page-deprecated: Superseded by the streaming API
+:page-replaced-by: main:guides-streaming.adoc
+:page-symbols: createStream, StreamOptions
+----
+
+An unknown `:page-kind:`, a `:page-since:` that is not a version, and a
+`:page-replaced-by:` that resolves to no page (or to the page itself, or sits on a page
+that is not deprecated) are reported as errors, so the strict build fails on them. These
+values are only checked, and only published, while agent documentation is on.
 
 == Writing the site — agent skills
 

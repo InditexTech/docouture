@@ -167,3 +167,8 @@ antora:
     # not a redirect stub — once a first release tag exists.
     - require: '@inditextech/docouture-antora-extensions'
       duplicate_latest_version: true
+      # On by default: every version also publishes agent-ready artifacts under
+      # `_agent/` (a Markdown rendition of each page, section chunks, a page
+      # manifest, and a site-root versions.json), and `llms.txt` links to them.
+      # Uncomment to turn all of that off, page metadata checks included.
+      # agent_docs: false

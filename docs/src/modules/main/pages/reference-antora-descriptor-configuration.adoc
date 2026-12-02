@@ -105,16 +105,40 @@ only with fewer than two switchable modules, 2 → column 4), not keyed.
 
 |`summary` |Becomes the blockquote under the site title in the generated `llms.txt`.
 |`exclude` |A list of page IDs left out of both generated files (`llms.txt`,
-`llms-full.txt`).
+`llms-full.txt`) and out of the `_agent/` artifacts.
 |===
 
 Both keys are optional, and apply to the version whose `antora.yml` declares them: each
 version's own `llms.txt` / `llms-full.txt` uses its own `summary` and `exclude`, and the
 site-root pair uses the latest version's. See xref:main:reference-integrations.adoc[].
 
-== Why these three live here, not in the playbook
+== `agent` — read by `@inditextech/docouture-antora-extensions`
+
+[cols="1,2"]
+|===
+|Key |Effect
+
+|`kinds` |A list of page kinds, added to the default set (`concept`, `tutorial`,
+`guide`, `reference`, `migration`, `release-notes`, `faq`, `contributing`) that a page may
+declare with `:page-kind:`.
+|===
+
+[,yaml]
+----
+agent:
+  kinds:
+    - api
+----
+
+The key is optional. The kinds a component accepts are the defaults plus every `kinds`
+entry declared by _any_ version of it, so a frozen older release never fails the build
+because a kind was declared in a later version. A value that is not a list of non-empty
+strings is reported as an error and ignored. The kinds are only checked while agent
+documentation is published (see xref:main:reference-ai-first-approach.adoc[]).
+
+== Why these four live here, not in the playbook
 
 `site.keys` in the playbook is declared a flat primitive map — it cannot carry a
 nested list. The component descriptor is the one place a nested structure can be
-authored per-component, which is why `nav_modules`/`footer`/`llms` all live here
+authored per-component, which is why `nav_modules`/`footer`/`llms`/`agent` all live here
 instead.

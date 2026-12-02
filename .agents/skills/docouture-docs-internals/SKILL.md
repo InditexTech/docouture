@@ -16,7 +16,9 @@ and the two page patterns (home vs. content) worth copying rather than reinventi
   (promoted sections, or one per artifact in a monorepo).
 - `reference/antora-extensions.md` — what `@inditextech/docouture-antora-extensions` (a
   different kind of extension from the authoring blocks in `docouture-writing-docs-pages`)
-  provides: the module switcher, site footer, search index and `llms.txt` generation.
+  provides: the module switcher, site footer, search index, `llms.txt` generation and the
+  agent-ready `_agent/` artifacts (a Markdown rendition of every page, section chunks, a
+  page manifest, a list of published versions).
 
 For AsciiDoc authoring itself — xrefs, admonitions, code blocks, this site's custom
 blocks — see the `docouture-writing-docs-pages` skill. For *which* modules/pages a site

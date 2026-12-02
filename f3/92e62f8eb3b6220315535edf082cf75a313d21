@@ -1,0 +1,55 @@
+code/packages/antora-extensions/lib/agent-layout.js
+  s_483d62c6242f9c::t_5f9c07dbe65f8e 1-82
+code/packages/antora-extensions/lib/agent-layout.spec.js
+  s_483d62c6242f9c::t_77631cc0d2b0b9 1-85
+code/packages/antora-extensions/lib/agent-links.js
+  s_5ebee654ad00be::t_e6b34bd984aeef 1-101
+code/packages/antora-extensions/lib/agent-links.spec.js
+  s_d5ca92acd96446::t_1669db00a3846e 1-143
+code/packages/antora-extensions/lib/duplicate-latest-version.js
+  s_d5ca92acd96446::t_77d84ff8f48a4d 7-8,11-13,96-122,129,134,165,168,171-173,176,191-204
+code/packages/antora-extensions/lib/duplicate-latest-version.spec.js
+  s_d5ca92acd96446::t_beaea5df358b4c 10,35,43,45-48,213-388
+code/packages/antora-extensions/lib/eligible-pages.js
+  s_5ebee654ad00be::t_c4e80978c4fdc8 1-80
+code/packages/antora-extensions/lib/page-metadata.js
+  s_483d62c6242f9c::t_da70eed67bbb98 1-202
+code/packages/antora-extensions/lib/page-metadata.spec.js
+  s_483d62c6242f9c::t_b3456e716dfca7 1-271
+code/packages/antora-extensions/lib/page-sections.js
+  s_5ebee654ad00be::t_1e12fb415f0534 1-71
+code/packages/antora-extensions/lib/page-sections.spec.js
+  s_d5ca92acd96446::t_6e6658080af78a 1-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f392e62f8eb3b6220315535edf082cf75a313d21",
+  "prompts": {},
+  "sessions": {
+    "s_483d62c6242f9c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de7bdd257ffeKtKn6CqBjz79MN",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    },
+    "s_5ebee654ad00be": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcefe213dffe15NyL8IgdN2mVX",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    },
+    "s_d5ca92acd96446": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcdaf5c0fffefI5Qqt89IhB3FT",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

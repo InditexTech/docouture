@@ -1,0 +1,55 @@
+# Docouture
+
+## Docouture
+
+- [Docouture](https://inditextech.github.io/docouture/prerelease/_agent/pages/ROOT/index.md): A documentation platform built on Antora — scaffold, write and publish a real documentation site with one CLI.
+
+## Documentation
+
+- [Additional information](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/additional-information-overview.md): Entry point for the docouture changelog, release notes and FAQ.
+- [Architecture](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/architecture.md): How docouture turns a git repository into a themed, versioned Antora documentation site: its packages and how they fit together.
+- [Contributing](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/contributing.md): How to contribute to docouture: the CLA, the development repository and where the full guide lives.
+- [FAQ](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/faq.md): Frequently asked questions about what docouture is, what it ships and how to use it.
+- [Glossary](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/glossary.md): Definitions of the Antora and docouture terms used across this site, such as component, module and version.
+- [Adding a module](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-adding-a-module.md): Add a module to a scaffolded site beyond the default ROOT and main, and wire it into the navigation.
+- [Adding a page](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-adding-a-page.md): Create an AsciiDoc page under a module's pages directory and add it to the module's navigation.
+- [Branching model](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-branching-model.md): Choose between trunk-based and git-flow branching with docouture new --flow, and switch later.
+- [Branding &amp; customization](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-branding.md): Make a scaffolded site look like the product it documents: landing page, favicon and product logo.
+- [Content &amp; structure](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-content-structure.md): How a scaffolded site's shape grows over time: new modules, new pages and navigation changes.
+- [Icon gallery](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-icon-gallery.md): Every icon the UI bundle ships, so you never have to guess an icon name.
+- [Landing page modifications](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-landing-page-modifications.md): Customize the ROOT landing page: the hero, its page attributes and the blocks the home layout renders.
+- [Modifying the navigation](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-modifying-the-navigation.md): Edit a module's nav.adoc, a plain AsciiDoc unordered list, to change the site navigation.
+- [Guides](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-overview.md): Task-oriented how-tos for a scaffolded site: content, branding, versioning and publishing.
+- [Publishing a documentation](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-publishing-a-documentation.md): The workflows docouture new scaffolds to build, verify and publish the documentation site.
+- [Releasing a documentation](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-releasing-a-documentation.md): Cut a docs release with the docouture-release workflow: triggers, version sources and republishing a version.
+- [Setup a favicon](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-setup-a-favicon.md): Set the browser tab icon through site.keys.favicon in antora-playbook.yml.
+- [Setup the product logo](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-setup-the-product-logo.md): Set the side-menu brand mark through site.keys.product_logo in antora-playbook.yml.
+- [Versioning modes](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-versioning-modes.md): The two versioning modes docouture new offers, versioned and standalone, and how to choose between them.
+- [Versioning &amp; publishing](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/guides-versioning-publishing.md): Take a site from a local build to a published, versioned one: modes, branching, releasing and publishing.
+- [About](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/index.md): What docouture is: an Antora content pipeline, a themed UI bundle and a CLI for documentation sites.
+- [Prerequisites](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/prerequisites.md): What must be true before scaffolding a site, and before a scaffolded site builds and publishes.
+- [Quickstart](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/quickstart.md): Scaffold a docouture site and see it running locally.
+- [AI-First approach](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-ai-first-approach.md): How docouture publishes llms.txt and per-page Markdown for coding agents, the page metadata attributes and the agent skills.
+- [Antora Descriptor](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-antora-descriptor-configuration.md): Every key of docs/src/antora.yml, the Antora component descriptor, including nav_modules, footer, llms and agent.
+- [Antora Playbook](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-antora-playbook-configuration.md): Every key of antora-playbook.yml, Antora's entry-point configuration, as used by this site.
+- [AsciiDoc basics](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-asciidoc-basics.md): Plain AsciiDoc syntax, nothing docouture-specific, rendered live.
+- [AsciiDoc](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-asciidoc.md): Every AsciiDoc block and macro the docouture toolchain understands, each rendered live.
+- [CLI](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-cli.md): Every docouture command with its arguments and flags, taken from the CLI's own help.
+- [Configuration](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-configuration.md): The two files that configure a docouture site, the Antora playbook and the component descriptor, and every key in each.
+- [Custom AsciiDoc components](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-custom-asciidoc-components.md): docouture's own AsciiDoc blocks and macros, such as tabs, cards and accordion, with live examples.
+- [Integrations](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-integrations.md): Build-time and content capabilities every scaffolded site ships: search, llms.txt, agent artifacts, redirects and more.
+- [Reference](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-overview.md): What each piece of docouture is: configuration, CLI, UI bundle, AsciiDoc, integrations and the AI-first approach.
+- [UI Bundle](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/reference-ui-bundle.md): The themed Antora UI bundle: its built-in chrome, layouts and partials.
+- [Structure](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/structure.md): How the docouture Nx and pnpm monorepo is laid out, and what a scaffolded site contains.
+- [Changelog](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/changelog/index.md): docouture's own Keep a Changelog record of every change, generated from code/CHANGELOG.md.
+- [v1.0.0](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-0-0.md): docouture 1.0.0: scaffold, version, theme and publish a documentation site from the repository it documents.
+- [v1.1.0](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-1-0.md): docouture 1.1.0: the docs release workflow follows a code release on its own, and one repeated link no longer dominates the link check.
+- [v1.1.1](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-1-1.md): docouture 1.1.1: a release-type guard fix in the docs release workflow.
+- [v1.2.0](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-2-0.md): docouture 1.2.0: workflow and script fixes, picked up by running docouture upgrade, with an upgrade checklist.
+- [v1.3.0](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-3-0.md): docouture 1.3.0: removes check-links; run docouture upgrade to clean up existing sites.
+- [v1.3.1](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-3-1.md): docouture 1.3.1: a security patch raising the minimum handlebars version to 4.7.10.
+- [v1.3.2](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-3-2.md): docouture 1.3.2: an accurate release preview for combined code and docs releases, and a fix for ampersands in page attributes.
+- [v1.4.0](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-4-0.md): docouture 1.4.0: choose where a versioned site's docs release version comes from: descriptor, github-release or tag-bump.
+- [v1.4.1](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-4-1.md): docouture 1.4.1: under the github-release version source, a docs-only docs/release pull request republishes the docs.
+- [v1.5.0](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-5-0.md): docouture 1.5.0: per-page Markdown, chunks and a manifest for coding agents, page metadata attributes and an exports map.
+- [Release notes](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/index.md): What changed for users in each docouture release, newest first.

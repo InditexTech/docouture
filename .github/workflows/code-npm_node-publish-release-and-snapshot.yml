@@ -899,13 +899,50 @@ jobs:
             (cd "packages/$pkg" && pnpm publish --access public --no-git-checks)
           done
 
+      # Best effort, so the docs job the GitHub Release below triggers (it
+      # checks out main and runs `pnpm install --frozen-lockfile` in docs/) builds
+      # with the version just released instead of the previous one; see
+      # InditexTech/docouture#325. npm serves a new version minutes after
+      # `pnpm publish` returns, so wait until the exact install the docs jobs
+      # run succeeds. `--ignore-scripts` because this job holds the publish
+      # credentials. On timeout the pins are restored in the next step and the
+      # release goes ahead as before: stale docs pins, bumped by hand.
+      - name: Docs / Pin docouture packages to the release
+        id: docs-pins
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          RELEASE_VERSION: ${{ steps.update-changelog.outputs.version }}
+        run: |
+          node .github/scripts/pin-docs-to-release.mjs "$RELEASE_VERSION"
+          if git diff --quiet -- docs/package.json; then
+            echo "docs/package.json already pins ${RELEASE_VERSION}; nothing to do."
+            exit 0
+          fi
+          cd docs
+          deadline=$((SECONDS + 600))
+          until pnpm install --lockfile-only --no-frozen-lockfile --loglevel warn \
+            && pnpm install --frozen-lockfile --ignore-scripts --loglevel warn; do
+            if (( SECONDS >= deadline )); then
+              echo "::warning::docouture ${RELEASE_VERSION} was not installable from the registry within 10 minutes; the docs pins stay as they were and need a manual bump."
+              exit 0
+            fi
+            echo "docouture ${RELEASE_VERSION} is not installable yet; retrying in 15 s."
+            sleep 15
+          done
+          echo "pinned=true" >> "$GITHUB_OUTPUT"
+
+      - name: Docs / Restore the pins if they were not applied
+        if: steps.docs-pins.outputs.pinned != 'true'
+        run: git checkout -- docs/package.json docs/pnpm-lock.yaml
+
       - name: Release / Commit and Tag
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         working-directory: code
         run: |
           version='${{ steps.update-changelog.outputs.version }}'
-          git add package.json packages/*/package.json CHANGELOG.md
+          git add package.json packages/*/package.json CHANGELOG.md ../docs/package.json ../docs/pnpm-lock.yaml
           git commit -S -m "chore: release ${version} Signed-off-by: srvcosoitxtech <oso@inditex.com>" --no-verify
           git tag -a -m "Release ${version}" "${version}"
           # actions/checkout leaves HEAD detached, not on a local branch named

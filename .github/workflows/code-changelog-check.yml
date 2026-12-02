@@ -44,8 +44,8 @@ jobs:
         with:
           node-version-file: code/.tool-versions
 
-      - name: Test the changelog script
-        run: node --test .github/scripts/changelog-from-prs.test.mjs
+      - name: Test the release scripts
+        run: node --test .github/scripts/*.test.mjs
 
       # Fork PRs get a read-only token, so the result goes to the job summary
       # rather than a PR comment.

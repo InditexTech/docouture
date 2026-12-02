@@ -1,0 +1,111 @@
+docs/src/modules/main/pages/additional-information-overview.adoc
+  s_5510b42ff48857::t_24aba162efb78c 2-3
+docs/src/modules/main/pages/architecture.adoc
+  s_5510b42ff48857::t_8f4eb72716a1e9 2-3
+docs/src/modules/main/pages/changelog/index.adoc
+  s_5510b42ff48857::t_c723be6ddcf3c9 2-3
+docs/src/modules/main/pages/contributing.adoc
+  s_5510b42ff48857::t_265a619b47c312 2-3
+docs/src/modules/main/pages/faq.adoc
+  s_5510b42ff48857::t_cf49535f98989b 2-3
+docs/src/modules/main/pages/glossary.adoc
+  s_5510b42ff48857::t_93304d666ab213 2-3
+docs/src/modules/main/pages/guides-adding-a-module.adoc
+  s_5510b42ff48857::t_7688de8dbfe306 2-3
+docs/src/modules/main/pages/guides-adding-a-page.adoc
+  s_5510b42ff48857::t_13cdbc1fa86587 2-3
+docs/src/modules/main/pages/guides-branching-model.adoc
+  s_5510b42ff48857::t_55a0b2445091ae 2-3
+docs/src/modules/main/pages/guides-branding.adoc
+  s_5510b42ff48857::t_bbee383d560a33 2-3
+docs/src/modules/main/pages/guides-content-structure.adoc
+  s_5510b42ff48857::t_f05613691c7061 2-3
+docs/src/modules/main/pages/guides-icon-gallery.adoc
+  s_5510b42ff48857::t_1a8a24033fdb5e 2-3
+docs/src/modules/main/pages/guides-landing-page-modifications.adoc
+  s_5510b42ff48857::t_48651ef20056bd 2-3
+docs/src/modules/main/pages/guides-modifying-the-navigation.adoc
+  s_5510b42ff48857::t_cced3e35b799f9 2-3
+docs/src/modules/main/pages/guides-overview.adoc
+  s_5510b42ff48857::t_8f530bbdd6f723 2-3
+docs/src/modules/main/pages/guides-publishing-a-documentation.adoc
+  s_5510b42ff48857::t_7fc11fe401c90a 2-3
+docs/src/modules/main/pages/guides-releasing-a-documentation.adoc
+  s_5510b42ff48857::t_a9b7240b481458 2-3
+docs/src/modules/main/pages/guides-setup-a-favicon.adoc
+  s_5510b42ff48857::t_4c101d19e5bff1 2-3
+docs/src/modules/main/pages/guides-setup-the-product-logo.adoc
+  s_5510b42ff48857::t_18be7b07d7cabc 2-3
+docs/src/modules/main/pages/guides-versioning-modes.adoc
+  s_5510b42ff48857::t_664878a9cf039e 2-3
+docs/src/modules/main/pages/guides-versioning-publishing.adoc
+  s_5510b42ff48857::t_42da36cfb173eb 2-3
+docs/src/modules/main/pages/index.adoc
+  s_5510b42ff48857::t_8898ec99e62301 2-3
+docs/src/modules/main/pages/prerequisites.adoc
+  s_5510b42ff48857::t_74cbd83255c573 2-3
+docs/src/modules/main/pages/quickstart.adoc
+  s_5510b42ff48857::t_f360c065df9bb1 2-3
+docs/src/modules/main/pages/reference-ai-first-approach.adoc
+  s_5510b42ff48857::t_769892202bd659 2-3
+docs/src/modules/main/pages/reference-antora-descriptor-configuration.adoc
+  s_5510b42ff48857::t_87d1c33b125294 2-3
+docs/src/modules/main/pages/reference-antora-playbook-configuration.adoc
+  s_5510b42ff48857::t_3b81b8a7465098 2-3
+docs/src/modules/main/pages/reference-asciidoc-basics.adoc
+  s_5510b42ff48857::t_6d48e6da98634b 2-3
+docs/src/modules/main/pages/reference-asciidoc.adoc
+  s_5510b42ff48857::t_4d0eb9cea79b14 2-3
+docs/src/modules/main/pages/reference-cli.adoc
+  s_5510b42ff48857::t_928a43e45dcdab 2-3
+docs/src/modules/main/pages/reference-configuration.adoc
+  s_5510b42ff48857::t_8e7ad8605af7fe 2-3
+docs/src/modules/main/pages/reference-custom-asciidoc-components.adoc
+  s_5510b42ff48857::t_a26326ef34787c 2-3
+docs/src/modules/main/pages/reference-integrations.adoc
+  s_5510b42ff48857::t_64572cbae96506 2-3
+docs/src/modules/main/pages/reference-overview.adoc
+  s_5510b42ff48857::t_a3d33b37aa9fb1 2-3
+docs/src/modules/main/pages/reference-ui-bundle.adoc
+  s_5510b42ff48857::t_79c66a60e1c4c7 2-3
+docs/src/modules/main/pages/release-notes/1-0-0.adoc
+  s_5510b42ff48857::t_77106c35abfc0e 2-3
+docs/src/modules/main/pages/release-notes/1-1-0.adoc
+  s_5510b42ff48857::t_1a1d38db2a9bb7 2-3
+docs/src/modules/main/pages/release-notes/1-1-1.adoc
+  s_5510b42ff48857::t_2e57f034a49f86 2-3
+docs/src/modules/main/pages/release-notes/1-2-0.adoc
+  s_5510b42ff48857::t_0636229ed03e8e 2-3
+docs/src/modules/main/pages/release-notes/1-3-0.adoc
+  s_5510b42ff48857::t_8bda9ee4950c5f 2-3
+docs/src/modules/main/pages/release-notes/1-3-1.adoc
+  s_5510b42ff48857::t_9b3993f9d70b69 2-3
+docs/src/modules/main/pages/release-notes/1-3-2.adoc
+  s_5510b42ff48857::t_a6c97e79f14a35 2-3
+docs/src/modules/main/pages/release-notes/1-4-0.adoc
+  s_5510b42ff48857::t_6208a578d7bf6c 2-3
+docs/src/modules/main/pages/release-notes/1-4-1.adoc
+  s_5510b42ff48857::t_88faba2739062d 2-3
+docs/src/modules/main/pages/release-notes/1-5-0.adoc
+  s_5510b42ff48857::t_d56e2482d081b4 2-3
+docs/src/modules/main/pages/release-notes/index.adoc
+  s_5510b42ff48857::t_8c6f310ec1f37d 2-3
+docs/src/modules/main/pages/structure.adoc
+  s_5510b42ff48857::t_116c6044fa1568 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d9c0b45e9ec3c7e994cc04351bce805eb8d3187f",
+  "prompts": {},
+  "sessions": {
+    "s_5510b42ff48857": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dca209bc2ffeOErHFy2AZkAJua",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

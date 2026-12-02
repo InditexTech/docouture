@@ -1,4 +1,6 @@
 = v1.3.0
+:page-kind: release-notes
+:description: docouture 1.3.0: removes check-links; run docouture upgrade to clean up existing sites.
 
 [.lead]
 This release removes `check-links`. Existing sites are cleaned up by running

@@ -1,4 +1,6 @@
 = v1.1.0
+:page-kind: release-notes
+:description: docouture 1.1.0: the docs release workflow follows a code release on its own, and one repeated link no longer dominates the link check.
 
 [.lead]
 This release makes the docs release workflow follow a real code release on its own, and

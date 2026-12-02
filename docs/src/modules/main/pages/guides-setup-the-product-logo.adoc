@@ -1,4 +1,6 @@
 = Setup the product logo
+:page-kind: guide
+:description: Set the side-menu brand mark through site.keys.product_logo in antora-playbook.yml.
 
 The side-menu brand mark next to the site title is `site.keys.product_logo` (and, for
 the dark theme, `product_logo_dark`), served the same way the favicon is — from

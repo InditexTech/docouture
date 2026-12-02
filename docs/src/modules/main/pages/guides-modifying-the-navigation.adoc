@@ -1,4 +1,6 @@
 = Modifying the navigation
+:page-kind: guide
+:description: Edit a module's nav.adoc, a plain AsciiDoc unordered list, to change the site navigation.
 
 Each module's `nav.adoc` is a plain https://asciidoc.org[AsciiDoc] unordered list.
 Nesting is list depth

@@ -1,4 +1,6 @@
 = v1.4.0
+:page-kind: release-notes
+:description: docouture 1.4.0: choose where a versioned site's docs release version comes from: descriptor, github-release or tag-bump.
 
 [.lead]
 A versioned site can now choose where its docs release version comes from. The default is

@@ -1,4 +1,6 @@
 = Content & structure
+:page-kind: guide
+:description: How a scaffolded site's shape grows over time: new modules, new pages and navigation changes.
 
 How a scaffolded site's shape grows over time: new modules, new pages within them, and
 the `nav.adoc` list that makes both reachable from the side menu.

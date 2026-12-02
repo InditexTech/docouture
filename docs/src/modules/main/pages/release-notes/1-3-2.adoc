@@ -1,4 +1,6 @@
 = v1.3.2
+:page-kind: release-notes
+:description: docouture 1.3.2: an accurate release preview for combined code and docs releases, and a fix for ampersands in page attributes.
 
 [.lead]
 Two fixes. The release preview now tells the truth for pull requests that release code and

@@ -1,4 +1,6 @@
 = v1.3.1
+:page-kind: release-notes
+:description: docouture 1.3.1: a security patch raising the minimum handlebars version to 4.7.10.
 
 [.lead]
 A security patch for v1.3.0 and earlier. It raises the minimum `handlebars` version to

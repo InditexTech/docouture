@@ -1,4 +1,6 @@
 = Release notes
+:page-kind: release-notes
+:description: What changed for users in each docouture release, newest first.
 
 What changed for users in each release, newest first — in contrast to
 xref:main:changelog/index.adoc[Changelog], the unabridged commit-level record.

@@ -1,4 +1,6 @@
 = v1.5.0
+:page-kind: release-notes
+:description: docouture 1.5.0: per-page Markdown, chunks and a manifest for coding agents, page metadata attributes and an exports map.
 
 [.lead]
 Every build now also publishes documentation an AI coding agent can read directly: a

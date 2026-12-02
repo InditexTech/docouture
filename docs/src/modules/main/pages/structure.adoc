@@ -1,4 +1,6 @@
 = Structure
+:page-kind: concept
+:description: How the docouture Nx and pnpm monorepo is laid out, and what a scaffolded site contains.
 
 docouture is an https://nx.dev[Nx]/https://pnpm.io[pnpm] monorepo. What a scaffolded
 site actually depends on is a small slice of it — the rest is how docouture itself is

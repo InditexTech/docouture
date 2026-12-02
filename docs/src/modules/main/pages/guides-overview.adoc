@@ -1,4 +1,6 @@
 = Guides
+:page-kind: guide
+:description: Task-oriented how-tos for a scaffolded site: content, branding, versioning and publishing.
 
 Task-oriented how-tos for a scaffolded site, grouped by what they're for:
 

@@ -1,4 +1,6 @@
 = Antora Playbook
+:page-kind: reference
+:description: Every key of antora-playbook.yml, Antora's entry-point configuration, as used by this site.
 
 `antora-playbook.yml` is Antora's single entry-point config file — this site's own
 copy is the ground truth; what follows is what each key it sets actually does.

@@ -1,4 +1,6 @@
 = AsciiDoc
+:page-kind: reference
+:description: Every AsciiDoc block and macro the docouture toolchain understands, each rendered live.
 
 Every block and macro this scaffold's toolchain understands, each rendered live so
 you can see what it actually looks like before reaching for it in real content.

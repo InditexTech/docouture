@@ -1,4 +1,6 @@
 = Versioning modes
+:page-kind: guide
+:description: The two versioning modes docouture new offers, versioned and standalone, and how to choose between them.
 
 `docouture new --mode` offers two shapes, both real and releasable — decided once, at
 scaffold time (`docouture upgrade` never changes it).

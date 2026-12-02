@@ -1,4 +1,6 @@
 = Custom AsciiDoc components
+:page-kind: reference
+:description: docouture's own AsciiDoc blocks and macros, such as tabs, cards and accordion, with live examples.
 :page-toclevels: 3
 :experimental:
 

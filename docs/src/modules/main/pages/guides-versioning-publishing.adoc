@@ -1,4 +1,6 @@
 = Versioning & publishing
+:page-kind: guide
+:description: Take a site from a local build to a published, versioned one: modes, branching, releasing and publishing.
 
 Taking a site from a local build to a published, versioned one: the mode chosen at
 scaffold time, cutting a release, and the workflows that actually publish it.

@@ -1,4 +1,6 @@
 = v1.2.0
+:page-kind: release-notes
+:description: docouture 1.2.0: workflow and script fixes, picked up by running docouture upgrade, with an upgrade checklist.
 
 [.lead]
 Existing sites only get this release's workflow and script fixes by running

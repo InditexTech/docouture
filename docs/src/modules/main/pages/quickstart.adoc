@@ -1,4 +1,6 @@
 = Quickstart
+:page-kind: tutorial
+:description: Scaffold a docouture site and see it running locally.
 
 Scaffold a site and see it running locally.
 

@@ -1,4 +1,6 @@
 = v1.4.1
+:page-kind: release-notes
+:description: docouture 1.4.1: under the github-release version source, a docs-only docs/release pull request republishes the docs.
 
 [.lead]
 A patch release. Under the `github-release` version source, a docs-only pull request

@@ -1,4 +1,6 @@
 = Additional information
+:page-kind: concept
+:description: Entry point for the docouture changelog, release notes and FAQ.
 
 * xref:main:changelog/index.adoc[Changelog]
 * xref:main:release-notes/index.adoc[Release notes]

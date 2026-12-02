@@ -9,6 +9,12 @@
   },
   "license": "SEE LICENSE IN NOTICE",
   "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./html-to-markdown": "./lib/html-to-markdown.js",
+    "./resources/*": "./resources/*",
+    "./package.json": "./package.json"
+  },
   "files": [
     "index.js",
     "lib",

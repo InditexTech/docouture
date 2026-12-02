@@ -4,7 +4,7 @@
 
 'use strict'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 const htmlToMarkdown = require('./html-to-markdown')
 
@@ -96,5 +96,69 @@ describe('htmlToMarkdown', () => {
       '</td>' +
       '</tr></table></div>'
     expect(htmlToMarkdown(html)).toBe('> **Note**\n> Example\n>\n> See the docs.')
+  })
+})
+
+describe('htmlToMarkdown rewriteHref', () => {
+  it('rewrites a link target and reports the anchor tag', () => {
+    const calls = []
+    const rewriteHref = (value, info) => {
+      calls.push([value, info])
+      return 'foo.md'
+    }
+    expect(htmlToMarkdown('<p><a href="../guides/foo/">Foo</a></p>', { rewriteHref })).toBe('[Foo](foo.md)')
+    expect(calls).toEqual([['../guides/foo/', { tag: 'a' }]])
+  })
+
+  it('rewrites an image source and reports the img tag', () => {
+    const calls = []
+    const rewriteHref = (value, info) => {
+      calls.push([value, info])
+      return 'https://docs.example.com/_images/a.png'
+    }
+    const html = '<p><img src="../_images/a.png" alt="A"></p>'
+    expect(htmlToMarkdown(html, { rewriteHref })).toBe('![A](https://docs.example.com/_images/a.png)')
+    expect(calls).toEqual([['../_images/a.png', { tag: 'img' }]])
+  })
+
+  it('keeps the original target when the callback returns anything but a string', () => {
+    for (const result of [undefined, null, 42, false]) {
+      const out = htmlToMarkdown('<p><a href="../x/">X</a> <img src="a.png" alt="A"></p>', {
+        rewriteHref: () => result,
+      })
+      expect(out).toBe('[X](../x/) ![A](a.png)')
+    }
+  })
+
+  it('does not call the callback for an anchor that produces no link', () => {
+    const rewriteHref = vi.fn(() => 'nope')
+    const html = '<h2 id="x"><a class="anchor" href="#x"></a>Section</h2>'
+    expect(htmlToMarkdown(html, { rewriteHref })).toBe('## Section')
+    expect(rewriteHref).not.toHaveBeenCalled()
+  })
+
+  it('does not call the callback for an anchor without an href or an image without a src', () => {
+    const rewriteHref = vi.fn(() => 'nope')
+    expect(htmlToMarkdown('<p><a>Plain</a></p>', { rewriteHref })).toBe('Plain')
+    expect(rewriteHref).not.toHaveBeenCalled()
+  })
+
+  it('gives the same output with no options or an empty options object', () => {
+    const html = '<p><a href="https://example.com">Example</a></p>'
+    expect(htmlToMarkdown(html, {})).toBe(htmlToMarkdown(html))
+    expect(htmlToMarkdown(html, { rewriteHref: 'not a function' })).toBe('[Example](https://example.com)')
+  })
+
+  it('does not leak a callback into a later call without one', () => {
+    htmlToMarkdown('<p><a href="a">A</a></p>', { rewriteHref: () => 'rewritten' })
+    expect(htmlToMarkdown('<p><a href="a">A</a></p>')).toBe('[A](a)')
+  })
+
+  it('restores the previous state when the callback throws', () => {
+    const boom = () => {
+      throw new Error('boom')
+    }
+    expect(() => htmlToMarkdown('<p><a href="a">A</a></p>', { rewriteHref: boom })).toThrow('boom')
+    expect(htmlToMarkdown('<p><a href="a">A</a></p>')).toBe('[A](a)')
   })
 })

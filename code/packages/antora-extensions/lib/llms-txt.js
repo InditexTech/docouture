@@ -5,15 +5,10 @@
 'use strict'
 
 const htmlToMarkdown = require('./html-to-markdown')
-const resolveUrl = require('./resolve-url')
 const siteUrlParts = require('./site-url')
-
-// Mirrors search-index.js's own constants and reasoning for both: a page
-// opts out of `:page-layout: home` because the landing is marketing surface
-// assembled from block extensions, not documentation prose, and everything
-// else defaults to Antora/page-composer's own 'default' layout.
-const DEFAULT_LAYOUT_NAME = 'default'
-const HOME_LAYOUT_NAME = 'home'
+const { createPublishedUrl, pageId, renditionOutPath, versionPrefix } = require('./agent-layout')
+const { DEFAULT_LAYOUT_NAME, buildExcludedSet, collectModuleTitles, getEligiblePages } = require('./eligible-pages')
+const { DEFAULT_KINDS, validatePageMetadata } = require('./page-metadata')
 
 /**
  * Generates `llms.txt` and `llms-full.txt` at Antora build time (GH-95) and
@@ -62,9 +57,21 @@ const HOME_LAYOUT_NAME = 'home'
  * component the way footer.js resolves its own link targets; a page ID that
  * resolves to nothing is dropped with a warning rather than silently
  * matching everything or nothing.
+ *
+ * Agent artifacts (agent-docs.js): unless the extension entry sets
+ * `agent_docs: false`, every `llms.txt` entry links to its page's Markdown
+ * rendition in the version it belongs to (the root file to the latest version's
+ * own renditions, never to a `latest/` copy) instead of to the HTML page, and
+ * the entry of a deprecated page ends with `(deprecated[: reason][; use
+ * [Title](url)])`. `llms-full.txt` is untouched. A version whose pages are not
+ * published under its URL prefix gets no renditions (agent-docs.js skips it
+ * too), so its entries keep linking to HTML. Everything needed — the rendition
+ * path, the deprecation fields — is a pure function of the page, so this shares
+ * no run-time state with agent-docs.js and their order does not matter.
  */
-module.exports = function registerLlmsTxt(context) {
+module.exports = function registerLlmsTxt(context, config) {
   const logger = context.getLogger('docouture-llms-txt')
+  const agentDocs = config?.agentDocs !== false
   // Keyed the same way nav-modules.js and footer.js key their own copies of
   // the descriptor — see nav-modules.js's header for why this has to be a
   // two-phase (contentAggregated, then navigationBuilt) extension at all.
@@ -82,7 +89,15 @@ module.exports = function registerLlmsTxt(context) {
     const { baseUrl } = siteUrlParts(playbook.site?.url)
     const siteTitle = playbook.site?.title
     const components = contentCatalog.getComponents()
-    const ctx = { baseUrl, descriptors, contentCatalog, defaultLayout, logger }
+    const ctx = {
+      baseUrl,
+      descriptors,
+      contentCatalog,
+      defaultLayout,
+      logger,
+      agentDocs,
+      publishedUrl: createPublishedUrl(playbook.site?.url),
+    }
 
     // `SiteCatalog#addFile` only pushes, so two files at one path would both be
     // published (last write wins). Remember what was added and never repeat a path.
@@ -125,47 +140,6 @@ module.exports = function registerLlmsTxt(context) {
   })
 }
 
-// `<component>/<version>/`, mirroring duplicate-latest-version.js: `ROOT`
-// contributes no component segment, and a versionless component no version
-// segment. `versionSegment` is Antora's own override when a descriptor sets one.
-function versionPrefix(componentVersion) {
-  const componentSegment = componentVersion.name === 'ROOT' ? '' : componentVersion.name
-  const versionSegment = componentVersion.versionSegment ?? componentVersion.version
-  return [componentSegment, versionSegment]
-    .filter(Boolean)
-    .map((segment) => segment + '/')
-    .join('')
-}
-
-// Mirrors @antora/page-composer's own resolution (see search-index.js's own
-// note on why this reads `file.asciidoc.attributes` rather than the UI
-// model's `page.layout`, which does not exist yet at `navigationBuilt`).
-function resolveLayout(page, defaultLayout) {
-  return page.asciidoc?.attributes?.['page-layout'] || defaultLayout
-}
-
-// `tree.module` -> `tree.title` for every module nav-modules.js stamped
-// annotations onto — see this file's own header on the ordering dependency
-// that makes those stamps already present by `navigationBuilt`.
-function collectModuleTitles(componentVersion) {
-  const moduleTitleByModule = new Map()
-  for (const tree of componentVersion.navigation || []) {
-    if (tree.module) moduleTitleByModule.set(tree.module, tree.title || tree.module)
-  }
-  return moduleTitleByModule
-}
-
-function getEligiblePages(componentVersion, contentCatalog, defaultLayout, excluded) {
-  return contentCatalog.getPages(
-    (page) =>
-      page.out &&
-      page.src.component === componentVersion.name &&
-      page.src.version === componentVersion.version &&
-      resolveLayout(page, defaultLayout) !== HOME_LAYOUT_NAME &&
-      !excluded.has(page.pub.url)
-  )
-}
-
 // One page's worth of output, kept structured so the same entry can feed both
 // the root pair and the version's own pair: the grouping heading is only
 // decided when a pair is built, since it depends on whether that pair spans
@@ -174,15 +148,50 @@ function getEligiblePages(componentVersion, contentCatalog, defaultLayout, exclu
 function buildPageItem(page, moduleTitle, componentTitle, baseUrl) {
   const title = page.asciidoc?.doctitle
   if (!title) return undefined
+  const url = baseUrl + page.pub.url
   return {
+    page,
     moduleTitle,
     componentTitle,
     title,
     pubUrl: page.pub.url,
-    url: baseUrl + page.pub.url,
+    url,
+    // What `llms.txt` links to and appends: the HTML page unless
+    // linkToRenditions swaps in the Markdown rendition and a deprecation note.
+    entryUrl: url,
+    note: '',
     description: page.asciidoc?.attributes?.description || '',
     full: buildFullEntry(title, page, baseUrl),
   }
+}
+
+// Points every item at its page's Markdown rendition (agent-docs.js) and adds
+// the deprecation note. The caller has already checked the renditions exist.
+function linkToRenditions(items, prefix, ctx) {
+  const { contentCatalog, publishedUrl } = ctx
+  const rendered = new Set(items.map((item) => item.page))
+  const renditionUrl = (page) => publishedUrl('/' + renditionOutPath(prefix, page))
+  for (const item of items) {
+    item.entryUrl = renditionUrl(item.page)
+    item.note = deprecationNote(item.page, { contentCatalog, rendered, renditionUrl, publishedUrl })
+  }
+}
+
+// ` (deprecated[: reason][; use [Title](url)])`, or '' for a page that is not
+// deprecated. The replacement links to its rendition when it has one (it is in
+// the same published set) and to its page otherwise. Metadata problems are
+// agent-docs.js's to report; here an invalid replacement is simply left out.
+function deprecationNote(page, { contentCatalog, rendered, renditionUrl, publishedUrl }) {
+  const { metadata } = validatePageMetadata(page, { allowedKinds: DEFAULT_KINDS, contentCatalog })
+  if (!metadata.deprecated) return ''
+  let note = 'deprecated'
+  if (metadata.deprecatedReason) note += `: ${metadata.deprecatedReason}`
+  const replacement = metadata.replacedByPage
+  if (replacement) {
+    const url = rendered.has(replacement) ? renditionUrl(replacement) : publishedUrl(replacement.pub.url)
+    note += `; use [${replacement.asciidoc?.doctitle || pageId(replacement)}](${url})`
+  }
+  return ` (${note})`
 }
 
 // Everything one component version contributes: an item for every eligible
@@ -203,6 +212,13 @@ function collectComponentVersionLlms(componentVersion, ctx) {
     if (item) items.push(item)
   }
 
+  // agent-docs.js publishes renditions for a version exactly when it has pages
+  // and all of them sit under the version's prefix — the same guard it applies.
+  const prefix = versionPrefix(componentVersion)
+  if (ctx.agentDocs && items.length && items.every((item) => item.pubUrl.startsWith('/' + prefix))) {
+    linkToRenditions(items, prefix, ctx)
+  }
+
   return { summary: descriptor.summary, items }
 }
 
@@ -221,30 +237,6 @@ function buildPair(siteTitle, summary, items, qualify) {
   }
 }
 
-function buildExcludedSet(exclude, contentCatalog, componentVersion, logger, where) {
-  const excluded = new Set()
-  if (exclude === undefined) return excluded
-  if (!Array.isArray(exclude)) {
-    logger.error('Ignoring llms.exclude in %s: expected a list of page IDs, got %s', where, typeof exclude)
-    return excluded
-  }
-
-  // Page IDs are resolved as if from the component's ROOT module, the same
-  // default context footer.js uses for its own link targets, so a bare
-  // `index.adoc` means what an author would expect and a module-qualified
-  // `sdk:index.adoc` works without naming the component.
-  const resolveContext = { component: componentVersion.name, version: componentVersion.version, module: 'ROOT' }
-  for (const spec of exclude) {
-    const url = resolveUrl(spec, contentCatalog, resolveContext)
-    if (url) {
-      excluded.add(url)
-    } else {
-      logger.error('llms.exclude entry %s in %s resolves to no page', spec, where)
-    }
-  }
-  return excluded
-}
-
 function buildFullEntry(title, page, baseUrl) {
   const markdown = htmlToMarkdown(page.contents.toString())
   return `# ${title}\n\nSource: ${baseUrl}${page.pub.url}\n\n${markdown}`
@@ -259,7 +251,7 @@ function buildLlmsTxt(siteTitle, summary, sectionsByHeading) {
     out += `\n## ${heading}\n\n`
     for (const entry of entries) {
       const description = entry.description ? `: ${entry.description}` : ''
-      out += `- [${entry.title}](${entry.url})${description}\n`
+      out += `- [${entry.title}](${entry.entryUrl})${description}${entry.note}\n`
     }
   }
 

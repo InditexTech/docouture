@@ -90,6 +90,7 @@ aggregate before it does.
 | `nav_modules[].switcher: false` | annotate a navigation tree without offering it as a module to switch to — what a landing page's own `modules/ROOT/nav.adoc` is |
 | `nav_modules[].start_page` | where the switcher and the footer send someone who picks that module; a page ID. Defaults to the first internal page in its navigation |
 | `footer` | the site footer's authored link groups: `footer.groups[].links[].{text,url}`. Group 1 is the footer's links column; group 2 is used for the modules column only on a site with fewer than two navigable modules |
+| `agent.kinds` | page kinds beyond the defaults (`concept`, `tutorial`, `guide`, `reference`, `migration`, `release-notes`, `faq`, `contributing`) that a page may name with `:page-kind:`. A list of strings; a kind declared by any version of the component is accepted in every version of it |
 
 `url` in a footer link is either a page ID — the same string you would write inside
 `xref:…[]`, resolved against that component — or a literal URL. A page ID that resolves to
@@ -97,6 +98,16 @@ nothing is dropped with a warning rather than rendered as a dead link.
 
 A page can also borrow another module's navigation with `:page-nav-module:`, which is how a
 landing in `ROOT` gets a side menu at all. See the `ui-bundle-anatomy` skill.
+
+## Agent-ready artifacts — on by default, switched off in the playbook
+
+The extension publishes `_agent/` (a Markdown rendition per page, `chunks.jsonl`, `manifest.json`, and a
+site-root `versions.json`) next to the HTML of every version, and `llms.txt` links to the renditions. It is
+**on by default**; `agent_docs: false` on the extension's playbook entry turns it off, including the check of
+the `:page-kind:` / `:page-since:` / `:page-deprecated:` / `:page-replaced-by:` / `:page-symbols:` page
+attributes. Author it snake_case (`agent_docs`), like `duplicate_latest_version`: a camelCase key survives
+Antora's playbook key rewriting as a different word and silently does nothing. With
+`duplicate_latest_version` on, the `latest/` alias also carries copies of the `llms` pair and of `_agent/**`.
 
 ## Legacy URL redirects — playbook-based, not per-ref
 

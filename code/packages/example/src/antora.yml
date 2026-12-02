@@ -108,6 +108,16 @@ llms:
   # exclude:
   #   - main:some-internal-page.adoc
 
+# Page kinds beyond the defaults (concept, tutorial, guide, reference,
+# migration, release-notes, faq, contributing), read by
+# @inditextech/docouture-antora-extensions. A page declares its kind with
+# `:page-kind: <kind>` in its header, and an unknown kind fails the build. A
+# kind declared by any version of this component is accepted in every version
+# of it. The defaults cover this site until a page needs another kind.
+# agent:
+#   kinds:
+#     - api
+
 # Site footer link groups (ui-bundle GH issue #18), read by
 # @inditextech/docouture-antora-extensions and attached to this component version
 # as `footer`. Authored here rather than in the playbook because `site.keys`

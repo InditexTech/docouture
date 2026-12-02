@@ -27,11 +27,22 @@ const ADMONITION_LABELS = {
 
 const BLOCK_TAGS = new Set(['p', 'div', 'section', 'article', 'header', 'footer', 'aside', 'figure', 'figcaption'])
 
+// The caller's `rewriteHref` for the conversion in progress. Conversion is
+// fully synchronous and never nests, so a call-scoped variable (restored in
+// `finally`) avoids threading an options argument through every helper below.
+let activeRewriteHref
+
+function rewriteTarget(value, tag) {
+  if (!activeRewriteHref) return value
+  const rewritten = activeRewriteHref(value, { tag })
+  return typeof rewritten === 'string' ? rewritten : value
+}
+
 /**
  * Converts one page's converted-HTML article body (`page.contents` at the
  * `navigationBuilt` event — chrome-free, since page-composer has not yet
  * wrapped it in the UI layout; see llms-txt.js's own header) into Markdown
- * suitable for `llms-full.txt`.
+ * suitable for `llms-full.txt` and the per-page renditions under `_agent/`.
  *
  * Deliberately narrow: this repo's pages are built from a known, small set
  * of block shapes (Asciidoctor's own admonitions/tables/code blocks, plus
@@ -41,10 +52,18 @@ const BLOCK_TAGS = new Set(['p', 'div', 'section', 'article', 'header', 'footer'
  * search-index.js's walk() uses for the same reason: an unrecognised
  * wrapper's prose should still surface somewhere rather than vanish.
  *
+ * Public API (`@inditextech/docouture-antora-extensions/html-to-markdown`).
+ * `options.rewriteHref(value, { tag })`, when given, is called with every link
+ * target (`tag: 'a'`) and image source (`tag: 'img'`) that appears in the
+ * output; a returned string replaces the target, anything else keeps it. It is
+ * never called for an anchor with no text, which produces no link.
+ *
  * @param {String} html
+ * @param {Object} [options]
+ * @param {Function} [options.rewriteHref]
  * @returns {String} Markdown
  */
-module.exports = function htmlToMarkdown(html) {
+module.exports = function htmlToMarkdown(html, options = {}) {
   // node-html-parser treats `<pre>` as a "block text" element by default —
   // the same bucket as `<script>`/`<style>` — and keeps its content as raw,
   // unparsed text rather than a `<code>` child element. That is exactly
@@ -54,7 +73,14 @@ module.exports = function htmlToMarkdown(html) {
   // `false`: the parser's `is_block_text_element` check tests key presence
   // only, ignoring the boolean value — `{ pre: false }` still block-texts it.
   const root = parse(html, { blockTextElements: { script: true, style: true } })
-  const md = blockToMarkdown(root, 0)
+  const previous = activeRewriteHref
+  activeRewriteHref = typeof options?.rewriteHref === 'function' ? options.rewriteHref : undefined
+  let md
+  try {
+    md = blockToMarkdown(root, 0)
+  } finally {
+    activeRewriteHref = previous
+  }
   // Collapse the accumulation of blank lines block joins tend to produce
   // down to at most one, and trim the trailing whitespace every block
   // emitter leaves behind it.
@@ -127,7 +153,7 @@ function nodeToMarkdown(node, listDepth) {
     case 'img': {
       const alt = node.getAttribute('alt') || ''
       const src = node.getAttribute('src') || ''
-      return `![${alt}](${src})`
+      return `![${alt}](${src ? rewriteTarget(src, 'img') : src})`
     }
 
     case 'br':
@@ -185,7 +211,7 @@ function renderLink(node) {
   // asciidoc skill's own note on the attribute. No text, no link worth
   // keeping.
   if (!text) return ''
-  return href ? `[${text}](${href})` : text
+  return href ? `[${text}](${rewriteTarget(href, 'a')})` : text
 }
 
 function renderGenericWrapper(node, tag, listDepth) {

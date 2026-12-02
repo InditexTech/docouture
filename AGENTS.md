@@ -145,7 +145,7 @@ issue belongs to.
 | index.adoc (home)                        | manual (hand-written)                                                                 | —       |
 | reference-cli.adoc                       | `code/packages/cli/src/bin.ts` (COMMAND_INFO) + `src/commands/*.ts`                    | current |
 | reference-antora-playbook-configuration.adoc | `code/packages/cli/templates/starter/antora-playbook.yml`                          | current |
-| reference-antora-descriptor-configuration.adoc | `code/packages/cli/templates/starter/src/antora.yml` + `antora-extensions/lib/{nav-modules,footer,llms-txt}.js` | current |
+| reference-antora-descriptor-configuration.adoc | `code/packages/cli/templates/starter/src/antora.yml` + `antora-extensions/lib/{nav-modules,footer,llms-txt,agent-docs,page-metadata}.js` | current |
 | reference-ui-bundle.adoc                 | `code/packages/ui-bundle/src/partials/*`, `src/js/*`                                    | current |
 | reference-integrations.adoc              | `code/packages/antora-extensions/lib/*.js`, `code/packages/asciidoc-extensions/lib/*.js` | current |
 | reference-custom-asciidoc-components.adoc | `code/packages/asciidoc-extensions/lib/*.js` (via the starter's own `components.adoc`) | current |
@@ -153,6 +153,7 @@ issue belongs to.
 | structure.adoc                           | `code/README.md`, workspace `packages/` layout                                          | current |
 | guides-branching-model.adoc              | `code/packages/cli/templates/workflows/*.yml`                                          | current |
 | guides-releasing-a-documentation.adoc    | `code/packages/cli/templates/workflows/docouture-release.yml`, `docouture-release-preview.yml` | current |
+| release-notes/1-5-0.adoc (v1.5.0 entry)  | manual (hand-written: agent-ready artifacts, page metadata, exports map and upgrade steps) | current |
 | release-notes/1-4-1.adoc (v1.4.1 entry)  | manual (hand-written: github-release docs-only republish, `--releases` flag) | current |
 | release-notes/1-4-0.adoc (v1.4.0 entry)  | manual (hand-written: version sources, upgrade order, limitations) | current |
 | release-notes/1-3-2.adoc (v1.3.2 entry)  | manual (hand-written: combined-release preview wording and upgrade steps) | current |

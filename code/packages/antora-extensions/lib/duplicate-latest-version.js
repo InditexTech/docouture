@@ -4,9 +4,13 @@
 
 'use strict'
 
+const { AGENT_DIR } = require('./agent-layout')
+
 /**
  * Duplicates a component's LATEST version's already-rendered pages, images
- * and attachments as a second, fully independent copy published under a
+ * and attachments — plus the `llms.txt`/`llms-full.txt` pair and the `_agent/`
+ * files llms-txt.js and agent-docs.js published for it (see
+ * isGeneratedFile) — as a second, fully independent copy published under a
  * fixed `latest` URL segment — so `/…/<real-version>/…` (`stable` in
  * standalone mode, whichever release tag Antora computed as latest in
  * versioned mode) AND `/…/latest/…` both serve real, non-redirect content.
@@ -89,16 +93,45 @@
 // regardless of standalone/versioned mode.
 const ALIAS_SEGMENT = 'latest'
 
+// A version's generated files that sit directly under its prefix, besides
+// everything under AGENT_DIR (see isGeneratedFile).
+const GENERATED_FILES = new Set(['llms.txt', 'llms-full.txt'])
+
+/**
+ * The URL prefix a component's `latest` alias is published under — `latest/`
+ * for the ROOT component, `<component>/latest/` otherwise — or `undefined`
+ * when no alias is published for it. Single source of truth for "is there an
+ * alias": the cloning below and agent-docs.js's `versions.json` both ask it,
+ * so they cannot disagree.
+ *
+ * No alias when: the option is off, no real release exists yet (`latest` is
+ * the prerelease), the latest version has no version segment to swap (a
+ * versionless component), or it already IS the alias segment.
+ *
+ * @param {Object} component - an Antora component (`name`, `latest`)
+ * @param {Object} [config] - this extension entry's playbook config
+ * @returns {String|undefined}
+ */
+function latestAliasPrefix(component, config) {
+  if (!config?.duplicateLatestVersion) return undefined
+  const latest = component.latest
+  if (!latest || latest.prerelease) return undefined
+  if (!latest.version || latest.version === ALIAS_SEGMENT) return undefined
+  return (component.name === 'ROOT' ? '' : component.name + '/') + ALIAS_SEGMENT + '/'
+}
+
 module.exports = function registerDuplicateLatestVersion(context, config) {
   const logger = context.getLogger('docouture-duplicate-latest-version')
   if (!config?.duplicateLatestVersion) return
 
   context.on('pagesComposed', ({ contentCatalog, siteCatalog }) => {
     for (const component of contentCatalog.getComponents()) {
+      if (latestAliasPrefix(component, config) === undefined) continue
       duplicateComponentLatestVersion(component, contentCatalog, siteCatalog, logger)
     }
   })
 }
+module.exports.latestAliasPrefix = latestAliasPrefix
 
 // Clones one already-rendered file's `out.path`/`pub.url` under the alias
 // segment, adding it straight to `siteCatalog` — returns whether the clone
@@ -129,18 +162,18 @@ function cloneFileUnderAlias(file, componentSegment, sourceVersion, siteCatalog,
 // `latest` (real, non-prerelease) version, cloned under the alias segment —
 // see this file's own header for exactly when this is a no-op.
 function duplicateComponentLatestVersion(component, contentCatalog, siteCatalog, logger) {
-  const latest = component.latest
-  if (!latest || latest.prerelease) return // no real release yet — nothing to duplicate
-  const sourceVersion = latest.version
-  if (sourceVersion === ALIAS_SEGMENT) return // already the alias segment itself
+  const sourceVersion = component.latest.version
 
   const componentSegment = component.name === 'ROOT' ? '' : component.name
-  const sourceFiles = contentCatalog
+  const contentFiles = contentCatalog
     .getFiles()
     .filter((file) => file.out && file.src.component === component.name && file.src.version === sourceVersion)
+  // Snapshot before cloning anything: what the other extensions published at
+  // `navigationBuilt` (llms.txt, `_agent/`), not the copies made just below.
+  const generatedFiles = siteCatalog.getFiles().filter((file) => isGeneratedFile(file, componentSegment, sourceVersion))
 
   let cloned = 0
-  for (const file of sourceFiles) {
+  for (const file of [...contentFiles, ...generatedFiles]) {
     if (cloneFileUnderAlias(file, componentSegment, sourceVersion, siteCatalog, logger, component.name)) cloned++
   }
 
@@ -153,6 +186,20 @@ function duplicateComponentLatestVersion(component, contentCatalog, siteCatalog,
       ALIAS_SEGMENT
     )
   }
+}
+
+// The files other extensions publish for a version straight into
+// `siteCatalog` — its `llms.txt` pair and everything under `_agent/` — as
+// opposed to pages, images and attachments, which live in `contentCatalog`. An
+// explicit allow-list, not "everything under the prefix": redirects.js also
+// publishes stubs into `siteCatalog` under version prefixes, and a stub copied
+// under `latest/` would redirect from a URL that was never the old one.
+function isGeneratedFile(file, componentSegment, sourceVersion) {
+  const prefix = (componentSegment ? componentSegment + '/' : '') + sourceVersion + '/'
+  const outPath = file.out?.path
+  if (!outPath?.startsWith(prefix)) return false
+  const relative = outPath.slice(prefix.length)
+  return GENERATED_FILES.has(relative) || relative.startsWith(AGENT_DIR)
 }
 
 // Replaces the `<version>` path segment in a real file's already-computed

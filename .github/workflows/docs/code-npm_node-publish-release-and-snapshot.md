@@ -86,6 +86,7 @@ Permissions are scoped at the job level following the principle of least privile
   - Build (`pnpm build`) and locate the `ui-bundle` release artifact.
   - Verify each of the five packages exists in the npm registry (decides OIDC vs `NPM_TOKEN`).
   - Publish the release (`npm publish`, looped per package, unconditional — no publish gate).
-  - Commit and GPG-sign `package.json`, `packages/*/package.json` and `CHANGELOG.md`; create an annotated, signed git tag; push both atomically.
+  - Pin the docouture packages in `docs/package.json` to the released version (`.github/scripts/pin-docs-to-release.mjs`), then wait, for up to 10 minutes, until `pnpm install --lockfile-only` and `pnpm install --frozen-lockfile --ignore-scripts` succeed in `docs/` (npm serves a new version minutes after `pnpm publish` returns). Best effort: on timeout the pins and lockfile are restored, a warning is annotated and the release carries on, leaving the docs pins to be bumped by hand. This is what lets the docs job triggered by the GitHub Release build with the version it documents instead of the previous one.
+  - Commit and GPG-sign `package.json`, `packages/*/package.json`, `CHANGELOG.md` and, when the pin step succeeded, `docs/package.json` and `docs/pnpm-lock.yaml`; create an annotated, signed git tag; push both atomically.
   - Publish the GitHub Release with the `ui-bundle` zip attached.
   - Comment on the PR if the GitHub Release creation failed.

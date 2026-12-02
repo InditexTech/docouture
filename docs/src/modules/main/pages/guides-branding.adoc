@@ -1,4 +1,6 @@
 = Branding & customization
+:page-kind: guide
+:description: Make a scaffolded site look like the product it documents: landing page, favicon and product logo.
 
 Making a scaffolded site look like the product it documents: the landing page's
 content blocks, the browser tab icon, and the side-menu logo.

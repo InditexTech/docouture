@@ -1,4 +1,6 @@
 = FAQ
+:page-kind: faq
+:description: Frequently asked questions about what docouture is, what it ships and how to use it.
 
 .1. What is docouture?
 [%collapsible]

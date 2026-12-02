@@ -1,4 +1,6 @@
 = Configuration
+:page-kind: reference
+:description: The two files that configure a docouture site, the Antora playbook and the component descriptor, and every key in each.
 
 The two files that configure a docouture site, and what every key in each one
 actually does — see xref:main:architecture.adoc[] for why there are two of them

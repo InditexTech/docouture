@@ -1,4 +1,6 @@
 = Branching model
+:page-kind: guide
+:description: Choose between trunk-based and git-flow branching with docouture new --flow, and switch later.
 
 `docouture new --flow` offers two shapes — decided at scaffold time, switchable later
 with `docouture branch-model`.

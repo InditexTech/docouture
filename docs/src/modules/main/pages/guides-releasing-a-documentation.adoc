@@ -1,4 +1,6 @@
 = Releasing a documentation
+:page-kind: guide
+:description: Cut a docs release with the docouture-release workflow: triggers, version sources and republishing a version.
 
 A release is cut by running `.github/workflows/docouture-release.yml` (scaffolded by
 `docouture new`), not by hand-editing anything under `docs/`. Two triggers actually do

@@ -1,4 +1,6 @@
 = AI-First approach
+:page-kind: reference
+:description: How docouture publishes llms.txt and per-page Markdown for coding agents, the page metadata attributes and the agent skills.
 
 docouture treats a documentation site as something a coding agent both *reads* and
 *writes*, not just something a human authors and an agent happens to stumble into.

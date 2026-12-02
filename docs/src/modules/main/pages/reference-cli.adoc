@@ -1,4 +1,6 @@
 = CLI
+:page-kind: reference
+:description: Every docouture command with its arguments and flags, taken from the CLI's own help.
 
 Every `docouture` command (`@inditextech/docouture-cli`), reproduced from its own
 `--help` text. All eleven accept `--dir <path>` to run from anywhere inside the target

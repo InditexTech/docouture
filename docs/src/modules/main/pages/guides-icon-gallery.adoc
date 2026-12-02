@@ -1,4 +1,6 @@
 = Icon gallery
+:page-kind: reference
+:description: Every icon the UI bundle ships, so you never have to guess an icon name.
 
 Every icon this site's UI bundle actually ships, so you never have to guess a
 name and find out only after a card renders with a blank header slot.

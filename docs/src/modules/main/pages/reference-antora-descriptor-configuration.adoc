@@ -1,4 +1,6 @@
 = Antora Descriptor
+:page-kind: reference
+:description: Every key of docs/src/antora.yml, the Antora component descriptor, including nav_modules, footer, llms and agent.
 
 `docs/src/antora.yml` is the component descriptor — every directory Antora treats as
 documentation needs one. It's still a file literally named `antora.yml` on disk; this

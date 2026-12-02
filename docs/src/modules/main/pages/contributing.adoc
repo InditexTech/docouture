@@ -1,4 +1,6 @@
 = Contributing
+:page-kind: contributing
+:description: How to contribute to docouture: the CLA, the development repository and where the full guide lives.
 
 docouture is developed at
 https://github.com/InditexTech/docouture[InditexTech/docouture]. Contributions there

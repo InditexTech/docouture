@@ -1,4 +1,6 @@
 = Integrations
+:page-kind: reference
+:description: Build-time and content capabilities every scaffolded site ships: search, llms.txt, agent artifacts, redirects and more.
 
 Build-time and content capabilities that ship with every scaffolded site — as opposed
 to xref:main:reference-ui-bundle.adoc[]'s site chrome, or

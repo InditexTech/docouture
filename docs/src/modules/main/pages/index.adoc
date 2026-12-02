@@ -1,4 +1,6 @@
 = About
+:page-kind: concept
+:description: What docouture is: an Antora content pipeline, a themed UI bundle and a CLI for documentation sites.
 
 docouture is a documentation platform: an https://antora.org[Antora] content pipeline, a
 UI bundle with its own design tokens, and the `docouture` CLI that ties them

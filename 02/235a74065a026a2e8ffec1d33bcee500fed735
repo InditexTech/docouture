@@ -1,0 +1,19 @@
+openspec/specs/site-llms-txt/spec.md
+  s_a810b838c257a7::t_02f7b6b9ba3292 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "02235a74065a026a2e8ffec1d33bcee500fed735",
+  "prompts": {},
+  "sessions": {
+    "s_a810b838c257a7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce321deeffeeOax7eExC6R6Cm",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

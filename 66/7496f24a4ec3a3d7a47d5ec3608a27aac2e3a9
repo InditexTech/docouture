@@ -1,0 +1,25 @@
+code/packages/antora-extensions/lib/agent-docs.js
+  s_d5ca92acd96446::t_ffbaeae9026404 1-306
+code/packages/antora-extensions/lib/agent-docs.spec.js
+  s_d5ca92acd96446::t_f3dee922a893b9 1-816
+code/packages/antora-extensions/lib/llms-txt.js
+  s_d5ca92acd96446::t_154c7e2889a196 9-11,60-70,72,74,92-100,151,153,158-162,168-196,215-221,254
+code/packages/antora-extensions/lib/llms-txt.spec.js
+  s_d5ca92acd96446::t_ff89564e731e1a 34,42,48-49,58,82-86,88,372-524
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "667496f24a4ec3a3d7a47d5ec3608a27aac2e3a9",
+  "prompts": {},
+  "sessions": {
+    "s_d5ca92acd96446": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcdaf5c0fffefI5Qqt89IhB3FT",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

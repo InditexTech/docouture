@@ -1,0 +1,41 @@
+openspec/changes/publish-agent-ready-docs/.openspec.yaml
+  s_d5ca92acd96446::t_c492b049fdbc75 1-2
+openspec/changes/publish-agent-ready-docs/proposal.md
+  s_483d62c6242f9c::t_9bb5660bb0a92a 1-37
+openspec/changes/publish-agent-ready-docs/specs/antora-extensions-public-api/spec.md
+  s_483d62c6242f9c::t_b8f13582526e1f 1-56
+openspec/changes/publish-agent-ready-docs/specs/site-agent-docs/spec.md
+  s_483d62c6242f9c::t_396b0c28960c6b 1-189
+openspec/changes/publish-agent-ready-docs/specs/site-llms-txt/spec.md
+  s_483d62c6242f9c::t_e8c7949a80e56a 1-41
+openspec/changes/publish-agent-ready-docs/specs/site-page-metadata/spec.md
+  s_483d62c6242f9c::t_1f15256cf7f2b4 1-122
+openspec/changes/publish-agent-ready-docs/specs/site-published-urls/spec.md
+  s_483d62c6242f9c::t_beb636dfdb3a46 1-35
+openspec/changes/publish-agent-ready-docs/tasks.md
+  s_d5ca92acd96446::t_a0fe013f76c5c0 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "07db1a9e6315ae708b493674a68696fd17a1326f",
+  "prompts": {},
+  "sessions": {
+    "s_483d62c6242f9c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de7bdd257ffeKtKn6CqBjz79MN",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    },
+    "s_d5ca92acd96446": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcdaf5c0fffefI5Qqt89IhB3FT",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

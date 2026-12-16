@@ -1,0 +1,21 @@
+docs/package.json
+  s_5510b42ff48857::t_c6355c27063281 17-21
+docs/pnpm-lock.yaml
+  s_5510b42ff48857::t_b19a9ab48bba3d 12-13,15-16,18-19,21-22,24-25,108-109,112-113,116-117,121-122,125-126,1315,1320,1330,1335,1342,1346
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "637bbe32f354df7197d11d0c44483def12da7c62",
+  "prompts": {},
+  "sessions": {
+    "s_5510b42ff48857": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dca209bc2ffeOErHFy2AZkAJua",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

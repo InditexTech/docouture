@@ -1,0 +1,33 @@
+code/packages/antora-extensions/lib/html-to-markdown.js
+  s_5ebee654ad00be::t_887f5cb72d0764 30-40,45,55-60,62-63,66,76-83,156,214
+code/packages/antora-extensions/lib/html-to-markdown.spec.js
+  s_d5ca92acd96446::t_b23f9f86f64c44 7,101-164
+code/packages/antora-extensions/lib/package-exports.spec.js
+  s_d5ca92acd96446::t_1a243973562c76 1-51
+code/packages/antora-extensions/package.json
+  s_5ebee654ad00be::t_9101099f86fa10 12-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ec162f33e2be6f9a8ce26e6df4410a0f25e58d4a",
+  "prompts": {},
+  "sessions": {
+    "s_5ebee654ad00be": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcefe213dffe15NyL8IgdN2mVX",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    },
+    "s_d5ca92acd96446": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcdaf5c0fffefI5Qqt89IhB3FT",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

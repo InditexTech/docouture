@@ -1,0 +1,19 @@
+openspec/changes/publish-agent-ready-docs/tasks.md
+  s_d5ca92acd96446::t_a5592a10d9939b 60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1167df9911c70bd59e4d71b7f58140d363751463",
+  "prompts": {},
+  "sessions": {
+    "s_d5ca92acd96446": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcdaf5c0fffefI5Qqt89IhB3FT",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

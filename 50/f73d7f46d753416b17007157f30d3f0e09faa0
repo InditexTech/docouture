@@ -1,0 +1,63 @@
+.agents/skills/docouture-docs-internals/SKILL.md
+  s_d5ca92acd96446::t_ed1dc7bf55c61e 19-21
+.agents/skills/docouture-docs-internals/reference/antora-extensions.md
+  s_d5ca92acd96446::t_a06c2e2c91dbbc 9,17-18,23,51-57
+.agents/skills/docouture-writing-docs-pages/SKILL.md
+  s_d5ca92acd96446::t_b6ff5c6ef1318d 83-129
+.opencode/skills/docs-site-package/SKILL.md
+  s_d5ca92acd96446::t_6e92f27311d302 93,102-111
+code/packages/cli/templates/starter/antora-playbook.versioned.yml
+  s_5ebee654ad00be::t_f416219629a1df 170-174
+code/packages/cli/templates/starter/antora-playbook.yml
+  s_5ebee654ad00be::t_efd794ef61c1f0 193-197
+code/packages/cli/templates/starter/src/antora.yml
+  s_483d62c6242f9c::t_bb9d748c42a96d 86-96
+code/packages/example/antora-playbook.yml
+  s_5ebee654ad00be::t_0c55db40e41a49 195-198
+docs/src/modules/main/pages/reference-ai-first-approach.adoc
+  s_5ebee654ad00be::t_11dc3a9b058245 10,20-64
+docs/src/modules/main/pages/reference-antora-descriptor-configuration.adoc
+  s_5ebee654ad00be::t_eecfe374564b5d 108,115-139,143
+docs/src/modules/main/pages/reference-antora-playbook-configuration.adoc
+  s_5ebee654ad00be::t_69df55fe8df95a 180,188-189,193-197
+docs/src/modules/main/pages/reference-integrations.adoc
+  s_d5ca92acd96446::t_ed6836e633b0ed 98-102,104-105,108-172,190-197
+skills/docouture-docs-internals/SKILL.md
+  s_d5ca92acd96446::t_7dee27eafe71d7 19-21
+skills/docouture-docs-internals/reference/antora-extensions.md
+  s_d5ca92acd96446::t_dae45b94509eb5 9,17-18,23,51-57
+skills/docouture-writing-docs-pages/SKILL.md
+  s_d5ca92acd96446::t_dff39ad664f09b 83-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "50f73d7f46d753416b17007157f30d3f0e09faa0",
+  "prompts": {},
+  "sessions": {
+    "s_483d62c6242f9c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de7bdd257ffeKtKn6CqBjz79MN",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    },
+    "s_5ebee654ad00be": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcefe213dffe15NyL8IgdN2mVX",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    },
+    "s_d5ca92acd96446": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcdaf5c0fffefI5Qqt89IhB3FT",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

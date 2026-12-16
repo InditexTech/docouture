@@ -1,0 +1,21 @@
+code/packages/antora-extensions/lib/llms-txt.js
+  s_a810b838c257a7::t_e74d1ce51269d5 21
+openspec/changes/fix-llms-txt-per-version/tasks.md
+  s_a810b838c257a7::t_6cc1d01693288a 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e618483b7731c85cb05e986f23b403952f7d7b38",
+  "prompts": {},
+  "sessions": {
+    "s_a810b838c257a7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce321deeffeeOax7eExC6R6Cm",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+.github/scripts/pin-docs-to-release.mjs
+  s_5510b42ff48857::t_16fe947373438f 1-109
+.github/workflows/code-changelog-check.yml
+  s_5510b42ff48857::t_a01d38947486eb 47-48
+.github/workflows/docs/code-npm_node-publish-release-and-snapshot.md
+  s_5510b42ff48857::t_cb84ab0328a515 89-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "908c6f25ac2756653625d16dc0c717344528fcdd",
+  "prompts": {},
+  "sessions": {
+    "s_5510b42ff48857": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dca209bc2ffeOErHFy2AZkAJua",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Jesús Manuel Piñeiro Cid <jesusmpc@inditex.com>"
+    }
+  }
+}

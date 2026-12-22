@@ -101,7 +101,9 @@ const registerVersionReport = require('./lib/version-report')
  * only `contentCatalog`'s already-rendered pages (`file.contents`,
  * `file.out`, `file.pub`) and writing only new files into `siteCatalog` —
  * nothing any other extension here reads or writes overlaps with it, so its
- * position is not load-bearing either.
+ * position is not load-bearing either. With `duplicate_latest_version: {
+ * sitemap: true }` (GH #329) it also listens on `siteMapped`, after Antora
+ * has generated the sitemaps, and only appends `<url>` entries to them.
  *
  * changelog-pages listens on the same `contentClassified` event as
  * version-report, reading `contentCatalog` (for whichever `changelog/

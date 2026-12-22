@@ -37,7 +37,7 @@
     "@shikijs/langs": "~4.4.0",
     "@shikijs/themes": "~4.4.0",
     "handlebars": "~4.7.10",
-    "node-html-parser": "^9.0.1",
+    "node-html-parser": "^9.0.20",
     "shiki": "~4.4.0"
   },
   "devDependencies": {

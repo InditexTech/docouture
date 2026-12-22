@@ -16,8 +16,8 @@
 - [Antora Playbook](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-antora-playbook-configuration.md)
 - [AsciiDoc](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-asciidoc.md)
 - [Configuration](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-configuration.md)
-- [UI Bundle](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-ui-bundle.md)
 - [Reference](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-overview.md)
+- [UI Bundle](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-ui-bundle.md)
 - [Architecture](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/architecture.md)
 - [Icon gallery](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/guides-icon-gallery.md)
 - [Landing page modifications](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/guides-landing-page-modifications.md)
@@ -38,8 +38,8 @@
 - [v1.0.0](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/release-notes/1-0-0.md)
 - [FAQ](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/faq.md)
 - [Custom AsciiDoc components](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-custom-asciidoc-components.md)
-- [Integrations](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-integrations.md)
 - [AsciiDoc basics](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-asciidoc-basics.md)
+- [Integrations](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-integrations.md)
 
 ## Docouture
 

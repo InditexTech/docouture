@@ -1535,7 +1535,7 @@ antora:
 | Key | Effect |
 | --- | --- |
 | `extensions[].require` | Registers `@inditextech/docouture-antora-extensions` — the module switcher, footer, search index, llms.txt generation and the agent-ready artifacts together; they can’t be enabled individually. |
-| `extensions[].duplicate_latest_version` | Republishes whichever version Antora computes as latest a second time under `/latest/…` — covered in [Integrations](../reference-integrations/). |
+| `extensions[].duplicate_latest_version` | Republishes whichever version Antora computes as latest a second time under `/latest/…` — covered in [Integrations](../reference-integrations/). `true` or an object: `{ sitemap: true }` also lists the `/latest/…` pages in `sitemap.xml`. |
 | `extensions[].agent_docs` | On by default. Set to `false` to stop publishing the `_agent/` artifacts (Markdown renditions, chunks, manifest, `versions.json`), to keep `llms.txt` linking to HTML pages, and to stop checking the `:page-*:` metadata attributes. Authored snake_case, like `duplicate_latest_version` — a camelCase key is silently ignored. See [AI-First approach](../reference-ai-first-approach/). |
 
 ---
@@ -2785,6 +2785,23 @@ Docouture no longer ships an external link checker: crawling live hosts from CI 
 
 Rather than Antora’s own `urls.latest_version_segment` (whose default `replace` strategy turns one real version segment into a permanent redirect stub the moment a release exists — see [Versioning modes](../guides-versioning-modes/)), `duplicate_latest_version: true` on the `antora.extensions` registration entry republishes whichever version Antora computes as latest a **second** time, under `/latest/…`, as a genuinely independent copy — so both the real version segment and `/latest/` stay real content. The copy also carries that version’s `llms.txt`, `llms-full.txt` and everything under `_agent/`, byte for byte, so an agent with no pinned version has one stable URL to start from (for example `/latest/llms.txt`). Nothing inside those copies is rewritten: the `url` and `markdown` values in `manifest.json` and `chunks.jsonl` and the links in `llms.txt` keep pointing at the real version, the renditions' relative links keep working inside the copy, and `_agent/versions.json` gives the latest version an `alias` URL when the copy exists. Nothing is copied while the latest version is still a prerelease.
 
+By default the `/latest/` pages are **not** listed in `sitemap.xml`: Antora builds the sitemap from its own page catalog only, and the copy is added to the site afterwards. Sitemap-driven indexers can opt in with the object form of the option:
+
+```yaml
+antora:
+  extensions:
+    - require: '@inditextech/docouture-antora-extensions'
+      duplicate_latest_version:
+        sitemap: true
+```
+
+Once enabled, every page of the latest version also appears as `<site-url>/latest/<page>/` in the sitemap that lists its component: `sitemap.xml` for a single-component site, `sitemap-<component>.xml` otherwise (the `sitemap.xml` index itself is unchanged). The entries reuse the real page’s `<lastmod>`. Nothing is listed without an absolute `site.url`, because Antora generates no sitemap then, or while the latest version is still a prerelease.
+
+> **Note**
+> The copies keep `<link rel="canonical">` pointing at the real version, so a crawler
+> reading the sitemap sees a `/latest/…` URL whose canonical is elsewhere. That is why the
+> option is off by default; the canonical is deliberately not rewritten.
+
 ### Legacy URL redirects
 
 For a site migrated from another documentation tool, arbitrary literal legacy URLs can redirect to whatever real page now answers the equivalent URL — configured as `from`/`to` URL templates on the `@inditextech/docouture-antora-extensions` registration entry itself (not `antora.yml`, since these apply across every ref a build aggregates, not per-version):
@@ -3402,6 +3419,29 @@ Every build now also publishes documentation an AI coding agent can read directl
 
 ---
 
+# v1.6.0
+
+Source: https://inditextech.github.io/docouture/prerelease/main/release-notes/1-6-0/
+
+A minor release. `duplicate_latest_version` can now also list the `/latest/…` copy of your latest version in `sitemap.xml`, so sitemap-driven indexers and AI ingestion pipelines can discover the stable URL. It is off by default: nothing changes unless you opt in, and existing sites need no `docouture upgrade`.
+
+## Do this
+
+1. Update every `@inditextech/docouture-*` package, and the CLI if you install it, to `1.6.0`, and install. In a scaffolded site these are pinned in `docs/package.json`.
+2. Optional: if you use `duplicate_latest_version: true` and want the `/latest/…` pages in the sitemap, switch to the object form on the `@inditextech/docouture-antora-extensions` entry in `docs/antora-playbook.yml`: ```yaml antora: extensions: - require: '@inditextech/docouture-antora-extensions' duplicate_latest_version: sitemap: true ```
+3. Run `docouture build` and look at `build/site/sitemap.xml`.
+
+## What changed
+
+- **New: `duplicate_latest_version: { sitemap: true }`.** After Antora generates the sitemaps, every page of the latest version is also listed as `<site-url>/latest/<page>/`, with the real page’s `<lastmod>`. A single-component site gets the entries in `sitemap.xml`. With several components they go into each component’s `sitemap-<component>.xml`, and the `sitemap.xml` index is unchanged. Nothing is listed without an absolute `site.url`, because Antora generates no sitemap then, or while the latest version is still a prerelease.
+- **Unchanged: `duplicate_latest_version: true`.** The copy is published exactly as before and is not listed in the sitemap.
+
+## Limitations
+
+- The `/latest/…` copies keep `<link rel="canonical">` pointing at the real version. A crawler reading the sitemap therefore sees a `/latest/…` URL whose canonical is elsewhere. That is why listing them is opt-in. See [URL routing: the /latest/ alias](../../reference-integrations/#url-routing-the-latest-alias).
+
+---
+
 # Release notes
 
 Source: https://inditextech.github.io/docouture/prerelease/main/release-notes/
@@ -3410,6 +3450,7 @@ What changed for users in each release, newest first — in contrast to [Changel
 
 ## Versions
 
+- [v1.6.0](1-6-0/)
 - [v1.5.0](1-5-0/)
 - [v1.4.1](1-4-1/)
 - [v1.4.0](1-4-0/)

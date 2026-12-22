@@ -641,6 +641,15 @@
   <li class="side-menu__item">
     <div class="side-menu__row">
       <a class="dt-list-item side-menu__link dt-list-item--tree--level-1"
+        href="../release-notes/1-6-0/">
+        <span class="dt-list-item__text"><span class="dt-list-item__label">v1.6.0</span></span>
+      </a>
+    </div>
+
+  </li>
+  <li class="side-menu__item">
+    <div class="side-menu__row">
+      <a class="dt-list-item side-menu__link dt-list-item--tree--level-1"
         href="../release-notes/1-5-0/">
         <span class="dt-list-item__text"><span class="dt-list-item__label">v1.5.0</span></span>
       </a>
@@ -1098,6 +1107,41 @@ from (for example <code>/latest/llms.txt</code>). Nothing inside those copies is
 working inside the copy, and <code>_agent/versions.json</code> gives the latest version an <code>alias</code>
 URL when the copy exists. Nothing is copied while the latest version is still a
 prerelease.</p>
+</div>
+<div class="paragraph">
+<p>By default the <code>/latest/</code> pages are <strong>not</strong> listed in <code>sitemap.xml</code>: Antora builds the
+sitemap from its own page catalog only, and the copy is added to the site afterwards.
+Sitemap-driven indexers can opt in with the object form of the option:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="shiki highlight"><code data-lang="yaml"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4;--shiki-light-bg:#1E1E1E;--shiki-dark-bg:#1E1E1E"><span class="line"><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">antora</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">:</span></span>
+<span class="line"><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">  extensions</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">:</span></span>
+<span class="line"><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">    - </span><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">require</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">: </span><span style="--shiki-light:#CE9178;--shiki-dark:#CE9178">'@inditextech/docouture-antora-extensions'</span></span>
+<span class="line"><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">      duplicate_latest_version</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">:</span></span>
+<span class="line"><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">        sitemap</span><span style="--shiki-light:#D4D4D4;--shiki-dark:#D4D4D4">: </span><span style="--shiki-light:#569CD6;--shiki-dark:#569CD6">true</span></span></span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Once enabled, every page of the latest version also appears as <code>&lt;site-url&gt;/latest/&lt;page&gt;/</code>
+in the sitemap that lists its component: <code>sitemap.xml</code> for a single-component site,
+<code>sitemap-&lt;component&gt;.xml</code> otherwise (the <code>sitemap.xml</code> index itself is unchanged). The entries
+reuse the real page&#8217;s <code>&lt;lastmod&gt;</code>. Nothing is listed without an absolute <code>site.url</code>, because
+Antora generates no sitemap then, or while the latest version is still a prerelease.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The copies keep <code>&lt;link rel="canonical"&gt;</code> pointing at the real version, so a crawler
+reading the sitemap sees a <code>/latest/…</code> URL whose canonical is elsewhere. That is why the
+option is off by default; the canonical is deliberately not rewritten.
+</td>
+</tr>
+</table>
 </div>
 </div>
 <div class="sect2">

@@ -89,6 +89,23 @@ Docouture no longer ships an external link checker: crawling live hosts from CI 
 
 Rather than Antora’s own `urls.latest_version_segment` (whose default `replace` strategy turns one real version segment into a permanent redirect stub the moment a release exists — see [Versioning modes](guides-versioning-modes.md)), `duplicate_latest_version: true` on the `antora.extensions` registration entry republishes whichever version Antora computes as latest a **second** time, under `/latest/…`, as a genuinely independent copy — so both the real version segment and `/latest/` stay real content. The copy also carries that version’s `llms.txt`, `llms-full.txt` and everything under `_agent/`, byte for byte, so an agent with no pinned version has one stable URL to start from (for example `/latest/llms.txt`). Nothing inside those copies is rewritten: the `url` and `markdown` values in `manifest.json` and `chunks.jsonl` and the links in `llms.txt` keep pointing at the real version, the renditions' relative links keep working inside the copy, and `_agent/versions.json` gives the latest version an `alias` URL when the copy exists. Nothing is copied while the latest version is still a prerelease.
 
+By default the `/latest/` pages are **not** listed in `sitemap.xml`: Antora builds the sitemap from its own page catalog only, and the copy is added to the site afterwards. Sitemap-driven indexers can opt in with the object form of the option:
+
+```yaml
+antora:
+  extensions:
+    - require: '@inditextech/docouture-antora-extensions'
+      duplicate_latest_version:
+        sitemap: true
+```
+
+Once enabled, every page of the latest version also appears as `<site-url>/latest/<page>/` in the sitemap that lists its component: `sitemap.xml` for a single-component site, `sitemap-<component>.xml` otherwise (the `sitemap.xml` index itself is unchanged). The entries reuse the real page’s `<lastmod>`. Nothing is listed without an absolute `site.url`, because Antora generates no sitemap then, or while the latest version is still a prerelease.
+
+> **Note**
+> The copies keep `<link rel="canonical">` pointing at the real version, so a crawler
+> reading the sitemap sees a `/latest/…` URL whose canonical is elsewhere. That is why the
+> option is off by default; the canonical is deliberately not rewritten.
+
 ### Legacy URL redirects
 
 For a site migrated from another documentation tool, arbitrary literal legacy URLs can redirect to whatever real page now answers the equivalent URL — configured as `from`/`to` URL templates on the `@inditextech/docouture-antora-extensions` registration entry itself (not `antora.yml`, since these apply across every ref a build aggregates, not per-version):

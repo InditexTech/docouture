@@ -40,8 +40,8 @@
 - [v1.0.0](https://inditextech.github.io/docouture/1.2.1/_agent/pages/main/release-notes/1-0-0.md)
 - [Branching model](https://inditextech.github.io/docouture/1.2.1/_agent/pages/main/guides-branching-model.md)
 - [FAQ](https://inditextech.github.io/docouture/1.2.1/_agent/pages/main/faq.md)
-- [AsciiDoc basics](https://inditextech.github.io/docouture/1.2.1/_agent/pages/main/reference-asciidoc-basics.md)
 - [Custom AsciiDoc components](https://inditextech.github.io/docouture/1.2.1/_agent/pages/main/reference-custom-asciidoc-components.md)
+- [AsciiDoc basics](https://inditextech.github.io/docouture/1.2.1/_agent/pages/main/reference-asciidoc-basics.md)
 
 ## Docouture
 

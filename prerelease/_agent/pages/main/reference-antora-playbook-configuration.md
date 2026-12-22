@@ -122,5 +122,5 @@ antora:
 | Key | Effect |
 | --- | --- |
 | `extensions[].require` | Registers `@inditextech/docouture-antora-extensions` — the module switcher, footer, search index, llms.txt generation and the agent-ready artifacts together; they can’t be enabled individually. |
-| `extensions[].duplicate_latest_version` | Republishes whichever version Antora computes as latest a second time under `/latest/…` — covered in [Integrations](reference-integrations.md). |
+| `extensions[].duplicate_latest_version` | Republishes whichever version Antora computes as latest a second time under `/latest/…` — covered in [Integrations](reference-integrations.md). `true` or an object: `{ sitemap: true }` also lists the `/latest/…` pages in `sitemap.xml`. |
 | `extensions[].agent_docs` | On by default. Set to `false` to stop publishing the `_agent/` artifacts (Markdown renditions, chunks, manifest, `versions.json`), to keep `llms.txt` linking to HTML pages, and to stop checking the `:page-*:` metadata attributes. Authored snake_case, like `duplicate_latest_version` — a camelCase key is silently ignored. See [AI-First approach](reference-ai-first-approach.md). |

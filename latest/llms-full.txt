@@ -1723,6 +1723,17 @@ Every block and macro this scaffold’s toolchain understands, each rendered liv
 
 ---
 
+# Configuration
+
+Source: https://inditextech.github.io/docouture/1.5.0/main/reference-configuration/
+
+The two files that configure a docouture site, and what every key in each one actually does — see [Architecture](../architecture/) for why there are two of them instead of one.
+
+- [Antora Playbook](../reference-antora-playbook-configuration/) — `antora-playbook.yml`, Antora’s single entry-point config file: site identity, content sources, the UI bundle, output, URLs, runtime logging, and the AsciiDoc/Antora extensions.
+- [Antora Descriptor](../reference-antora-descriptor-configuration/) — `docs/src/antora.yml`, the per-component descriptor: version, navigation modules, footer links, and `llms.txt` generation.
+
+---
+
 # CLI
 
 Source: https://inditextech.github.io/docouture/1.5.0/main/reference-cli/
@@ -1899,17 +1910,6 @@ Print a shell completion script to stdout.
 $ eval "$(docouture completion bash)"
 $ docouture completion zsh > "${fpath[1]}/_docouture"
 ```
-
----
-
-# Configuration
-
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-configuration/
-
-The two files that configure a docouture site, and what every key in each one actually does — see [Architecture](../architecture/) for why there are two of them instead of one.
-
-- [Antora Playbook](../reference-antora-playbook-configuration/) — `antora-playbook.yml`, Antora’s single entry-point config file: site identity, content sources, the UI bundle, output, URLs, runtime logging, and the AsciiDoc/Antora extensions.
-- [Antora Descriptor](../reference-antora-descriptor-configuration/) — `docs/src/antora.yml`, the per-component descriptor: version, navigation modules, footer links, and `llms.txt` generation.
 
 ---
 
@@ -3104,6 +3104,29 @@ This release makes the docs release workflow follow a real code release on its o
 
 ---
 
+# v1.3.0
+
+Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-3-0/
+
+This release removes `check-links`. Existing sites are cleaned up by running `docouture upgrade`.
+
+> **Important**
+> This release, like earlier ones, resolves the vulnerable `handlebars` 4.7.9 for existing lockfiles. Go straight to [v1.3.1](../1-3-1/).
+
+## Do this
+
+1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/package.json`. See [CLI](../../reference-cli/).
+2. Run your package manager’s `install` (for example `pnpm install`) to refresh the lockfile, which no longer contains `linkinator`.
+3. If you call `<pm> run check-links` from your own workflow or script, remove that call: `upgrade` warns about workflows that still mention it.
+
+## What changed
+
+- **Breaking: `check-links` is removed.** The `Check links` step is gone from `docouture-pr-verify.yml`, `docouture-release.yml` and `docouture-publish.yml`, and a scaffolded site no longer has `scripts/check-links.mjs`, the `check-links` script, the `linkinator` devDependency or `docouture.checkLinks`.
+- **Why.** The check depended on external hosts, failed releases on healthy links, and could never pass on the first publish of a version once `site.url` was set.
+- **What still protects you.** Antora’s strict build still fails on a broken `xref:` or a missing include.
+
+---
+
 # v1.2.0
 
 Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-2-0/
@@ -3136,29 +3159,6 @@ Existing sites only get this release’s workflow and script fixes by running `d
 - `docouture upgrade` overwrites workflows, so hand edits to them are lost.
 - The strict build means a broken `xref:` or a missing include now fails the build.
 - Builds start cold: the dependency and Kroki image caches were removed from the release and publish workflows.
-
----
-
-# v1.3.0
-
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-3-0/
-
-This release removes `check-links`. Existing sites are cleaned up by running `docouture upgrade`.
-
-> **Important**
-> This release, like earlier ones, resolves the vulnerable `handlebars` 4.7.9 for existing lockfiles. Go straight to [v1.3.1](../1-3-1/).
-
-## Do this
-
-1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/package.json`. See [CLI](../../reference-cli/).
-2. Run your package manager’s `install` (for example `pnpm install`) to refresh the lockfile, which no longer contains `linkinator`.
-3. If you call `<pm> run check-links` from your own workflow or script, remove that call: `upgrade` warns about workflows that still mention it.
-
-## What changed
-
-- **Breaking: `check-links` is removed.** The `Check links` step is gone from `docouture-pr-verify.yml`, `docouture-release.yml` and `docouture-publish.yml`, and a scaffolded site no longer has `scripts/check-links.mjs`, the `check-links` script, the `linkinator` devDependency or `docouture.checkLinks`.
-- **Why.** The check depended on external hosts, failed releases on healthy links, and could never pass on the first publish of a version once `site.url` was set.
-- **What still protects you.** Antora’s strict build still fails on a broken `xref:` or a missing include.
 
 ---
 
@@ -3270,6 +3270,27 @@ A patch release. Under the `github-release` version source, a docs-only pull req
 
 ---
 
+# Release notes
+
+Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/
+
+What changed for users in each release, newest first — in contrast to [Changelog](../changelog/), the unabridged commit-level record.
+
+## Versions
+
+- [v1.5.0](1-5-0/)
+- [v1.4.1](1-4-1/)
+- [v1.4.0](1-4-0/)
+- [v1.3.2](1-3-2/)
+- [v1.3.1](1-3-1/)
+- [v1.3.0](1-3-0/)
+- [v1.2.0](1-2-0/)
+- [v1.1.1](1-1-1/)
+- [v1.1.0](1-1-0/)
+- [v1.0.0](1-0-0/)
+
+---
+
 # v1.5.0
 
 Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-5-0/
@@ -3300,27 +3321,6 @@ Every build now also publishes documentation an AI coding agent can read directl
 - Pages on the `home-single` layout are not treated as home pages: only `home` is, as before. Such a page still appears in `llms.txt` and in the new artifacts.
 - A deprecation reason is written on one line and not escaped, so a `)` or Markdown in it can garble the note in `llms.txt`.
 - When `site.url` is only a path, the new URLs include that path but the HTML links in `llms.txt` and the `Source:` lines of `llms-full.txt` still do not, as before.
-
----
-
-# Release notes
-
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/
-
-What changed for users in each release, newest first — in contrast to [Changelog](../changelog/), the unabridged commit-level record.
-
-## Versions
-
-- [v1.5.0](1-5-0/)
-- [v1.4.1](1-4-1/)
-- [v1.4.0](1-4-0/)
-- [v1.3.2](1-3-2/)
-- [v1.3.1](1-3-1/)
-- [v1.3.0](1-3-0/)
-- [v1.2.0](1-2-0/)
-- [v1.1.1](1-1-1/)
-- [v1.1.0](1-1-0/)
-- [v1.0.0](1-0-0/)
 
 ---
 

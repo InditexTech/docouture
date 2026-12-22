@@ -52,4 +52,5 @@
 - [v1.4.0](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-4-0.md): docouture 1.4.0: choose where a versioned site's docs release version comes from: descriptor, github-release or tag-bump.
 - [v1.4.1](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-4-1.md): docouture 1.4.1: under the github-release version source, a docs-only docs/release pull request republishes the docs.
 - [v1.5.0](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-5-0.md): docouture 1.5.0: per-page Markdown, chunks and a manifest for coding agents, page metadata attributes and an exports map.
+- [v1.6.0](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/1-6-0.md): docouture 1.6.0: opt-in listing of the /latest/ alias pages in sitemap.xml.
 - [Release notes](https://inditextech.github.io/docouture/prerelease/_agent/pages/main/release-notes/index.md): What changed for users in each docouture release, newest first.

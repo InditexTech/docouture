@@ -1890,24 +1890,6 @@ This release removes `check-links`. Existing sites are cleaned up by running `do
 
 ---
 
-# Release notes
-
-Source: https://inditextech.github.io/docouture/1.3.2/main/release-notes/
-
-What changed for users in each release, newest first — in contrast to [Changelog](../changelog/), the unabridged commit-level record.
-
-## Versions
-
-- [v1.3.2](1-3-2/)
-- [v1.3.1](1-3-1/)
-- [v1.3.0](1-3-0/)
-- [v1.2.0](1-2-0/)
-- [v1.1.1](1-1-1/)
-- [v1.1.0](1-1-0/)
-- [v1.0.0](1-0-0/)
-
----
-
 # Glossary
 
 Source: https://inditextech.github.io/docouture/1.3.2/main/glossary/
@@ -1947,6 +1929,24 @@ A package registered under the playbook’s `asciidoc.extensions` key — it hoo
 ## Publish driver
 
 The package a publish target resolves to: named `@inditextech/docouture-publish-<target>`, looked up in the site’s own `node_modules` when `docouture publish <target>` runs. It does the actual work of getting a built site live — for `gh-pages`, the only driver docouture ships today, that means pushing `output.dir` to a `gh-pages` branch, plus fixes the bare `gh-pages` npm package doesn’t provide on its own: a default `github-actions[bot]` git identity, surfaced failures instead of silent ones, a clean orphan first commit, and an always-written `.nojekyll`. See [Publishing a documentation](../guides-publishing-a-documentation/).
+
+---
+
+# Release notes
+
+Source: https://inditextech.github.io/docouture/1.3.2/main/release-notes/
+
+What changed for users in each release, newest first — in contrast to [Changelog](../changelog/), the unabridged commit-level record.
+
+## Versions
+
+- [v1.3.2](1-3-2/)
+- [v1.3.1](1-3-1/)
+- [v1.3.0](1-3-0/)
+- [v1.2.0](1-2-0/)
+- [v1.1.1](1-1-1/)
+- [v1.1.0](1-1-0/)
+- [v1.0.0](1-0-0/)
 
 ---
 
@@ -2097,105 +2097,6 @@ Yes — `npx skills@latest add InditexTech/docouture --all` installs a set of ag
 10. Is docouture open source?
 
 Yes. The CLI, the Antora/Asciidoctor extensions and the release tooling are Apache-2.0; the UI bundle’s own fork of [antora-ui-default](https://gitlab.com/antora/antora-ui-default) mixes MPL-2.0 (files that are a Modification of an upstream file) with Apache-2.0 (files with no upstream counterpart), per its own LICENSE and NOTICE. Its design tokens, component CSS and icons (Lucide, ISC licensed) are all original or openly licensed, with nothing embedded that restricts publishing a site built with it.
-
----
-
-# Docouture
-
-Source: https://inditextech.github.io/docouture/1.3.2/
-
-docouture turns an [Antora](https://antora.org) content tree into a themed, searchable documentation site in one command — `docouture new` scaffolds it, `docouture dev` serves it with live reload, and `docouture publish gh-pages` ships it.
-
-## Get started
-
-![A scaffold command turning into a running site](_images/card-quickstart.jpg)
-
-Start here
-
-[Quickstart](main/quickstart/)
-
-Scaffold a site and see it running locally in a few commands.
-
-![A content pipeline diagram connecting a page](_images/card-about.jpg)
-
-Overview
-
-[About](main/)
-
-What docouture actually ships, and why it exists.
-
-![A terminal-style browser window with a command palette and a folder navigation tree](_images/card-cli-reference.png)
-
-Reference
-
-[CLI reference](main/reference-cli/)
-
-Every `docouture` command, its flags, and what it actually does.
-
-![Layered building blocks connecting content sources](_images/card-architecture.jpg)
-
-Design
-
-[Architecture](main/architecture/)
-
-How the CLI, the Antora pipeline and the themed UI bundle fit together.
-
-## Key features
-
-- [Scaffold in one command](#feature-tabs-panel-1)
-- [Its own design tokens](#feature-tabs-panel-2)
-- [Diagrams and search, built in](#feature-tabs-panel-3)
-- [AI-ready docs](#feature-tabs-panel-4)
-
-![A `docouture new` terminal command producing a scaffolded docs/ directory with content](_images/feature-scaffold.png)
-
-`docouture new` lays down a full Antora site — content tree, [GitHub](https://github.com/features/actions) workflows, an AGENTS.md briefing for coding agents — into an existing repository. `docouture dev`, `docouture build` and `docouture publish` take it from there.
-
-[Try it](main/quickstart/)
-
-![A grid of light and dark themed UI components — buttons](_images/feature-design-tokens.jpg)
-
-The UI bundle is a themed fork of Antora’s own default UI: dark/light mode, a version switcher, full-text search, and a set of authoring blocks — tabs, cards, accordions, feature tabs — with no plain [AsciiDoc](https://asciidoc.org) equivalent.
-
-[See the UI bundle](main/reference-ui-bundle/)
-
-![A magnifying glass over search results feeding into a document and a linked network graph](_images/feature-diagrams-search.jpg)
-
-Mermaid/PlantUML/BPMN/Excalidraw diagrams render via a self-hosted [Kroki](https://kroki.io) service, code blocks get build-time [Shiki](https://shiki.style) highlighting, and a full-text search index ships with every build — all with zero configuration beyond what `docouture new` already wrote.
-
-[See what ships](main/reference-integrations/)
-
-![Documentation files being processed and split into a rendered site page and a structured](_images/feature-ai-ready-docs.jpg)
-
-Every build publishes [`llms.txt`](https://llmstxt.org)/`llms-full.txt` for LLM ingestion, and `npx skills add InditexTech/docouture` installs a set of agent skills that plan, scaffold and keep a site’s content in sync with the repo it documents.
-
-[See the skills](main/reference-ai-first-approach/)
-
-## Open source
-
-The CLI, the Antora/[Asciidoctor](https://asciidoctor.org) extensions, the UI bundle (Apache-2.0/MPL-2.0 split, being a fork of antora-ui-default) and the release tooling are all open — see the FAQ below for the licence breakdown.
-
-[View the repository](https://github.com/InditexTech/docouture)
-
-## Frequently asked questions
-
-What is docouture?
-
-An Antora documentation platform: a themed UI bundle, a set of Antora/Asciidoctor extensions, and the `docouture` CLI that scaffolds, serves, builds and publishes a site built on top of them. See [About](main/).
-
-How do I create a new site?
-
-`npx @inditextech/docouture-cli new <name>` — see [Quickstart](main/quickstart/).
-
-Can documentation be versioned?
-
-Yes — standalone (stable + prerelease) or versioned (full release history). See [Versioning modes](main/guides-versioning-modes/).
-
-Is docouture open source?
-
-Yes — the CLI, extensions and UI bundle are all Apache-2.0 or MPL-2.0, with nothing embedded that restricts publishing a site — see the [full FAQ](main/faq/) for the licence breakdown.
-
-See the [full FAQ](main/faq/) for more, including diagrams, search and publishing.
 
 ---
 
@@ -2639,6 +2540,105 @@ Rendered as a native `<details>` element — works with JavaScript off.
 ---
 
 [1](#_footnoteref_1). The footnote text itself, rendered at the bottom of the page.
+
+---
+
+# Docouture
+
+Source: https://inditextech.github.io/docouture/1.3.2/
+
+docouture turns an [Antora](https://antora.org) content tree into a themed, searchable documentation site in one command — `docouture new` scaffolds it, `docouture dev` serves it with live reload, and `docouture publish gh-pages` ships it.
+
+## Get started
+
+![A scaffold command turning into a running site](_images/card-quickstart.jpg)
+
+Start here
+
+[Quickstart](main/quickstart/)
+
+Scaffold a site and see it running locally in a few commands.
+
+![A content pipeline diagram connecting a page](_images/card-about.jpg)
+
+Overview
+
+[About](main/)
+
+What docouture actually ships, and why it exists.
+
+![A terminal-style browser window with a command palette and a folder navigation tree](_images/card-cli-reference.png)
+
+Reference
+
+[CLI reference](main/reference-cli/)
+
+Every `docouture` command, its flags, and what it actually does.
+
+![Layered building blocks connecting content sources](_images/card-architecture.jpg)
+
+Design
+
+[Architecture](main/architecture/)
+
+How the CLI, the Antora pipeline and the themed UI bundle fit together.
+
+## Key features
+
+- [Scaffold in one command](#feature-tabs-panel-1)
+- [Its own design tokens](#feature-tabs-panel-2)
+- [Diagrams and search, built in](#feature-tabs-panel-3)
+- [AI-ready docs](#feature-tabs-panel-4)
+
+![A `docouture new` terminal command producing a scaffolded docs/ directory with content](_images/feature-scaffold.png)
+
+`docouture new` lays down a full Antora site — content tree, [GitHub](https://github.com/features/actions) workflows, an AGENTS.md briefing for coding agents — into an existing repository. `docouture dev`, `docouture build` and `docouture publish` take it from there.
+
+[Try it](main/quickstart/)
+
+![A grid of light and dark themed UI components — buttons](_images/feature-design-tokens.jpg)
+
+The UI bundle is a themed fork of Antora’s own default UI: dark/light mode, a version switcher, full-text search, and a set of authoring blocks — tabs, cards, accordions, feature tabs — with no plain [AsciiDoc](https://asciidoc.org) equivalent.
+
+[See the UI bundle](main/reference-ui-bundle/)
+
+![A magnifying glass over search results feeding into a document and a linked network graph](_images/feature-diagrams-search.jpg)
+
+Mermaid/PlantUML/BPMN/Excalidraw diagrams render via a self-hosted [Kroki](https://kroki.io) service, code blocks get build-time [Shiki](https://shiki.style) highlighting, and a full-text search index ships with every build — all with zero configuration beyond what `docouture new` already wrote.
+
+[See what ships](main/reference-integrations/)
+
+![Documentation files being processed and split into a rendered site page and a structured](_images/feature-ai-ready-docs.jpg)
+
+Every build publishes [`llms.txt`](https://llmstxt.org)/`llms-full.txt` for LLM ingestion, and `npx skills add InditexTech/docouture` installs a set of agent skills that plan, scaffold and keep a site’s content in sync with the repo it documents.
+
+[See the skills](main/reference-ai-first-approach/)
+
+## Open source
+
+The CLI, the Antora/[Asciidoctor](https://asciidoctor.org) extensions, the UI bundle (Apache-2.0/MPL-2.0 split, being a fork of antora-ui-default) and the release tooling are all open — see the FAQ below for the licence breakdown.
+
+[View the repository](https://github.com/InditexTech/docouture)
+
+## Frequently asked questions
+
+What is docouture?
+
+An Antora documentation platform: a themed UI bundle, a set of Antora/Asciidoctor extensions, and the `docouture` CLI that scaffolds, serves, builds and publishes a site built on top of them. See [About](main/).
+
+How do I create a new site?
+
+`npx @inditextech/docouture-cli new <name>` — see [Quickstart](main/quickstart/).
+
+Can documentation be versioned?
+
+Yes — standalone (stable + prerelease) or versioned (full release history). See [Versioning modes](main/guides-versioning-modes/).
+
+Is docouture open source?
+
+Yes — the CLI, extensions and UI bundle are all Apache-2.0 or MPL-2.0, with nothing embedded that restricts publishing a site — see the [full FAQ](main/faq/) for the licence breakdown.
+
+See the [full FAQ](main/faq/) for more, including diagrams, search and publishing.
 
 ---
 

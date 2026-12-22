@@ -1,6 +1,6 @@
 # Glossary
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/glossary/
+Source: https://inditextech.github.io/docouture/1.6.0/main/glossary/
 
 ## Component
 

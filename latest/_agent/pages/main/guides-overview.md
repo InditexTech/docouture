@@ -1,6 +1,6 @@
 # Guides
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-overview/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-overview/
 
 Task-oriented how-tos for a scaffolded site, grouped by what they’re for:
 

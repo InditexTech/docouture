@@ -1,6 +1,6 @@
 # Quickstart
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/quickstart/
+Source: https://inditextech.github.io/docouture/1.6.0/main/quickstart/
 
 Scaffold a site and see it running locally.
 

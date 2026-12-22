@@ -33,15 +33,15 @@
 - [Quickstart](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/quickstart.md)
 - [Antora Playbook](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/reference-antora-playbook-configuration.md)
 - [v1.2.0](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/release-notes/1-2-0.md)
-- [v1.3.0](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/release-notes/1-3-0.md)
 - [Release notes](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/release-notes/index.md)
+- [v1.3.0](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/release-notes/1-3-0.md)
 - [Changelog](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/changelog/index.md)
 - [Glossary](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/glossary.md)
 - [v1.0.0](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/release-notes/1-0-0.md)
 - [Branching model](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/guides-branching-model.md)
 - [FAQ](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/faq.md)
-- [AsciiDoc basics](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/reference-asciidoc-basics.md)
 - [Custom AsciiDoc components](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/reference-custom-asciidoc-components.md)
+- [AsciiDoc basics](https://inditextech.github.io/docouture/1.3.0/_agent/pages/main/reference-asciidoc-basics.md)
 
 ## Docouture
 

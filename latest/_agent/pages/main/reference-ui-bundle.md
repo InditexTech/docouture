@@ -1,6 +1,6 @@
 # UI Bundle
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-ui-bundle/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-ui-bundle/
 
 `@inditextech/docouture-ui-bundle` — a themed fork of [antora-ui-default](https://gitlab.com/antora/antora-ui-default), read by [Antora](https://antora.org) as a plain zip via `ui.bundle.url`. What follows is what a site actually gets from it, beyond styling — each feature below, plus a `Configuration` subsection wherever there’s actually a knob to turn.
 

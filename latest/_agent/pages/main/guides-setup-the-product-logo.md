@@ -1,6 +1,6 @@
 # Setup the product logo
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-setup-the-product-logo/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-setup-the-product-logo/
 
 The side-menu brand mark next to the site title is `site.keys.product_logo` (and, for the dark theme, `product_logo_dark`), served the same way the favicon is — from `ui.supplemental_files`:
 

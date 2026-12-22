@@ -1,6 +1,6 @@
 # Content &amp; structure
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-content-structure/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-content-structure/
 
 How a scaffolded site’s shape grows over time: new modules, new pages within them, and the `nav.adoc` list that makes both reachable from the side menu.
 

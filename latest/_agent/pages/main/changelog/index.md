@@ -1,6 +1,6 @@
 # Changelog
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/changelog/
+Source: https://inditextech.github.io/docouture/1.6.0/main/changelog/
 
 docouture’s own changelog is `code/CHANGELOG.md` in the [source repository](https://github.com/InditexTech/docouture) — the unabridged, [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-format record, grouped into Added/Fixed/Documentation/Deprecated/Removed/Security sections under an `## [Unreleased]` heading until a version is actually cut.
 
@@ -14,6 +14,12 @@ Every entry is `- [#PR_ID](PR_URL) PR_NAME`, linking the pull request that shipp
 > `[Unreleased]` — what’s landed but not yet cut into a release — is never mirrored
 > here; see `code/CHANGELOG.md` directly for that. Every **cut** version below, though, is
 > generated straight from that same file at build time, so it can’t drift from it.
+
+## v1.6.0 — 2026-12-22
+
+### Added
+
+- [#329](https://github.com/InditexTech/docouture/issues/329) [seo] /latest/ alias pages are missing from sitemap.xml
 
 ## v1.5.0 — 2026-12-02
 

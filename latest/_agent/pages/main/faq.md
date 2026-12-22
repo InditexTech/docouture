@@ -1,6 +1,6 @@
 # FAQ
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/faq/
+Source: https://inditextech.github.io/docouture/1.6.0/main/faq/
 
 1. What is docouture?
 

@@ -1,6 +1,6 @@
 # Architecture
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/architecture/
+Source: https://inditextech.github.io/docouture/1.6.0/main/architecture/
 
 docouture turns a git repository into a themed [Antora](https://antora.org) documentation site. It has no engine of its own — it wires together an existing content pipeline (Antora), a themed UI, two sets of build-time extensions, and a CLI that scaffolds and drives all of it. Each piece is independently replaceable: swap the UI bundle, drop an extension package, or skip the CLI and call Antora directly. The sections below cover each piece, then how a build actually strings them together.
 

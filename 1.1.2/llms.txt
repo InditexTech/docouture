@@ -32,14 +32,14 @@
 - [Adding a module](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/guides-adding-a-module.md)
 - [Quickstart](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/quickstart.md)
 - [Changelog](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/changelog/index.md)
-- [Release notes](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/release-notes/index.md)
 - [Branching model](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/guides-branching-model.md)
 - [Glossary](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/glossary.md)
+- [Release notes](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/release-notes/index.md)
 - [v1.0.0](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/release-notes/1-0-0.md)
 - [FAQ](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/faq.md)
+- [Integrations](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-integrations.md)
 - [Custom AsciiDoc components](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-custom-asciidoc-components.md)
 - [AsciiDoc basics](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-asciidoc-basics.md)
-- [Integrations](https://inditextech.github.io/docouture/1.1.2/_agent/pages/main/reference-integrations.md)
 
 ## Docouture
 

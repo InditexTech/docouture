@@ -1,6 +1,6 @@
 # AsciiDoc basics
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-asciidoc-basics/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-asciidoc-basics/
 
 Plain [AsciiDoc](https://asciidoc.org) — nothing docouture-specific — every block this page shows is standard Asciidoctor syntax, documented in full in the `docouture-writing-docs-pages` skill’s `reference/language-basics.md`. Each subsection below shows the raw markup first, then the same markup rendered live. See [Custom AsciiDoc components](reference-custom-asciidoc-components.md) for this site’s own custom blocks, and [Integrations](reference-integrations.md) for the build-time capabilities (diagrams, syntax highlighting) mentioned along the way.
 
@@ -148,11 +148,11 @@ icon:check[] done, kbd:[Ctrl+C] to copy, btn:[Save] to save, menu:File[Save As] 
 the save-as dialog.
 ```
 
-![A placeholder image](https://inditextech.github.io/docouture/1.5.0/_images/hero-placeholder.png)
+![A placeholder image](https://inditextech.github.io/docouture/1.6.0/_images/hero-placeholder.png)
 
 Figure 1. A block image, capped at its own natural size
 
-An inline image sits mid-paragraph: ![A small inline placeholder](https://inditextech.github.io/docouture/1.5.0/_images/card-placeholder.png) like so. Font icons, keyboard shortcuts and UI paths: done, Ctrl+C to copy, **Save** to save, **File** **Save As** to open the save-as dialog.
+An inline image sits mid-paragraph: ![A small inline placeholder](https://inditextech.github.io/docouture/1.6.0/_images/card-placeholder.png) like so. Font icons, keyboard shortcuts and UI paths: done, Ctrl+C to copy, **Save** to save, **File** **Save As** to open the save-as dialog.
 
 ## Admonitions
 

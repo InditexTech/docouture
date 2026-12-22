@@ -1,6 +1,6 @@
 # CLI
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-cli/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-cli/
 
 Every `docouture` command (`@inditextech/docouture-cli`), reproduced from its own `--help` text. All eleven accept `--dir <path>` to run from anywhere inside the target repository — the actual root is found by walking up, same as `git` itself.
 

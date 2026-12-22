@@ -1,6 +1,6 @@
 # Reference
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-overview/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-overview/
 
 What each piece of docouture actually is, not how to use it task-by-task — see [Guides](guides-overview.md) for the how-tos. Grouped by what it is:
 

@@ -15,6 +15,12 @@ Every entry is `- [#PR_ID](PR_URL) PR_NAME`, linking the pull request that shipp
 > here; see `code/CHANGELOG.md` directly for that. Every **cut** version below, though, is
 > generated straight from that same file at build time, so it can’t drift from it.
 
+## v1.6.0 — 2026-12-22
+
+### Added
+
+- [#329](https://github.com/InditexTech/docouture/issues/329) [seo] /latest/ alias pages are missing from sitemap.xml
+
 ## v1.5.0 — 2026-12-02
 
 ### Added

@@ -1,6 +1,6 @@
 # About
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/
+Source: https://inditextech.github.io/docouture/1.6.0/main/
 
 docouture is a documentation platform: an [Antora](https://antora.org) content pipeline, a UI bundle with its own design tokens, and the `docouture` CLI that ties them together — scaffolding, serving, building and publishing a site without hand-wiring an Antora playbook from scratch.
 

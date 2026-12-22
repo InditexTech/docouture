@@ -1,6 +1,6 @@
 # Icon gallery
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-icon-gallery/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-icon-gallery/
 
 Every icon this site’s UI bundle actually ships, so you never have to guess a name and find out only after a card renders with a blank header slot.
 

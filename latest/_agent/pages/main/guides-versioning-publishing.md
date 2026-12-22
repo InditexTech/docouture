@@ -1,6 +1,6 @@
 # Versioning &amp; publishing
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-versioning-publishing/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-versioning-publishing/
 
 Taking a site from a local build to a published, versioned one: the mode chosen at scaffold time, cutting a release, and the workflows that actually publish it.
 

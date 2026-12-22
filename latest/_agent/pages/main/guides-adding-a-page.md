@@ -1,6 +1,6 @@
 # Adding a page
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-adding-a-page/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-adding-a-page/
 
 Create an [AsciiDoc](https://asciidoc.org) file under a module’s `pages/` directory, then add it to that module’s `nav.adoc` so it’s reachable:
 

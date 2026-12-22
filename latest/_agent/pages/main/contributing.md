@@ -1,6 +1,6 @@
 # Contributing
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/contributing/
+Source: https://inditextech.github.io/docouture/1.6.0/main/contributing/
 
 docouture is developed at [InditexTech/docouture](https://github.com/InditexTech/docouture). Contributions there follow the repository’s own guide, not this scaffolded site’s — the summary below is what actually applies; see `CONTRIBUTING.md` in that repository for the full text.
 

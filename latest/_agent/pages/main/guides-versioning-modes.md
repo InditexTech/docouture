@@ -1,6 +1,6 @@
 # Versioning modes
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-versioning-modes/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-versioning-modes/
 
 `docouture new --mode` offers two shapes, both real and releasable — decided once, at scaffold time (`docouture upgrade` never changes it).
 

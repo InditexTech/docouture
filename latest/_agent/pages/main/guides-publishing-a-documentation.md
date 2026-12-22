@@ -1,6 +1,6 @@
 # Publishing a documentation
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-publishing-a-documentation/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-publishing-a-documentation/
 
 `docouture new` already scaffolds two workflows that build the site and run `docouture publish gh-pages`:
 

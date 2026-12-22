@@ -3,7 +3,7 @@
   "components": {
     "ROOT": {
       "title": "Docouture",
-      "latest": "1.5.0",
+      "latest": "1.6.0",
       "versions": [
         {
           "version": "prerelease",
@@ -14,13 +14,21 @@
           "manifest": "https://inditextech.github.io/docouture/prerelease/_agent/manifest.json"
         },
         {
-          "version": "1.5.0",
+          "version": "1.6.0",
           "prerelease": false,
           "latest": true,
+          "url": "https://inditextech.github.io/docouture/1.6.0/",
+          "llms": "https://inditextech.github.io/docouture/1.6.0/llms.txt",
+          "manifest": "https://inditextech.github.io/docouture/1.6.0/_agent/manifest.json",
+          "alias": "https://inditextech.github.io/docouture/latest/"
+        },
+        {
+          "version": "1.5.0",
+          "prerelease": false,
+          "latest": false,
           "url": "https://inditextech.github.io/docouture/1.5.0/",
           "llms": "https://inditextech.github.io/docouture/1.5.0/llms.txt",
-          "manifest": "https://inditextech.github.io/docouture/1.5.0/_agent/manifest.json",
-          "alias": "https://inditextech.github.io/docouture/latest/"
+          "manifest": "https://inditextech.github.io/docouture/1.5.0/_agent/manifest.json"
         },
         {
           "version": "1.4.1",

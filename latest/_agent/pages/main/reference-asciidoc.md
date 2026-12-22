@@ -1,6 +1,6 @@
 # AsciiDoc
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-asciidoc/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-asciidoc/
 
 Every block and macro this scaffold’s toolchain understands, each rendered live so you can see what it actually looks like before reaching for it in real content.
 

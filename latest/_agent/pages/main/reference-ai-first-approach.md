@@ -1,6 +1,6 @@
 # AI-First approach
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-ai-first-approach/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-ai-first-approach/
 
 docouture treats a documentation site as something a coding agent both **reads** and **writes**, not just something a human authors and an agent happens to stumble into. Three things make that real: the site publishes itself in a form an agent can read directly, a set of agent skills can write and maintain it, and a ledger keeps that writing honest instead of letting it decay into "AI-authored once and never touched again."
 

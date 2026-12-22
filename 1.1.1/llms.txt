@@ -37,8 +37,8 @@
 - [Glossary](https://inditextech.github.io/docouture/1.1.1/_agent/pages/main/glossary.md)
 - [v1.0.0](https://inditextech.github.io/docouture/1.1.1/_agent/pages/main/release-notes/1-0-0.md)
 - [FAQ](https://inditextech.github.io/docouture/1.1.1/_agent/pages/main/faq.md)
-- [Integrations](https://inditextech.github.io/docouture/1.1.1/_agent/pages/main/reference-integrations.md)
 - [AsciiDoc basics](https://inditextech.github.io/docouture/1.1.1/_agent/pages/main/reference-asciidoc-basics.md)
+- [Integrations](https://inditextech.github.io/docouture/1.1.1/_agent/pages/main/reference-integrations.md)
 - [Custom AsciiDoc components](https://inditextech.github.io/docouture/1.1.1/_agent/pages/main/reference-custom-asciidoc-components.md)
 
 ## Docouture

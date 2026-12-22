@@ -1,6 +1,6 @@
 # Landing page modifications
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-landing-page-modifications/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-landing-page-modifications/
 
 The landing page (`ROOT/pages/index.adoc`) is the one page rendered through the UI bundle’s `home` layout (`:page-layout: home`). The layout itself builds only the hero — everything below it is the page’s own ordinary AsciiDoc body, using blocks that happen to have no plain-AsciiDoc equivalent. Its section order is therefore fixed — each block is optional, but present blocks appear in this order:
 

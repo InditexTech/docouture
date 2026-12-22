@@ -1,6 +1,6 @@
 # Releasing a documentation
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-releasing-a-documentation/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-releasing-a-documentation/
 
 A release is cut by running `.github/workflows/docouture-release.yml` (scaffolded by `docouture new`), not by hand-editing anything under `docs/`. Two triggers actually do anything on a fresh site:
 

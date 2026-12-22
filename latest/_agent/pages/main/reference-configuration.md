@@ -1,6 +1,6 @@
 # Configuration
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-configuration/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-configuration/
 
 The two files that configure a docouture site, and what every key in each one actually does — see [Architecture](architecture.md) for why there are two of them instead of one.
 

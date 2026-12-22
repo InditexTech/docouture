@@ -1,6 +1,6 @@
 # Custom AsciiDoc components
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-custom-asciidoc-components/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-custom-asciidoc-components/
 
 This site’s own blocks, registered by `@inditextech/docouture-asciidoc-extensions` and documented in full in the `docouture-writing-docs-pages` skill’s `reference/docouture-blocks.md`. Every one of these degrades to plain, readable HTML with JavaScript disabled. See [AsciiDoc basics](reference-asciidoc-basics.md) for plain AsciiDoc first, and [Integrations](reference-integrations.md) for the build-time capabilities (diagrams, syntax highlighting) mentioned below, in full. Same pattern throughout: raw markup first, then the same markup rendered live.
 
@@ -148,7 +148,7 @@ The image crops to fill; it is never letterboxed.
 ====
 ```
 
-![Placeholder card image](https://inditextech.github.io/docouture/1.5.0/_images/card-placeholder.png)
+![Placeholder card image](https://inditextech.github.io/docouture/1.6.0/_images/card-placeholder.png)
 
 One
 
@@ -156,7 +156,7 @@ One
 
 Every card in a block shares one aspect ratio.
 
-![Placeholder card image](https://inditextech.github.io/docouture/1.5.0/_images/card-placeholder.png)
+![Placeholder card image](https://inditextech.github.io/docouture/1.6.0/_images/card-placeholder.png)
 
 Two
 
@@ -255,13 +255,13 @@ A call to action is optional — a slide without one just ends at its prose.
 - [With a call to action](#feature-tabs-panel-1)
 - [Without one](#feature-tabs-panel-2)
 
-![Placeholder feature image](https://inditextech.github.io/docouture/1.5.0/_images/feature-placeholder.png)![feature placeholder dark](https://inditextech.github.io/docouture/1.5.0/_images/feature-placeholder-dark.png)
+![Placeholder feature image](https://inditextech.github.io/docouture/1.6.0/_images/feature-placeholder.png)![feature placeholder dark](https://inditextech.github.io/docouture/1.6.0/_images/feature-placeholder-dark.png)
 
 A slide is a media still, prose, and an optional call to action, in that order.
 
 [Learn more](quickstart.md)
 
-![Placeholder feature image](https://inditextech.github.io/docouture/1.5.0/_images/feature-placeholder.png)![feature placeholder dark](https://inditextech.github.io/docouture/1.5.0/_images/feature-placeholder-dark.png)
+![Placeholder feature image](https://inditextech.github.io/docouture/1.6.0/_images/feature-placeholder.png)![feature placeholder dark](https://inditextech.github.io/docouture/1.6.0/_images/feature-placeholder-dark.png)
 
 A call to action is optional — a slide without one just ends at its prose.
 

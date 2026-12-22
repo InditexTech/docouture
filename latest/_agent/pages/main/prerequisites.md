@@ -1,6 +1,6 @@
 # Prerequisites
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/prerequisites/
+Source: https://inditextech.github.io/docouture/1.6.0/main/prerequisites/
 
 What has to be true before scaffolding a site, and — separately — before a scaffolded site can actually publish to a live URL.
 

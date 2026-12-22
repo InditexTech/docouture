@@ -1,6 +1,6 @@
 # Branding &amp; customization
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-branding/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-branding/
 
 Making a scaffolded site look like the product it documents: the landing page’s content blocks, the browser tab icon, and the side-menu logo.
 

@@ -1,6 +1,6 @@
 # Setup a favicon
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-setup-a-favicon/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-setup-a-favicon/
 
 The browser tab icon is a `site.keys.favicon` value in `antora-playbook.yml`, served from a file under `ui.supplemental_files`:
 

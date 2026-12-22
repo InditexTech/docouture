@@ -1,11 +1,12 @@
 # Release notes
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/
 
 What changed for users in each release, newest first — in contrast to [Changelog](../changelog/index.md), the unabridged commit-level record.
 
 ## Versions
 
+- [v1.6.0](1-6-0.md)
 - [v1.5.0](1-5-0.md)
 - [v1.4.1](1-4-1.md)
 - [v1.4.0](1-4-0.md)

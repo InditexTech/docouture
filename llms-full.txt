@@ -1,6 +1,6 @@
 # Additional information
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/additional-information-overview/
+Source: https://inditextech.github.io/docouture/1.6.0/main/additional-information-overview/
 
 - [Changelog](../changelog/)
 - [Release notes](../release-notes/)
@@ -10,7 +10,7 @@ Source: https://inditextech.github.io/docouture/1.5.0/main/additional-informatio
 
 # Architecture
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/architecture/
+Source: https://inditextech.github.io/docouture/1.6.0/main/architecture/
 
 docouture turns a git repository into a themed [Antora](https://antora.org) documentation site. It has no engine of its own — it wires together an existing content pipeline (Antora), a themed UI, two sets of build-time extensions, and a CLI that scaffolds and drives all of it. Each piece is independently replaceable: swap the UI bundle, drop an extension package, or skip the CLI and call Antora directly. The sections below cover each piece, then how a build actually strings them together.
 
@@ -62,7 +62,7 @@ See [Publishing a documentation](../guides-publishing-a-documentation/) and [Rel
 
 # Contributing
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/contributing/
+Source: https://inditextech.github.io/docouture/1.6.0/main/contributing/
 
 docouture is developed at [InditexTech/docouture](https://github.com/InditexTech/docouture). Contributions there follow the repository’s own guide, not this scaffolded site’s — the summary below is what actually applies; see `CONTRIBUTING.md` in that repository for the full text.
 
@@ -90,7 +90,7 @@ Apache-2.0, except `packages/ui-bundle` (a fork of [antora-ui-default](https://g
 
 # FAQ
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/faq/
+Source: https://inditextech.github.io/docouture/1.6.0/main/faq/
 
 1. What is docouture?
 
@@ -136,7 +136,7 @@ Yes. The CLI, the Antora/Asciidoctor extensions and the release tooling are Apac
 
 # Glossary
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/glossary/
+Source: https://inditextech.github.io/docouture/1.6.0/main/glossary/
 
 ## Component
 
@@ -178,7 +178,7 @@ The package a publish target resolves to: named `@inditextech/docouture-publish-
 
 # Adding a module
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-adding-a-module/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-adding-a-module/
 
 A scaffolded site starts with two modules: `ROOT` (the landing page only) and `main` (everything else). Add a module when a section of the site earns its own switchable navigation, rather than living grouped inside `main`.
 
@@ -224,7 +224,7 @@ Once a second entry exists, the UI’s module switcher appears automatically —
 
 # Adding a page
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-adding-a-page/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-adding-a-page/
 
 Create an [AsciiDoc](https://asciidoc.org) file under a module’s `pages/` directory, then add it to that module’s `nav.adoc` so it’s reachable:
 
@@ -250,9 +250,21 @@ See [Custom AsciiDoc components](../reference-custom-asciidoc-components/) for t
 
 ---
 
+# Branding &amp; customization
+
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-branding/
+
+Making a scaffolded site look like the product it documents: the landing page’s content blocks, the browser tab icon, and the side-menu logo.
+
+- [Landing page modifications](../guides-landing-page-modifications/) — the fixed section order of `ROOT/pages/index.adoc`, the home layout’s one page.
+- [Setup a favicon](../guides-setup-a-favicon/) — the browser tab icon, served via `site.keys.favicon` and `ui.supplemental_files`.
+- [Setup the product logo](../guides-setup-the-product-logo/) — the side-menu brand mark, light and dark variants.
+
+---
+
 # Branching model
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-branching-model/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-branching-model/
 
 `docouture new --flow` offers two shapes — decided at scaffold time, switchable later with `docouture branch-model`.
 
@@ -324,21 +336,9 @@ Trunk-based if one branch is genuinely enough — most sites. Git-flow if the re
 
 ---
 
-# Branding &amp; customization
-
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-branding/
-
-Making a scaffolded site look like the product it documents: the landing page’s content blocks, the browser tab icon, and the side-menu logo.
-
-- [Landing page modifications](../guides-landing-page-modifications/) — the fixed section order of `ROOT/pages/index.adoc`, the home layout’s one page.
-- [Setup a favicon](../guides-setup-a-favicon/) — the browser tab icon, served via `site.keys.favicon` and `ui.supplemental_files`.
-- [Setup the product logo](../guides-setup-the-product-logo/) — the side-menu brand mark, light and dark variants.
-
----
-
 # Content &amp; structure
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-content-structure/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-content-structure/
 
 How a scaffolded site’s shape grows over time: new modules, new pages within them, and the `nav.adoc` list that makes both reachable from the side menu.
 
@@ -351,7 +351,7 @@ How a scaffolded site’s shape grows over time: new modules, new pages within t
 
 # Icon gallery
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-icon-gallery/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-icon-gallery/
 
 Every icon this site’s UI bundle actually ships, so you never have to guess a name and find out only after a card renders with a blank header slot.
 
@@ -483,9 +483,46 @@ See [Adding a module](../guides-adding-a-module/) for `nav_modules[].icon` synta
 
 ---
 
+# Modifying the navigation
+
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-modifying-the-navigation/
+
+Each module’s `nav.adoc` is a plain [AsciiDoc](https://asciidoc.org) unordered list.
+Nesting is list depth
+(, , ``); a linked item is `xref:page.adoc[Title]`; an unlinked item starts a
+new, unlinked heading in the side menu:
+
+```asciidoc
+* Overview
+* xref:main:index.adoc[About]
+* xref:main:architecture.adoc[Architecture]
+* Getting started
+* xref:main:prerequisites.adoc[Prerequisites]
+* xref:main:quickstart.adoc[Quickstart]
+```
+
+This is exactly how this site’s own `main:nav.adoc` groups Overview / Getting started / Guides / Reference / Additional information / Contributing — six headings, none of them a page of their own, each grouping a run of real pages underneath it.
+
+## The four names a rename has to keep in agreement
+
+Renaming a component (not just adding/removing nav entries) touches four places that all have to agree, or the site builds with zero pages — `docouture doctor` checks all four:
+
+| Name | Set in |
+| --- | --- |
+| Component name | `docs/src/antora.yml` → `name` |
+| Start page | `antora-playbook.yml` → `site.start_page’s `<component>::` prefix |
+| Content path | `antora-playbook.yml` → `content.sources[0].start_path` |
+| Package name | `docs/package.json` → `name` (not load-bearing for [Antora](https://antora.org), but drift here usually means something else drifted too) |
+
+## Adding a new module’s navigation
+
+Covered separately in [Adding a module](../guides-adding-a-module/) — a new module needs both a `nav.adoc` of its own **and** an entry in `docs/src/antora.yml’s top-level `nav:` list and `nav_modules:`.
+
+---
+
 # Landing page modifications
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-landing-page-modifications/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-landing-page-modifications/
 
 The landing page (`ROOT/pages/index.adoc`) is the one page rendered through the UI bundle’s `home` layout (`:page-layout: home`). The layout itself builds only the hero — everything below it is the page’s own ordinary AsciiDoc body, using blocks that happen to have no plain-AsciiDoc equivalent. Its section order is therefore fixed — each block is optional, but present blocks appear in this order:
 
@@ -605,46 +642,9 @@ Add or remove a question by adding or removing a `[%collapsible]` item inside th
 
 ---
 
-# Modifying the navigation
-
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-modifying-the-navigation/
-
-Each module’s `nav.adoc` is a plain [AsciiDoc](https://asciidoc.org) unordered list.
-Nesting is list depth
-(, , ``); a linked item is `xref:page.adoc[Title]`; an unlinked item starts a
-new, unlinked heading in the side menu:
-
-```asciidoc
-* Overview
-* xref:main:index.adoc[About]
-* xref:main:architecture.adoc[Architecture]
-* Getting started
-* xref:main:prerequisites.adoc[Prerequisites]
-* xref:main:quickstart.adoc[Quickstart]
-```
-
-This is exactly how this site’s own `main:nav.adoc` groups Overview / Getting started / Guides / Reference / Additional information / Contributing — six headings, none of them a page of their own, each grouping a run of real pages underneath it.
-
-## The four names a rename has to keep in agreement
-
-Renaming a component (not just adding/removing nav entries) touches four places that all have to agree, or the site builds with zero pages — `docouture doctor` checks all four:
-
-| Name | Set in |
-| --- | --- |
-| Component name | `docs/src/antora.yml` → `name` |
-| Start page | `antora-playbook.yml` → `site.start_page’s `<component>::` prefix |
-| Content path | `antora-playbook.yml` → `content.sources[0].start_path` |
-| Package name | `docs/package.json` → `name` (not load-bearing for [Antora](https://antora.org), but drift here usually means something else drifted too) |
-
-## Adding a new module’s navigation
-
-Covered separately in [Adding a module](../guides-adding-a-module/) — a new module needs both a `nav.adoc` of its own **and** an entry in `docs/src/antora.yml’s top-level `nav:` list and `nav_modules:`.
-
----
-
 # Guides
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-overview/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-overview/
 
 Task-oriented how-tos for a scaffolded site, grouped by what they’re for:
 
@@ -656,7 +656,7 @@ Task-oriented how-tos for a scaffolded site, grouped by what they’re for:
 
 # Publishing a documentation
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-publishing-a-documentation/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-publishing-a-documentation/
 
 `docouture new` already scaffolds two workflows that build the site and run `docouture publish gh-pages`:
 
@@ -718,9 +718,44 @@ needs Jekyll on.
 
 ---
 
+# Setup a favicon
+
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-setup-a-favicon/
+
+The browser tab icon is a `site.keys.favicon` value in `antora-playbook.yml`, served from a file under `ui.supplemental_files`:
+
+```yaml
+site:
+  keys:
+    favicon: /_/favicon.ico
+
+ui:
+  supplemental_files: ./supplemental-ui
+```
+
+`docouture new` already wires this up with a placeholder — replace
+`docs/supplemental-ui/favicon.ico` with a real one, same filename, and rebuild. The
+// prefix is the UI bundle’s own output directory (`ui.output_dir`, default ``),
+not the site root — supplemental files land there, which is why the key isn’t just
+`/favicon.ico`.
+
+## What actually reads at that size
+
+A favicon renders at 16–32px in a browser tab — full logo artwork (fine detail, gradients, a wordmark) turns to mush at that size. Use a flat, single-colour simplified mark instead: the product symbol alone (drop any text), filled solid in black, white, or the brand’s own solid accent — no gradients, no thin strokes. The seeded placeholder is a multi-res `.ico` (16×16 + 32×32 embedded); that’s still the safest container since browsers pick whichever embedded size fits, though a plain PNG works too — `head-icons.hbs` only ever emits a single `<link rel="icon">`, regardless of format.
+
+## Using a different filename
+
+Rename the file under `supplemental-ui/` and update `site.keys.favicon` to match — the path is a literal, not a convention [Antora](https://antora.org) infers.
+
+## Removing it entirely
+
+Delete the `favicon` key (and the file, if nothing else in `supplemental-ui/` references it) — the UI bundle falls back to no favicon rather than failing the build.
+
+---
+
 # Releasing a documentation
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-releasing-a-documentation/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-releasing-a-documentation/
 
 A release is cut by running `.github/workflows/docouture-release.yml` (scaffolded by `docouture new`), not by hand-editing anything under `docs/`. Two triggers actually do anything on a fresh site:
 
@@ -859,44 +894,9 @@ That token is deliberately not narrowed with `owner`, `repositories` or `permiss
 
 ---
 
-# Setup a favicon
-
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-setup-a-favicon/
-
-The browser tab icon is a `site.keys.favicon` value in `antora-playbook.yml`, served from a file under `ui.supplemental_files`:
-
-```yaml
-site:
-  keys:
-    favicon: /_/favicon.ico
-
-ui:
-  supplemental_files: ./supplemental-ui
-```
-
-`docouture new` already wires this up with a placeholder — replace
-`docs/supplemental-ui/favicon.ico` with a real one, same filename, and rebuild. The
-// prefix is the UI bundle’s own output directory (`ui.output_dir`, default ``),
-not the site root — supplemental files land there, which is why the key isn’t just
-`/favicon.ico`.
-
-## What actually reads at that size
-
-A favicon renders at 16–32px in a browser tab — full logo artwork (fine detail, gradients, a wordmark) turns to mush at that size. Use a flat, single-colour simplified mark instead: the product symbol alone (drop any text), filled solid in black, white, or the brand’s own solid accent — no gradients, no thin strokes. The seeded placeholder is a multi-res `.ico` (16×16 + 32×32 embedded); that’s still the safest container since browsers pick whichever embedded size fits, though a plain PNG works too — `head-icons.hbs` only ever emits a single `<link rel="icon">`, regardless of format.
-
-## Using a different filename
-
-Rename the file under `supplemental-ui/` and update `site.keys.favicon` to match — the path is a literal, not a convention [Antora](https://antora.org) infers.
-
-## Removing it entirely
-
-Delete the `favicon` key (and the file, if nothing else in `supplemental-ui/` references it) — the UI bundle falls back to no favicon rather than failing the build.
-
----
-
 # Setup the product logo
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-setup-the-product-logo/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-setup-the-product-logo/
 
 The side-menu brand mark next to the site title is `site.keys.product_logo` (and, for the dark theme, `product_logo_dark`), served the same way the favicon is — from `ui.supplemental_files`:
 
@@ -930,7 +930,7 @@ Delete both keys — the side menu falls back to a text-only brand block (the si
 
 # Versioning modes
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-versioning-modes/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-versioning-modes/
 
 `docouture new --mode` offers two shapes, both real and releasable — decided once, at scaffold time (`docouture upgrade` never changes it).
 
@@ -978,7 +978,7 @@ Release tags live under `docs/` — `docs/stable` and `docs/vX.Y.Z`, not bare `s
 
 # Versioning &amp; publishing
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-versioning-publishing/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-versioning-publishing/
 
 Taking a site from a local build to a published, versioned one: the mode chosen at scaffold time, cutting a release, and the workflows that actually publish it.
 
@@ -991,7 +991,7 @@ Taking a site from a local build to a published, versioned one: the mode chosen 
 
 # About
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/
+Source: https://inditextech.github.io/docouture/1.6.0/main/
 
 docouture is a documentation platform: an [Antora](https://antora.org) content pipeline, a UI bundle with its own design tokens, and the `docouture` CLI that ties them together — scaffolding, serving, building and publishing a site without hand-wiring an Antora playbook from scratch.
 
@@ -1013,7 +1013,7 @@ docouture is not a general-purpose static site generator — it’s opinionated 
 
 # Prerequisites
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/prerequisites/
+Source: https://inditextech.github.io/docouture/1.6.0/main/prerequisites/
 
 What has to be true before scaffolding a site, and — separately — before a scaffolded site can actually publish to a live URL.
 
@@ -1079,7 +1079,7 @@ Or via the GitHub UI: repository → Issues or Pull requests → Labels → New 
 
 # Quickstart
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/quickstart/
+Source: https://inditextech.github.io/docouture/1.6.0/main/quickstart/
 
 Scaffold a site and see it running locally.
 
@@ -1140,138 +1140,20 @@ Run `docouture doctor` from the repository root at any point to catch the mistak
 
 ---
 
-# Antora Playbook
+# AsciiDoc
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-antora-playbook-configuration/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-asciidoc/
 
-`antora-playbook.yml` is Antora’s single entry-point config file — this site’s own copy is the ground truth; what follows is what each key it sets actually does. Upstream reference: [Antora’s playbook docs](https://docs.antora.org/antora/latest/playbook/).
+Every block and macro this scaffold’s toolchain understands, each rendered live so you can see what it actually looks like before reaching for it in real content.
 
-## `site`
-
-```yaml
-site:
-  title: docouture
-  url: https://inditextech.github.io/docouture
-  start_page: ROOT::index.adoc
-  keys:
-    product_logo: /_/product-logo.png
-    product_logo_dark: /_/product-logo-dark.png
-    favicon: /_/favicon.ico
-```
-
-| Key | Effect |
-| --- | --- |
-| `title` | The site’s own name, used in the UI bundle’s chrome and generated `<title>` tags. |
-| `url` | The public URL of the deployed site, without a trailing slash. Required for the sitemap, canonical links and `404.html`. For a GitHub Pages project site it is `https://<org>.github.io/<repo>`; `docouture new` asks for it (see [CLI](../reference-cli/)) and writes it here, or leaves a commented hint when unknown. |
-| `start_page` | A resource ID (`<component>::index.adoc`) generating the redirect at the site root. |
-| `keys.product_logo` / `product_logo_dark` | Side-menu brand logo, light/dark variants — see [Setup the product logo](../guides-setup-the-product-logo/). |
-| `keys.favicon` | Browser tab icon — see [Setup a favicon](../guides-setup-a-favicon/). |
-| `keys.*` | A flat map of arbitrary values the UI bundle reads (see [UI Bundle](../reference-ui-bundle/)) — it **cannot** hold a nested list, which is why `nav_modules`/`footer`/`llms` live in `antora.yml` instead ([Antora Descriptor](../reference-antora-descriptor-configuration/)). |
-
-## `content`
-
-```yaml
-content:
-  sources:
-    - url: ..
-      start_path: docs/src
-      branches: [main]
-      tags: ['docs/stable']
-```
-
-| Key | Effect |
-| --- | --- |
-| `sources[].url` | Git repository to aggregate content from — `..` here, since the playbook sits one level below the repository root `docouture new` scaffolded into. |
-| `sources[].start_path` | Repo-root-relative path to the component’s content root (where `antora.yml` lives). |
-| `sources[].branches` | Which branch is aggregated as the live prerelease version — `main` for a trunk-based site, or an independently-named integration branch (e.g. `develop`) for a git-flow one — see [Branching model](../guides-branching-model/) for what sets this, and [Versioning modes](../guides-versioning-modes/) for what standalone vs. versioned mode sets for `tags` below. |
-| `sources[].tags` | Which tags are aggregated as versions — same reference as `branches`. |
-
-## `ui`
-
-```yaml
-ui:
-  bundle:
-    url: ./node_modules/@inditextech/docouture-ui-bundle/build/ui-bundle.zip
-    snapshot: false
-  supplemental_files: ./supplemental-ui
-```
-
-| Key | Effect |
-| --- | --- |
-| `bundle.url` | Path to the UI bundle zip — installed as a real npm dependency and read straight out of `node_modules`, no build-time fetch from a URL. |
-| `bundle.snapshot` | Whether Antora caches the unzipped bundle across builds (`false` re-reads it every time — safer while iterating on the bundle itself). |
-| `supplemental_files` | Overlay directory applied onto the bundle at build time — the logo/favicon mechanism (`docs/supplemental-ui/*`). |
-
-## `output`
-
-| Key | Effect |
-| --- | --- |
-| `dir` | Where the built site lands (`build/site`) — where `docouture publish` looks by default. |
-
-## `urls`
-
-| Key | Effect |
-| --- | --- |
-| `html_extension_style` | `indexify` — every page publishes as `…​/page/index.html` rather than `…​/page.html`. |
-| `latest_version_segment` | Deliberately **not set** — see [Versioning modes](../guides-versioning-modes/) and [Integrations](../reference-integrations/) for why the `/latest/` alias is implemented differently here instead. |
-
-## `runtime`
-
-| Key | Effect |
-| --- | --- |
-| `log.failure_level` | `error` — a broken xref, a missing include target, or an authoring mistake reported by a docouture extension fails the build rather than shipping a gap. Warnings (an unresolved attribute reference, an out-of-sequence section level, "only the first image is rendered"-style notices) are logged but do not fail it. |
-| `log.level` | `info` — without it, every docouture extension’s own diagnostic logging (search-index counts, version-report, [Kroki](https://kroki.io)'s lifecycle) is silently dropped, since Antora’s own default is `warn`. |
-
-## `asciidoc`
-
-```yaml
-asciidoc:
-  attributes:
-    experimental: ''
-    icons: font
-    sectanchors: ''
-    idprefix: ''
-    idseparator: '-'
-    source-highlighter: shiki
-    page-pagination: '@'
-    kroki-enabled: true
-    kroki-diagram-types: mermaid,plantuml,bpmn,excalidraw
-  extensions:
-    - '@inditextech/docouture-asciidoc-extensions'
-```
-
-| Key | Effect |
-| --- | --- |
-| `attributes.experimental` | Turns on Asciidoctor’s experimental syntax (]+btn:[, menu:[]). |
-| `attributes.icons` | `font` — icon macros render from an icon font/sprite rather than image files. |
-| `attributes.sectanchors` | Clickable anchor links next to headings. |
-| `attributes.idprefix` / `idseparator` | Empty prefix and a `-` separator mean a heading `== Getting Started` gets the ID `getting-started`, not [Asciidoctor](https://asciidoctor.org)'s own default `_getting_started`. |
-| `attributes.source-highlighter` | `shiki` — build-time syntax highlighting, covered in [Integrations](../reference-integrations/). |
-| `attributes.page-pagination` | `@` turns on previous/next footer links for every page by default (`@` makes it a soft default — a page can still opt out with `:!page-pagination:`). |
-| `attributes.kroki-enabled` / `kroki-diagram-types` | Turns on diagram rendering and which languages are recognized — covered in [Integrations](../reference-integrations/). |
-| `extensions` | Asciidoctor-level extensions (`@inditextech/docouture-asciidoc-extensions` — the custom blocks). A different key from `antora.extensions` below — see [Architecture](../architecture/). |
-
-## `antora`
-
-```yaml
-antora:
-  extensions:
-    - require: '@inditextech/docouture-antora-extensions'
-      duplicate_latest_version: true
-      # agent_docs: false
-```
-
-| Key | Effect |
-| --- | --- |
-| `extensions[].require` | Registers `@inditextech/docouture-antora-extensions` — the module switcher, footer, search index, llms.txt generation and the agent-ready artifacts together; they can’t be enabled individually. |
-| `extensions[].duplicate_latest_version` | Republishes whichever version Antora computes as latest a second time under `/latest/…` — covered in [Integrations](../reference-integrations/). |
-| `extensions[].agent_docs` | On by default. Set to `false` to stop publishing the `_agent/` artifacts (Markdown renditions, chunks, manifest, `versions.json`), to keep `llms.txt` linking to HTML pages, and to stop checking the `:page-*:` metadata attributes. Authored snake_case, like `duplicate_latest_version` — a camelCase key is silently ignored. See [AI-First approach](../reference-ai-first-approach/). |
+- [AsciiDoc basics](../reference-asciidoc-basics/) — plain [AsciiDoc](https://asciidoc.org), nothing docouture-specific: headings, text formatting, lists, links, images, admonitions, source code, tables, includes, quotes and collapsibles.
+- [Custom AsciiDoc components](../reference-custom-asciidoc-components/) — this site’s own blocks, registered by `@inditextech/docouture-asciidoc-extensions`: tabs, cards, accordions, feature-tabs, cta, diagrams, and the inline macros.
 
 ---
 
 # AsciiDoc basics
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-asciidoc-basics/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-asciidoc-basics/
 
 Plain [AsciiDoc](https://asciidoc.org) — nothing docouture-specific — every block this page shows is standard Asciidoctor syntax, documented in full in the `docouture-writing-docs-pages` skill’s `reference/language-basics.md`. Each subsection below shows the raw markup first, then the same markup rendered live. See [Custom AsciiDoc components](../reference-custom-asciidoc-components/) for this site’s own custom blocks, and [Integrations](../reference-integrations/) for the build-time capabilities (diagrams, syntax highlighting) mentioned along the way.
 
@@ -1712,20 +1594,9 @@ Rendered as a native `<details>` element — works with JavaScript off.
 
 ---
 
-# AsciiDoc
-
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-asciidoc/
-
-Every block and macro this scaffold’s toolchain understands, each rendered live so you can see what it actually looks like before reaching for it in real content.
-
-- [AsciiDoc basics](../reference-asciidoc-basics/) — plain [AsciiDoc](https://asciidoc.org), nothing docouture-specific: headings, text formatting, lists, links, images, admonitions, source code, tables, includes, quotes and collapsibles.
-- [Custom AsciiDoc components](../reference-custom-asciidoc-components/) — this site’s own blocks, registered by `@inditextech/docouture-asciidoc-extensions`: tabs, cards, accordions, feature-tabs, cta, diagrams, and the inline macros.
-
----
-
 # Configuration
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-configuration/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-configuration/
 
 The two files that configure a docouture site, and what every key in each one actually does — see [Architecture](../architecture/) for why there are two of them instead of one.
 
@@ -1736,7 +1607,7 @@ The two files that configure a docouture site, and what every key in each one ac
 
 # CLI
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-cli/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-cli/
 
 Every `docouture` command (`@inditextech/docouture-cli`), reproduced from its own `--help` text. All eleven accept `--dir <path>` to run from anywhere inside the target repository — the actual root is found by walking up, same as `git` itself.
 
@@ -1915,7 +1786,7 @@ $ docouture completion zsh > "${fpath[1]}/_docouture"
 
 # Reference
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-overview/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-overview/
 
 What each piece of docouture actually is, not how to use it task-by-task — see [Guides](../guides-overview/) for the how-tos. Grouped by what it is:
 
@@ -1930,7 +1801,7 @@ What each piece of docouture actually is, not how to use it task-by-task — see
 
 # UI Bundle
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-ui-bundle/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-ui-bundle/
 
 `@inditextech/docouture-ui-bundle` — a themed fork of [antora-ui-default](https://gitlab.com/antora/antora-ui-default), read by [Antora](https://antora.org) as a plain zip via `ui.bundle.url`. What follows is what a site actually gets from it, beyond styling — each feature below, plus a `Configuration` subsection wherever there’s actually a knob to turn.
 
@@ -2010,7 +1881,7 @@ Keys that shape the bundle itself rather than one single feature above:
 
 # Structure
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/structure/
+Source: https://inditextech.github.io/docouture/1.6.0/main/structure/
 
 docouture is an [Nx](https://nx.dev)/https://pnpm.io[pnpm] monorepo. What a scaffolded site actually depends on is a small slice of it — the rest is how docouture itself is built.
 
@@ -2050,7 +1921,7 @@ This site you’re reading is exactly that shape — see it directly at [`docs/`
 
 # AI-First approach
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-ai-first-approach/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-ai-first-approach/
 
 docouture treats a documentation site as something a coding agent both **reads** and **writes**, not just something a human authors and an agent happens to stumble into. Three things make that real: the site publishes itself in a form an agent can read directly, a set of agent skills can write and maintain it, and a ledger keeps that writing honest instead of letting it decay into "AI-authored once and never touched again."
 
@@ -2121,7 +1992,7 @@ This site you’re reading was itself scaffolded and drafted this way — see [A
 
 # Antora Descriptor
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-antora-descriptor-configuration/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-antora-descriptor-configuration/
 
 `docs/src/antora.yml` is the component descriptor — every directory Antora treats as documentation needs one. It’s still a file literally named `antora.yml` on disk; this page just gives it a clearer name than the filename itself does. Upstream reference: [Antora’s component-version docs](https://docs.antora.org/antora/latest/component-version/).
 
@@ -2220,9 +2091,138 @@ The key is optional. The kinds a component accepts are the defaults plus every `
 
 ---
 
+# Antora Playbook
+
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-antora-playbook-configuration/
+
+`antora-playbook.yml` is Antora’s single entry-point config file — this site’s own copy is the ground truth; what follows is what each key it sets actually does. Upstream reference: [Antora’s playbook docs](https://docs.antora.org/antora/latest/playbook/).
+
+## `site`
+
+```yaml
+site:
+  title: docouture
+  url: https://inditextech.github.io/docouture
+  start_page: ROOT::index.adoc
+  keys:
+    product_logo: /_/product-logo.png
+    product_logo_dark: /_/product-logo-dark.png
+    favicon: /_/favicon.ico
+```
+
+| Key | Effect |
+| --- | --- |
+| `title` | The site’s own name, used in the UI bundle’s chrome and generated `<title>` tags. |
+| `url` | The public URL of the deployed site, without a trailing slash. Required for the sitemap, canonical links and `404.html`. For a GitHub Pages project site it is `https://<org>.github.io/<repo>`; `docouture new` asks for it (see [CLI](../reference-cli/)) and writes it here, or leaves a commented hint when unknown. |
+| `start_page` | A resource ID (`<component>::index.adoc`) generating the redirect at the site root. |
+| `keys.product_logo` / `product_logo_dark` | Side-menu brand logo, light/dark variants — see [Setup the product logo](../guides-setup-the-product-logo/). |
+| `keys.favicon` | Browser tab icon — see [Setup a favicon](../guides-setup-a-favicon/). |
+| `keys.*` | A flat map of arbitrary values the UI bundle reads (see [UI Bundle](../reference-ui-bundle/)) — it **cannot** hold a nested list, which is why `nav_modules`/`footer`/`llms` live in `antora.yml` instead ([Antora Descriptor](../reference-antora-descriptor-configuration/)). |
+
+## `content`
+
+```yaml
+content:
+  sources:
+    - url: ..
+      start_path: docs/src
+      branches: [main]
+      tags: ['docs/stable']
+```
+
+| Key | Effect |
+| --- | --- |
+| `sources[].url` | Git repository to aggregate content from — `..` here, since the playbook sits one level below the repository root `docouture new` scaffolded into. |
+| `sources[].start_path` | Repo-root-relative path to the component’s content root (where `antora.yml` lives). |
+| `sources[].branches` | Which branch is aggregated as the live prerelease version — `main` for a trunk-based site, or an independently-named integration branch (e.g. `develop`) for a git-flow one — see [Branching model](../guides-branching-model/) for what sets this, and [Versioning modes](../guides-versioning-modes/) for what standalone vs. versioned mode sets for `tags` below. |
+| `sources[].tags` | Which tags are aggregated as versions — same reference as `branches`. |
+
+## `ui`
+
+```yaml
+ui:
+  bundle:
+    url: ./node_modules/@inditextech/docouture-ui-bundle/build/ui-bundle.zip
+    snapshot: false
+  supplemental_files: ./supplemental-ui
+```
+
+| Key | Effect |
+| --- | --- |
+| `bundle.url` | Path to the UI bundle zip — installed as a real npm dependency and read straight out of `node_modules`, no build-time fetch from a URL. |
+| `bundle.snapshot` | Whether Antora caches the unzipped bundle across builds (`false` re-reads it every time — safer while iterating on the bundle itself). |
+| `supplemental_files` | Overlay directory applied onto the bundle at build time — the logo/favicon mechanism (`docs/supplemental-ui/*`). |
+
+## `output`
+
+| Key | Effect |
+| --- | --- |
+| `dir` | Where the built site lands (`build/site`) — where `docouture publish` looks by default. |
+
+## `urls`
+
+| Key | Effect |
+| --- | --- |
+| `html_extension_style` | `indexify` — every page publishes as `…​/page/index.html` rather than `…​/page.html`. |
+| `latest_version_segment` | Deliberately **not set** — see [Versioning modes](../guides-versioning-modes/) and [Integrations](../reference-integrations/) for why the `/latest/` alias is implemented differently here instead. |
+
+## `runtime`
+
+| Key | Effect |
+| --- | --- |
+| `log.failure_level` | `error` — a broken xref, a missing include target, or an authoring mistake reported by a docouture extension fails the build rather than shipping a gap. Warnings (an unresolved attribute reference, an out-of-sequence section level, "only the first image is rendered"-style notices) are logged but do not fail it. |
+| `log.level` | `info` — without it, every docouture extension’s own diagnostic logging (search-index counts, version-report, [Kroki](https://kroki.io)'s lifecycle) is silently dropped, since Antora’s own default is `warn`. |
+
+## `asciidoc`
+
+```yaml
+asciidoc:
+  attributes:
+    experimental: ''
+    icons: font
+    sectanchors: ''
+    idprefix: ''
+    idseparator: '-'
+    source-highlighter: shiki
+    page-pagination: '@'
+    kroki-enabled: true
+    kroki-diagram-types: mermaid,plantuml,bpmn,excalidraw
+  extensions:
+    - '@inditextech/docouture-asciidoc-extensions'
+```
+
+| Key | Effect |
+| --- | --- |
+| `attributes.experimental` | Turns on Asciidoctor’s experimental syntax (]+btn:[, menu:[]). |
+| `attributes.icons` | `font` — icon macros render from an icon font/sprite rather than image files. |
+| `attributes.sectanchors` | Clickable anchor links next to headings. |
+| `attributes.idprefix` / `idseparator` | Empty prefix and a `-` separator mean a heading `== Getting Started` gets the ID `getting-started`, not [Asciidoctor](https://asciidoctor.org)'s own default `_getting_started`. |
+| `attributes.source-highlighter` | `shiki` — build-time syntax highlighting, covered in [Integrations](../reference-integrations/). |
+| `attributes.page-pagination` | `@` turns on previous/next footer links for every page by default (`@` makes it a soft default — a page can still opt out with `:!page-pagination:`). |
+| `attributes.kroki-enabled` / `kroki-diagram-types` | Turns on diagram rendering and which languages are recognized — covered in [Integrations](../reference-integrations/). |
+| `extensions` | Asciidoctor-level extensions (`@inditextech/docouture-asciidoc-extensions` — the custom blocks). A different key from `antora.extensions` below — see [Architecture](../architecture/). |
+
+## `antora`
+
+```yaml
+antora:
+  extensions:
+    - require: '@inditextech/docouture-antora-extensions'
+      duplicate_latest_version: true
+      # agent_docs: false
+```
+
+| Key | Effect |
+| --- | --- |
+| `extensions[].require` | Registers `@inditextech/docouture-antora-extensions` — the module switcher, footer, search index, llms.txt generation and the agent-ready artifacts together; they can’t be enabled individually. |
+| `extensions[].duplicate_latest_version` | Republishes whichever version Antora computes as latest a second time under `/latest/…` — covered in [Integrations](../reference-integrations/). `true` or an object: `{ sitemap: true }` also lists the `/latest/…` pages in `sitemap.xml`. |
+| `extensions[].agent_docs` | On by default. Set to `false` to stop publishing the `_agent/` artifacts (Markdown renditions, chunks, manifest, `versions.json`), to keep `llms.txt` linking to HTML pages, and to stop checking the `:page-*:` metadata attributes. Authored snake_case, like `duplicate_latest_version` — a camelCase key is silently ignored. See [AI-First approach](../reference-ai-first-approach/). |
+
+---
+
 # Custom AsciiDoc components
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-custom-asciidoc-components/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-custom-asciidoc-components/
 
 This site’s own blocks, registered by `@inditextech/docouture-asciidoc-extensions` and documented in full in the `docouture-writing-docs-pages` skill’s `reference/docouture-blocks.md`. Every one of these degrades to plain, readable HTML with JavaScript disabled. See [AsciiDoc basics](../reference-asciidoc-basics/) for plain AsciiDoc first, and [Integrations](../reference-integrations/) for the build-time capabilities (diagrams, syntax highlighting) mentioned below, in full. Same pattern throughout: raw markup first, then the same markup rendered live.
 
@@ -2732,7 +2732,7 @@ video::VIDEO_ID[youtube,640,360]
 
 # Integrations
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-integrations/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-integrations/
 
 Build-time and content capabilities that ship with every scaffolded site — as opposed to [UI Bundle](../reference-ui-bundle/)'s site chrome, or [Custom AsciiDoc components](../reference-custom-asciidoc-components/)'s authoring blocks. Grouped by what they’re for.
 
@@ -2821,6 +2821,23 @@ Docouture no longer ships an external link checker: crawling live hosts from CI 
 
 Rather than Antora’s own `urls.latest_version_segment` (whose default `replace` strategy turns one real version segment into a permanent redirect stub the moment a release exists — see [Versioning modes](../guides-versioning-modes/)), `duplicate_latest_version: true` on the `antora.extensions` registration entry republishes whichever version Antora computes as latest a **second** time, under `/latest/…`, as a genuinely independent copy — so both the real version segment and `/latest/` stay real content. The copy also carries that version’s `llms.txt`, `llms-full.txt` and everything under `_agent/`, byte for byte, so an agent with no pinned version has one stable URL to start from (for example `/latest/llms.txt`). Nothing inside those copies is rewritten: the `url` and `markdown` values in `manifest.json` and `chunks.jsonl` and the links in `llms.txt` keep pointing at the real version, the renditions' relative links keep working inside the copy, and `_agent/versions.json` gives the latest version an `alias` URL when the copy exists. Nothing is copied while the latest version is still a prerelease.
 
+By default the `/latest/` pages are **not** listed in `sitemap.xml`: Antora builds the sitemap from its own page catalog only, and the copy is added to the site afterwards. Sitemap-driven indexers can opt in with the object form of the option:
+
+```yaml
+antora:
+  extensions:
+    - require: '@inditextech/docouture-antora-extensions'
+      duplicate_latest_version:
+        sitemap: true
+```
+
+Once enabled, every page of the latest version also appears as `<site-url>/latest/<page>/` in the sitemap that lists its component: `sitemap.xml` for a single-component site, `sitemap-<component>.xml` otherwise (the `sitemap.xml` index itself is unchanged). The entries reuse the real page’s `<lastmod>`. Nothing is listed without an absolute `site.url`, because Antora generates no sitemap then, or while the latest version is still a prerelease.
+
+> **Note**
+> The copies keep `<link rel="canonical">` pointing at the real version, so a crawler
+> reading the sitemap sees a `/latest/…` URL whose canonical is elsewhere. That is why the
+> option is off by default; the canonical is deliberately not rewritten.
+
 ### Legacy URL redirects
 
 For a site migrated from another documentation tool, arbitrary literal legacy URLs can redirect to whatever real page now answers the equivalent URL — configured as `from`/`to` URL templates on the `@inditextech/docouture-antora-extensions` registration entry itself (not `antora.yml`, since these apply across every ref a build aggregates, not per-version):
@@ -2843,7 +2860,7 @@ in authoring order — an exact override belongs ahead of a broad `` catch-all.
 
 # Changelog
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/changelog/
+Source: https://inditextech.github.io/docouture/1.6.0/main/changelog/
 
 docouture’s own changelog is `code/CHANGELOG.md` in the [source repository](https://github.com/InditexTech/docouture) — the unabridged, [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-format record, grouped into Added/Fixed/Documentation/Deprecated/Removed/Security sections under an `## [Unreleased]` heading until a version is actually cut.
 
@@ -2857,6 +2874,12 @@ Every entry is `- [#PR_ID](PR_URL) PR_NAME`, linking the pull request that shipp
 > `[Unreleased]` — what’s landed but not yet cut into a release — is never mirrored
 > here; see `code/CHANGELOG.md` directly for that. Every **cut** version below, though, is
 > generated straight from that same file at build time, so it can’t drift from it.
+
+## v1.6.0 — 2026-12-22
+
+### Added
+
+- [#329](https://github.com/InditexTech/docouture/issues/329) [seo] /latest/ alias pages are missing from sitemap.xml
 
 ## v1.5.0 — 2026-12-02
 
@@ -3029,9 +3052,31 @@ Every entry is `- [#PR_ID](PR_URL) PR_NAME`, linking the pull request that shipp
 
 ---
 
+# v1.1.0
+
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-1-0/
+
+This release makes the docs release workflow follow a real code release on its own, and stops a single repeated link from dominating the link check. Existing sites only get the workflow changes by running `docouture upgrade`.
+
+## Do this
+
+1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/scripts/`. See [CLI](../../reference-cli/).
+2. Run `docouture build` and fix whatever it reports, then `docouture doctor`.
+
+## What you get
+
+- **Docs release follows a code release.** `docouture-release.yml` now also runs when a GitHub Release is published, so a docs release no longer needs a separate `docs/release`-labeled pull request merge. When the same merge carries a `release-type/*` label (and not `skip-release`), the pull request trigger backs off so the workflow does not run twice for one merge. See [Releasing a documentation](../../guides-releasing-a-documentation/).
+- **Version validation up front.** `docs/.release-version`, or the manual dispatch input, is checked against the full SemVer 2.0.0 grammar before any tag is cut, instead of failing after the tag was pushed. `docouture-release-preview.yml` surfaces the same check as a pull request comment before merge.
+- **Faster link check.** The starter’s `check-links` script gained a timeout and per-host limiting, so a link repeated on every page, such as the repository link, no longer dominates the crawl.
+
+> **Note**
+> `check-links` was removed in [v1.3.0](../1-3-0/), so the last point only matters if you stay on v1.1.0 or v1.1.1.
+
+---
+
 # v1.0.0
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-0-0/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-0-0/
 
 ![Pipeline diagram showing docouture’s four stages — scaffold](../../_images/v1.0.0-release-notes-hero.jpg)
 
@@ -3061,7 +3106,7 @@ Diagrams render for real — [Kroki](https://kroki.io)-backed mermaid, plantuml,
 
 # v1.1.1
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-1-1/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-1-1/
 
 A single workflow fix for v1.1.0. Existing sites only get it by running `docouture upgrade`.
 
@@ -3082,54 +3127,9 @@ release published. The guard now matches against the joined label list.
 
 ---
 
-# v1.1.0
-
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-1-0/
-
-This release makes the docs release workflow follow a real code release on its own, and stops a single repeated link from dominating the link check. Existing sites only get the workflow changes by running `docouture upgrade`.
-
-## Do this
-
-1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/scripts/`. See [CLI](../../reference-cli/).
-2. Run `docouture build` and fix whatever it reports, then `docouture doctor`.
-
-## What you get
-
-- **Docs release follows a code release.** `docouture-release.yml` now also runs when a GitHub Release is published, so a docs release no longer needs a separate `docs/release`-labeled pull request merge. When the same merge carries a `release-type/*` label (and not `skip-release`), the pull request trigger backs off so the workflow does not run twice for one merge. See [Releasing a documentation](../../guides-releasing-a-documentation/).
-- **Version validation up front.** `docs/.release-version`, or the manual dispatch input, is checked against the full SemVer 2.0.0 grammar before any tag is cut, instead of failing after the tag was pushed. `docouture-release-preview.yml` surfaces the same check as a pull request comment before merge.
-- **Faster link check.** The starter’s `check-links` script gained a timeout and per-host limiting, so a link repeated on every page, such as the repository link, no longer dominates the crawl.
-
-> **Note**
-> `check-links` was removed in [v1.3.0](../1-3-0/), so the last point only matters if you stay on v1.1.0 or v1.1.1.
-
----
-
-# v1.3.0
-
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-3-0/
-
-This release removes `check-links`. Existing sites are cleaned up by running `docouture upgrade`.
-
-> **Important**
-> This release, like earlier ones, resolves the vulnerable `handlebars` 4.7.9 for existing lockfiles. Go straight to [v1.3.1](../1-3-1/).
-
-## Do this
-
-1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/package.json`. See [CLI](../../reference-cli/).
-2. Run your package manager’s `install` (for example `pnpm install`) to refresh the lockfile, which no longer contains `linkinator`.
-3. If you call `<pm> run check-links` from your own workflow or script, remove that call: `upgrade` warns about workflows that still mention it.
-
-## What changed
-
-- **Breaking: `check-links` is removed.** The `Check links` step is gone from `docouture-pr-verify.yml`, `docouture-release.yml` and `docouture-publish.yml`, and a scaffolded site no longer has `scripts/check-links.mjs`, the `check-links` script, the `linkinator` devDependency or `docouture.checkLinks`.
-- **Why.** The check depended on external hosts, failed releases on healthy links, and could never pass on the first publish of a version once `site.url` was set.
-- **What still protects you.** Antora’s strict build still fails on a broken `xref:` or a missing include.
-
----
-
 # v1.2.0
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-2-0/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-2-0/
 
 Existing sites only get this release’s workflow and script fixes by running `docouture upgrade`. Do that first, then follow the checklist below.
 
@@ -3164,7 +3164,7 @@ Existing sites only get this release’s workflow and script fixes by running `d
 
 # v1.3.1
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-3-1/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-3-1/
 
 A security patch for v1.3.0 and earlier. It raises the minimum `handlebars` version to 4.7.10 to close critical vulnerabilities, so you only need to update your docouture packages.
 
@@ -3188,7 +3188,7 @@ Antora’s `@antora/page-composer` accepts any `handlebars` `~4.7`, so a site th
 
 # v1.3.2
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-3-2/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-3-2/
 
 Two fixes. The release preview now tells the truth for pull requests that release code and docs together, and the UI bundle no longer shows `&` where a page attribute contains `&`. Existing sites only get the new preview wording by running `docouture upgrade`.
 
@@ -3215,9 +3215,32 @@ no Release is published (failure, draft, pre-release), and points to running
 
 ---
 
+# v1.3.0
+
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-3-0/
+
+This release removes `check-links`. Existing sites are cleaned up by running `docouture upgrade`.
+
+> **Important**
+> This release, like earlier ones, resolves the vulnerable `handlebars` 4.7.9 for existing lockfiles. Go straight to [v1.3.1](../1-3-1/).
+
+## Do this
+
+1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/package.json`. See [CLI](../../reference-cli/).
+2. Run your package manager’s `install` (for example `pnpm install`) to refresh the lockfile, which no longer contains `linkinator`.
+3. If you call `<pm> run check-links` from your own workflow or script, remove that call: `upgrade` warns about workflows that still mention it.
+
+## What changed
+
+- **Breaking: `check-links` is removed.** The `Check links` step is gone from `docouture-pr-verify.yml`, `docouture-release.yml` and `docouture-publish.yml`, and a scaffolded site no longer has `scripts/check-links.mjs`, the `check-links` script, the `linkinator` devDependency or `docouture.checkLinks`.
+- **Why.** The check depended on external hosts, failed releases on healthy links, and could never pass on the first publish of a version once `site.url` was set.
+- **What still protects you.** Antora’s strict build still fails on a broken `xref:` or a missing include.
+
+---
+
 # v1.4.0
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-4-0/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-4-0/
 
 A versioned site can now choose where its docs release version comes from. The default is unchanged, so nothing breaks, but the release workflows now call a new CLI command, so the CLI must be updated first. Existing sites get the new workflows by running `docouture upgrade`.
 
@@ -3247,7 +3270,7 @@ A standalone site needs only the first two steps and has nothing to choose: it a
 
 # v1.4.1
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-4-1/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-4-1/
 
 A patch release. Under the `github-release` version source, a docs-only pull request labelled `docs/release` can now republish the docs instead of failing after the merge. Nothing changes for `descriptor` or `tag-bump`. The workflows call a new CLI flag, so update the CLI first. Existing sites only get the new workflows by running `docouture upgrade`.
 
@@ -3270,30 +3293,32 @@ A patch release. Under the `github-release` version source, a docs-only pull req
 
 ---
 
-# Release notes
+# v1.6.0
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-6-0/
 
-What changed for users in each release, newest first — in contrast to [Changelog](../changelog/), the unabridged commit-level record.
+A minor release. `duplicate_latest_version` can now also list the `/latest/…` copy of your latest version in `sitemap.xml`, so sitemap-driven indexers and AI ingestion pipelines can discover the stable URL. It is off by default: nothing changes unless you opt in, and existing sites need no `docouture upgrade`.
 
-## Versions
+## Do this
 
-- [v1.5.0](1-5-0/)
-- [v1.4.1](1-4-1/)
-- [v1.4.0](1-4-0/)
-- [v1.3.2](1-3-2/)
-- [v1.3.1](1-3-1/)
-- [v1.3.0](1-3-0/)
-- [v1.2.0](1-2-0/)
-- [v1.1.1](1-1-1/)
-- [v1.1.0](1-1-0/)
-- [v1.0.0](1-0-0/)
+1. Update every `@inditextech/docouture-*` package, and the CLI if you install it, to `1.6.0`, and install. In a scaffolded site these are pinned in `docs/package.json`.
+2. Optional: if you use `duplicate_latest_version: true` and want the `/latest/…` pages in the sitemap, switch to the object form on the `@inditextech/docouture-antora-extensions` entry in `docs/antora-playbook.yml`: ```yaml antora: extensions: - require: '@inditextech/docouture-antora-extensions' duplicate_latest_version: sitemap: true ```
+3. Run `docouture build` and look at `build/site/sitemap.xml`.
+
+## What changed
+
+- **New: `duplicate_latest_version: { sitemap: true }`.** After Antora generates the sitemaps, every page of the latest version is also listed as `<site-url>/latest/<page>/`, with the real page’s `<lastmod>`. A single-component site gets the entries in `sitemap.xml`. With several components they go into each component’s `sitemap-<component>.xml`, and the `sitemap.xml` index is unchanged. Nothing is listed without an absolute `site.url`, because Antora generates no sitemap then, or while the latest version is still a prerelease.
+- **Unchanged: `duplicate_latest_version: true`.** The copy is published exactly as before and is not listed in the sitemap.
+
+## Limitations
+
+- The `/latest/…` copies keep `<link rel="canonical">` pointing at the real version. A crawler reading the sitemap therefore sees a `/latest/…` URL whose canonical is elsewhere. That is why listing them is opt-in. See [URL routing: the /latest/ alias](../../reference-integrations/#url-routing-the-latest-alias).
 
 ---
 
 # v1.5.0
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/release-notes/1-5-0/
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/1-5-0/
 
 Every build now also publishes documentation an AI coding agent can read directly: a Markdown rendition of each page, section chunks, a page manifest and a list of published versions, next to the HTML. `llms.txt` links to them. It is on by default and needs no configuration, but one change can break existing code: the antora-extensions package now declares which files you may import. Existing sites need no `docouture upgrade`.
 
@@ -3324,9 +3349,31 @@ Every build now also publishes documentation an AI coding agent can read directl
 
 ---
 
+# Release notes
+
+Source: https://inditextech.github.io/docouture/1.6.0/main/release-notes/
+
+What changed for users in each release, newest first — in contrast to [Changelog](../changelog/), the unabridged commit-level record.
+
+## Versions
+
+- [v1.6.0](1-6-0/)
+- [v1.5.0](1-5-0/)
+- [v1.4.1](1-4-1/)
+- [v1.4.0](1-4-0/)
+- [v1.3.2](1-3-2/)
+- [v1.3.1](1-3-1/)
+- [v1.3.0](1-3-0/)
+- [v1.2.0](1-2-0/)
+- [v1.1.1](1-1-1/)
+- [v1.1.0](1-1-0/)
+- [v1.0.0](1-0-0/)
+
+---
+
 # Docouture
 
-Source: https://inditextech.github.io/docouture/1.5.0/
+Source: https://inditextech.github.io/docouture/1.6.0/
 
 docouture turns an [Antora](https://antora.org) content tree into a themed, searchable documentation site in one command — `docouture new` scaffolds it, `docouture dev` serves it with live reload, and `docouture publish gh-pages` ships it.
 

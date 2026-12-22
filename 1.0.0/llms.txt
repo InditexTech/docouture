@@ -8,8 +8,8 @@
 - [Branching model](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/guides-branching-model.md)
 - [Branding &amp; customization](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/guides-branding.md)
 - [Content &amp; structure](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/guides-content-structure.md)
-- [Modifying the navigation](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/guides-modifying-the-navigation.md)
 - [Guides](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/guides-overview.md)
+- [Modifying the navigation](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/guides-modifying-the-navigation.md)
 - [Setup a favicon](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/guides-setup-a-favicon.md)
 - [Setup the product logo](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/guides-setup-the-product-logo.md)
 - [Prerequisites](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/prerequisites.md)
@@ -37,9 +37,9 @@
 - [Glossary](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/glossary.md)
 - [v1.0.0](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/release-notes/1-0-0.md)
 - [FAQ](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/faq.md)
-- [AsciiDoc basics](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/reference-asciidoc-basics.md)
 - [Integrations](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/reference-integrations.md)
 - [Custom AsciiDoc components](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/reference-custom-asciidoc-components.md)
+- [AsciiDoc basics](https://inditextech.github.io/docouture/1.0.0/_agent/pages/main/reference-asciidoc-basics.md)
 
 ## Docouture
 

@@ -1,6 +1,6 @@
 # Antora Descriptor
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/reference-antora-descriptor-configuration/
+Source: https://inditextech.github.io/docouture/1.6.0/main/reference-antora-descriptor-configuration/
 
 `docs/src/antora.yml` is the component descriptor — every directory Antora treats as documentation needs one. It’s still a file literally named `antora.yml` on disk; this page just gives it a clearer name than the filename itself does. Upstream reference: [Antora’s component-version docs](https://docs.antora.org/antora/latest/component-version/).
 

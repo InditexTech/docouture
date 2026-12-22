@@ -1,6 +1,6 @@
 # Structure
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/structure/
+Source: https://inditextech.github.io/docouture/1.6.0/main/structure/
 
 docouture is an [Nx](https://nx.dev)/https://pnpm.io[pnpm] monorepo. What a scaffolded site actually depends on is a small slice of it — the rest is how docouture itself is built.
 

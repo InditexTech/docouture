@@ -1,6 +1,6 @@
 # Adding a module
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-adding-a-module/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-adding-a-module/
 
 A scaffolded site starts with two modules: `ROOT` (the landing page only) and `main` (everything else). Add a module when a section of the site earns its own switchable navigation, rather than living grouped inside `main`.
 

@@ -1,6 +1,6 @@
 # Branching model
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-branching-model/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-branching-model/
 
 `docouture new --flow` offers two shapes — decided at scaffold time, switchable later with `docouture branch-model`.
 

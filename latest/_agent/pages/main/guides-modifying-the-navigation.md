@@ -1,6 +1,6 @@
 # Modifying the navigation
 
-Source: https://inditextech.github.io/docouture/1.5.0/main/guides-modifying-the-navigation/
+Source: https://inditextech.github.io/docouture/1.6.0/main/guides-modifying-the-navigation/
 
 Each module’s `nav.adoc` is a plain [AsciiDoc](https://asciidoc.org) unordered list.
 Nesting is list depth

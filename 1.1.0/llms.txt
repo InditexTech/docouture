@@ -22,8 +22,8 @@
 - [Icon gallery](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/guides-icon-gallery.md)
 - [Landing page modifications](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/guides-landing-page-modifications.md)
 - [Publishing a documentation](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/guides-publishing-a-documentation.md)
-- [Versioning modes](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/guides-versioning-modes.md)
 - [Versioning &amp; publishing](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/guides-versioning-publishing.md)
+- [Versioning modes](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/guides-versioning-modes.md)
 - [About](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/index.md)
 - [Antora Descriptor](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/reference-antora-descriptor-configuration.md)
 - [CLI](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/reference-cli.md)
@@ -37,9 +37,9 @@
 - [Glossary](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/glossary.md)
 - [v1.0.0](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/release-notes/1-0-0.md)
 - [FAQ](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/faq.md)
+- [AsciiDoc basics](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/reference-asciidoc-basics.md)
 - [Custom AsciiDoc components](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/reference-custom-asciidoc-components.md)
 - [Integrations](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/reference-integrations.md)
-- [AsciiDoc basics](https://inditextech.github.io/docouture/1.1.0/_agent/pages/main/reference-asciidoc-basics.md)
 
 ## Docouture
 

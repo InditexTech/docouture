@@ -387,3 +387,124 @@ describe('latestAliasPrefix', () => {
     expect(latestAliasPrefix({ name: 'ROOT' }, on)).toBeUndefined()
   })
 })
+
+describe('latestAliasPrefix with the object form', () => {
+  const release = { name: 'ROOT', latest: { version: '1.2.0', prerelease: false } }
+
+  it('still publishes the alias for `{ sitemap: true }` and `{ sitemap: false }`', () => {
+    expect(latestAliasPrefix(release, { duplicateLatestVersion: { sitemap: true } })).toBe('latest/')
+    expect(latestAliasPrefix(release, { duplicateLatestVersion: { sitemap: false } })).toBe('latest/')
+  })
+})
+
+describe('registerDuplicateLatestVersion sitemap entries', () => {
+  const SITE_URL = 'https://docs.example.com'
+  const url = (path, lastmod = '2026-01-01T00:00:00.000Z') =>
+    `<url>\n<loc>${SITE_URL}${path}</loc>\n<lastmod>${lastmod}</lastmod>\n</url>`
+  const urlset = (...entries) =>
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`
+  const sitemapFile = (outPath, xml) => ({ out: { path: outPath }, contents: Buffer.from(xml) })
+  const release = (name, version = '5.13') => ({ name, latest: { version, prerelease: false } })
+
+  async function runSitemap(config, { components, sitemaps, siteUrl = SITE_URL, logger }) {
+    const context = createContext(logger)
+    registerDuplicateLatestVersion(context, config)
+    const contentCatalog = { getComponents: () => components, getFiles: () => [] }
+    const siteCatalog = { addFile: () => {}, getFiles: () => sitemaps }
+    await context.emit('siteMapped', { playbook: { site: { url: siteUrl } }, contentCatalog, siteCatalog })
+    return { logger: context.logger }
+  }
+
+  const text = (file) => String(file.contents)
+
+  it('does not touch the sitemap with `true` or `{ sitemap: false }`', async () => {
+    for (const duplicateLatestVersion of [true, { sitemap: false }]) {
+      const sitemap = sitemapFile('sitemap.xml', urlset(url('/5.13/a/')))
+      const before = text(sitemap)
+      await runSitemap({ duplicateLatestVersion }, { components: [release('ROOT')], sitemaps: [sitemap] })
+      expect(text(sitemap)).toBe(before)
+    }
+  })
+
+  it('lists an alias entry per page of the latest version in a single-component sitemap.xml', async () => {
+    const sitemap = sitemapFile(
+      'sitemap.xml',
+      urlset(url('/5.13/a/', '2026-02-02T00:00:00.000Z'), url('/5.13/b/'), url('/5.12/a/'))
+    )
+    await runSitemap(
+      { duplicateLatestVersion: { sitemap: true } },
+      { components: [release('ROOT')], sitemaps: [sitemap] }
+    )
+
+    const xml = text(sitemap)
+    expect(xml).toContain(url('/latest/a/', '2026-02-02T00:00:00.000Z'))
+    expect(xml).toContain(url('/latest/b/'))
+    expect(xml).not.toContain('/latest/5.12')
+    expect(xml.match(/<loc>/g)).toHaveLength(5)
+    expect(xml.trimEnd().endsWith('</urlset>')).toBe(true)
+  })
+
+  it('uses the component segment for a non-ROOT component', async () => {
+    const sitemap = sitemapFile('sitemap.xml', urlset(url('/weavejs/5.13/main/a/')))
+    await runSitemap(
+      { duplicateLatestVersion: { sitemap: true } },
+      { components: [release('weavejs')], sitemaps: [sitemap] }
+    )
+    expect(text(sitemap)).toContain(`<loc>${SITE_URL}/weavejs/latest/main/a/</loc>`)
+  })
+
+  it('writes to each component sitemap and leaves the sitemap.xml index alone', async () => {
+    const index = sitemapFile(
+      'sitemap.xml',
+      `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap>\n<loc>${SITE_URL}/sitemap-ROOT.xml</loc>\n</sitemap>\n</sitemapindex>\n`
+    )
+    const indexBefore = text(index)
+    const root = sitemapFile('sitemap-ROOT.xml', urlset(url('/5.13/')))
+    const weave = sitemapFile('sitemap-weavejs.xml', urlset(url('/weavejs/5.13/main/')))
+    const sitemaps = [index, root, weave]
+    await runSitemap(
+      { duplicateLatestVersion: { sitemap: true } },
+      { components: [release('ROOT'), release('weavejs')], sitemaps }
+    )
+
+    expect(text(root)).toContain(`<loc>${SITE_URL}/latest/</loc>`)
+    expect(text(weave)).toContain(`<loc>${SITE_URL}/weavejs/latest/main/</loc>`)
+    expect(text(index)).toBe(indexBefore)
+    expect(sitemaps).toHaveLength(3)
+  })
+
+  it('does nothing for a prerelease-only component', async () => {
+    const sitemap = sitemapFile('sitemap.xml', urlset(url('/prerelease/a/')))
+    const before = text(sitemap)
+    await runSitemap(
+      { duplicateLatestVersion: { sitemap: true } },
+      { components: [{ name: 'ROOT', latest: { version: 'prerelease', prerelease: true } }], sitemaps: [sitemap] }
+    )
+    expect(text(sitemap)).toBe(before)
+  })
+
+  it('does nothing without an absolute site URL or without a sitemap file', async () => {
+    const sitemap = sitemapFile('sitemap.xml', urlset(url('/5.13/a/')))
+    const before = text(sitemap)
+    for (const siteUrl of [null, '/docs']) {
+      await runSitemap(
+        { duplicateLatestVersion: { sitemap: true } },
+        { components: [release('ROOT')], sitemaps: [sitemap], siteUrl }
+      )
+    }
+    expect(text(sitemap)).toBe(before)
+    await expect(
+      runSitemap({ duplicateLatestVersion: { sitemap: true } }, { components: [release('ROOT')], sitemaps: [] })
+    ).resolves.toBeDefined()
+  })
+
+  it('warns and skips when the sitemap has no closing </urlset>', async () => {
+    const sitemap = sitemapFile('sitemap.xml', '<urlset>' + url('/5.13/a/'))
+    const { logger } = await runSitemap(
+      { duplicateLatestVersion: { sitemap: true } },
+      { components: [release('ROOT')], sitemaps: [sitemap] }
+    )
+    expect(logger.warn).toHaveBeenCalled()
+    expect(text(sitemap)).not.toContain('/latest/')
+  })
+})

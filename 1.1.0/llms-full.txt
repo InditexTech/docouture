@@ -934,19 +934,6 @@ needs Jekyll on.
 
 ---
 
-# Versioning &amp; publishing
-
-Source: https://inditextech.github.io/docouture/1.1.0/main/guides-versioning-publishing/
-
-Taking a site from a local build to a published, versioned one: the mode chosen at scaffold time, cutting a release, and the workflows that actually publish it.
-
-- [Versioning modes](../guides-versioning-modes/) — Standalone (Stable + Prerelease) vs. Versioned (Full History), decided once at scaffold time.
-- [Branching model](../guides-branching-model/) — trunk-based vs. git-flow, switchable later with `docouture branch-model`.
-- [Releasing a documentation](../guides-releasing-a-documentation/) — cutting a release via `docouture-release.yml`, manually or on a labelled merge to `main`.
-- [Publishing a documentation](../guides-publishing-a-documentation/) — the prerelease and release publish workflows that run `docouture publish gh-pages`.
-
----
-
 # Versioning modes
 
 Source: https://inditextech.github.io/docouture/1.1.0/main/guides-versioning-modes/
@@ -1014,6 +1001,19 @@ Mainly InditexTech teams documenting an InditexTech Open Source project — this
 ## What it isn’t
 
 docouture is not a general-purpose static site generator — it’s opinionated about being an Antora site built with this specific UI bundle. Antora’s own content model (components, versions, modules, resource IDs) is the model docouture builds on, not one it hides; see [Architecture](architecture/) and [Glossary](glossary/) for the vocabulary.
+
+---
+
+# Versioning &amp; publishing
+
+Source: https://inditextech.github.io/docouture/1.1.0/main/guides-versioning-publishing/
+
+Taking a site from a local build to a published, versioned one: the mode chosen at scaffold time, cutting a release, and the workflows that actually publish it.
+
+- [Versioning modes](../guides-versioning-modes/) — Standalone (Stable + Prerelease) vs. Versioned (Full History), decided once at scaffold time.
+- [Branching model](../guides-branching-model/) — trunk-based vs. git-flow, switchable later with `docouture branch-model`.
+- [Releasing a documentation](../guides-releasing-a-documentation/) — cutting a release via `docouture-release.yml`, manually or on a labelled merge to `main`.
+- [Publishing a documentation](../guides-publishing-a-documentation/) — the prerelease and release publish workflows that run `docouture publish gh-pages`.
 
 ---
 

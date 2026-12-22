@@ -203,41 +203,6 @@ needs Jekyll on.
 
 ---
 
-# Setup a favicon
-
-Source: https://inditextech.github.io/docouture/1.3.1/main/guides-setup-a-favicon/
-
-The browser tab icon is a `site.keys.favicon` value in `antora-playbook.yml`, served from a file under `ui.supplemental_files`:
-
-```yaml
-site:
-  keys:
-    favicon: /_/favicon.ico
-
-ui:
-  supplemental_files: ./supplemental-ui
-```
-
-`docouture new` already wires this up with a placeholder — replace
-`docs/supplemental-ui/favicon.ico` with a real one, same filename, and rebuild. The
-// prefix is the UI bundle’s own output directory (`ui.output_dir`, default ``),
-not the site root — supplemental files land there, which is why the key isn’t just
-`/favicon.ico`.
-
-## What actually reads at that size
-
-A favicon renders at 16–32px in a browser tab — full logo artwork (fine detail, gradients, a wordmark) turns to mush at that size. Use a flat, single-colour simplified mark instead: the product symbol alone (drop any text), filled solid in black, white, or the brand’s own solid accent — no gradients, no thin strokes. The seeded placeholder is a multi-res `.ico` (16×16 + 32×32 embedded); that’s still the safest container since browsers pick whichever embedded size fits, though a plain PNG works too — `head-icons.hbs` only ever emits a single `<link rel="icon">`, regardless of format.
-
-## Using a different filename
-
-Rename the file under `supplemental-ui/` and update `site.keys.favicon` to match — the path is a literal, not a convention [Antora](https://antora.org) infers.
-
-## Removing it entirely
-
-Delete the `favicon` key (and the file, if nothing else in `supplemental-ui/` references it) — the UI bundle falls back to no favicon rather than failing the build.
-
----
-
 # Releasing a documentation
 
 Source: https://inditextech.github.io/docouture/1.3.1/main/guides-releasing-a-documentation/
@@ -287,6 +252,41 @@ $ docouture version 1.1.0-rc.0 --prerelease
 ## Every release tag is force-recreated
 
 Republishing an already-released version (fixing a docs typo caught after the tag went out) is a deliberate, ordinary act — no separate flag needed. The one difference: the `docs/.release-version` forward-bump step is skipped on a republish, since that file’s current value was typically already the next planned target.
+
+---
+
+# Setup a favicon
+
+Source: https://inditextech.github.io/docouture/1.3.1/main/guides-setup-a-favicon/
+
+The browser tab icon is a `site.keys.favicon` value in `antora-playbook.yml`, served from a file under `ui.supplemental_files`:
+
+```yaml
+site:
+  keys:
+    favicon: /_/favicon.ico
+
+ui:
+  supplemental_files: ./supplemental-ui
+```
+
+`docouture new` already wires this up with a placeholder — replace
+`docs/supplemental-ui/favicon.ico` with a real one, same filename, and rebuild. The
+// prefix is the UI bundle’s own output directory (`ui.output_dir`, default ``),
+not the site root — supplemental files land there, which is why the key isn’t just
+`/favicon.ico`.
+
+## What actually reads at that size
+
+A favicon renders at 16–32px in a browser tab — full logo artwork (fine detail, gradients, a wordmark) turns to mush at that size. Use a flat, single-colour simplified mark instead: the product symbol alone (drop any text), filled solid in black, white, or the brand’s own solid accent — no gradients, no thin strokes. The seeded placeholder is a multi-res `.ico` (16×16 + 32×32 embedded); that’s still the safest container since browsers pick whichever embedded size fits, though a plain PNG works too — `head-icons.hbs` only ever emits a single `<link rel="icon">`, regardless of format.
+
+## Using a different filename
+
+Rename the file under `supplemental-ui/` and update `site.keys.favicon` to match — the path is a literal, not a convention [Antora](https://antora.org) infers.
+
+## Removing it entirely
+
+Delete the `favicon` key (and the file, if nothing else in `supplemental-ui/` references it) — the UI bundle falls back to no favicon rather than failing the build.
 
 ---
 
@@ -605,6 +605,128 @@ See [Publishing a documentation](../guides-publishing-a-documentation/) and [Rel
 
 ---
 
+# Landing page modifications
+
+Source: https://inditextech.github.io/docouture/1.3.1/main/guides-landing-page-modifications/
+
+The landing page (`ROOT/pages/index.adoc`) is the one page rendered through the UI bundle’s `home` layout (`:page-layout: home`). The layout itself builds only the hero — everything below it is the page’s own ordinary AsciiDoc body, using blocks that happen to have no plain-AsciiDoc equivalent. Its section order is therefore fixed — each block is optional, but present blocks appear in this order:
+
+1. **Hero** — the page’s own header attributes.
+2. **Get started** — a `[cards]` block, typically 4 entry points.
+3. **Key features** — a `[feature-tabs]` block, a handful of capability slides.
+4. **A CTA** — a `[cta]` block, one pitch plus one action.
+5. **FAQ** — an `[accordion]` block.
+
+`:page-nav-module: main` is what gives the landing page a side menu at all — `ROOT` itself has no `nav.adoc`, so it borrows whichever module this attribute names.
+
+Every block below is documented in full syntax in [Custom AsciiDoc components](../reference-custom-asciidoc-components/) — this page is what’s actually editable on **this** landing page and what each change does, not the block reference.
+
+## Hero
+
+Set as page attributes on `index.adoc` itself, not a block:
+
+```asciidoc
+:description: One sentence, used as the page's meta description only — it is not
+              shown anywhere in the hero itself.
+:page-tags: antora, cli, design-system
+:page-action: Get started
+:page-action-url: main:quickstart.adoc
+:page-action-secondary: About
+:page-action-secondary-url: main:index.adoc
+:page-hero-image: hero-placeholder.png
+:page-hero-image-alt: A one-line description of the image, for screen readers.
+:page-hero-image-bordered:
+```
+
+- `:description:` is meta-only on the `home` layout — unlike the default page layout’s hero, it never renders as a visible subtitle. Write it for search engines and link-preview cards, not as landing-page copy.
+- `:page-tags:` is a comma-separated list, rendered as chips under the title.
+- `:page-action:`/`:page-action-url:` is the primary button — **both halves are required**; set only one and neither renders (a button that goes nowhere is worse than no button).
+- `:page-action-secondary:`/`:page-action-secondary-url:` is the same rule, and it’s nested inside the primary action’s markup — if the primary pair is unset, the secondary button doesn’t render either, even with both of its own halves set.
+- `:page-hero-image:`/`:page-hero-image-alt:` is optional — the hero renders fine as text-only with no image. There’s no dark-mode variant for it (unlike feature/CTA images); pick artwork that reads on both themes, or skip it.
+- `:page-hero-image-bordered:` is an opt-in, presence-only switch (no value needed) — set it and the media slot (image or video) renders with a black/white frame and a 10px radius, instead of the bare slot the layout renders by default. Turn it on for artwork that carries no framing of its own; leave it off for a screenshot that already has its own bezel, which a second frame would just stack on top of.
+- `:page-hero-video:`/`:page-hero-video-poster:` is the same media slot, for a video instead of an image — if both `:page-hero-image:` and `:page-hero-video:` are set, the video wins. `:page-hero-image-bordered:` applies to whichever one renders.
+
+## Get started
+
+The site’s own real example:
+
+```asciidoc
+[cards,type=image-square,columns="1 s:2 m:4",width=container]
+====
+[card,subheader="Start here"]
+.xref:main:quickstart.adoc[Quickstart]
+--
+image::card-placeholder.png[Placeholder card image]
+
+Scaffold a site and see it running locally in a few commands.
+--
+====
+```
+
+What each attribute changes:
+
+- `type=` — `no-image` (default, text-only), `image-landscape`, `image-square`, or `image-portrait`. An unknown value warns and falls back to `no-image`.
+- `columns=` — space-separated `breakpoint:count` tokens (bare `count` = the base/ mobile column count); breakpoints are `s`, `m`, `l` only, max 4 columns per breakpoint. Defaults to `"1 s:2 m:3"` if omitted.
+- `width=` — `content` (default, matches the page’s text measure) or `container` (full page width — what this site’s own Get started section uses).
+- Per-card `subheader=` and `icon=` share one header row and can be combined — they are not alternatives to each other, despite how the two examples in [Custom AsciiDoc components](../reference-custom-asciidoc-components/) read side by side. `icon=` only accepts a bare icon name with a working CSS mask — see [Icon gallery](../guides-icon-gallery/) for which ones actually render.
+- Per-card `labels=` is a comma-separated list rendered as small grey chips, separate from `subheader=`.
+
+Adding, removing or reordering a card is just adding, removing or reordering a `[card]` block inside the `====`; there’s no fixed count (4 is this template’s starting point, not a limit).
+
+## Key features
+
+Each `[feature]` is one tab. At least one of `label=` (the tab’s own text) or `.Title` (a heading shown in the panel) is required — set both when the tab label and the in-panel heading should read differently, set just one otherwise:
+
+```asciidoc
+[feature,label="Scaffold in one command"]
+--
+image::feature-placeholder.png[Placeholder feature image]
+image::feature-placeholder-dark.png[role=dark]
+
+Prose for this slide.
+
+[.cta]
+xref:main:quickstart.adoc[Try it]
+--
+```
+
+The `role=dark` image is optional but recommended whenever the light one wouldn’t read on a dark background — it’s swapped in automatically under the dark theme. The `[.cta]` link is optional and limited to one per slide (a second one is dropped, not an error). Regardless of the order these are authored in, a slide always renders as media, then prose, then the call to action.
+
+Add, remove or reorder slides the same way as cards — one `[feature]` block per tab, no fixed count.
+
+## A CTA
+
+One pitch, one `[.primary]` action — and, less commonly needed, one `[.secondary]` action alongside it:
+
+```asciidoc
+[cta]
+====
+A short pitch.
+
+[.primary]
+https://github.com/InditexTech/docouture[View the repository]
+
+[.secondary]
+xref:main:faq.adoc[Read the FAQ]
+====
+```
+
+`align=` (`center`, the default, or `start`) controls whether the pitch and actions centre or left-align. `title=` adds a second, larger heading line inside the band itself — most callers don’t need it, since the `==` heading above the block (`Free & open source` on this site) already does that job.
+
+## FAQ
+
+Add or remove a question by adding or removing a `[%collapsible]` item inside the `[accordion]` block — see [Custom AsciiDoc components](../reference-custom-asciidoc-components/) for the `[%collapsible]` syntax itself. `%single-open` (an option on the `[accordion]` block, not this site’s current setting) closes whichever other item was open when a new one is expanded; without it, items toggle independently, which is what this landing page actually uses.
+
+## A different layout shape
+
+`:page-layout: home` (two-column: hero as a fixed side column, everything else scrolling in the main column) is one of two shipped landing shapes. `:page-layout: home-single` renders the identical hero and body content stacked in a single column instead — same attributes, same blocks, just a different arrangement. Switching is a one-line change on `index.adoc` itself.
+
+## Replacing the placeholder images
+
+`ROOT/images/{hero,card,feature,feature-dark}-placeholder.png` are stand-ins. Replace them with real artwork under the same filenames (or update the `image::` references to new ones) — they’re a separate concern from the **site** logo/favicon, which [Setup the product logo](../guides-setup-the-product-logo/) and [Setup a favicon](../guides-setup-a-favicon/) cover.
+
+---
+
 # Icon gallery
 
 Source: https://inditextech.github.io/docouture/1.3.1/main/guides-icon-gallery/
@@ -739,128 +861,6 @@ See [Adding a module](../guides-adding-a-module/) for `nav_modules[].icon` synta
 
 ---
 
-# Landing page modifications
-
-Source: https://inditextech.github.io/docouture/1.3.1/main/guides-landing-page-modifications/
-
-The landing page (`ROOT/pages/index.adoc`) is the one page rendered through the UI bundle’s `home` layout (`:page-layout: home`). The layout itself builds only the hero — everything below it is the page’s own ordinary AsciiDoc body, using blocks that happen to have no plain-AsciiDoc equivalent. Its section order is therefore fixed — each block is optional, but present blocks appear in this order:
-
-1. **Hero** — the page’s own header attributes.
-2. **Get started** — a `[cards]` block, typically 4 entry points.
-3. **Key features** — a `[feature-tabs]` block, a handful of capability slides.
-4. **A CTA** — a `[cta]` block, one pitch plus one action.
-5. **FAQ** — an `[accordion]` block.
-
-`:page-nav-module: main` is what gives the landing page a side menu at all — `ROOT` itself has no `nav.adoc`, so it borrows whichever module this attribute names.
-
-Every block below is documented in full syntax in [Custom AsciiDoc components](../reference-custom-asciidoc-components/) — this page is what’s actually editable on **this** landing page and what each change does, not the block reference.
-
-## Hero
-
-Set as page attributes on `index.adoc` itself, not a block:
-
-```asciidoc
-:description: One sentence, used as the page's meta description only — it is not
-              shown anywhere in the hero itself.
-:page-tags: antora, cli, design-system
-:page-action: Get started
-:page-action-url: main:quickstart.adoc
-:page-action-secondary: About
-:page-action-secondary-url: main:index.adoc
-:page-hero-image: hero-placeholder.png
-:page-hero-image-alt: A one-line description of the image, for screen readers.
-:page-hero-image-bordered:
-```
-
-- `:description:` is meta-only on the `home` layout — unlike the default page layout’s hero, it never renders as a visible subtitle. Write it for search engines and link-preview cards, not as landing-page copy.
-- `:page-tags:` is a comma-separated list, rendered as chips under the title.
-- `:page-action:`/`:page-action-url:` is the primary button — **both halves are required**; set only one and neither renders (a button that goes nowhere is worse than no button).
-- `:page-action-secondary:`/`:page-action-secondary-url:` is the same rule, and it’s nested inside the primary action’s markup — if the primary pair is unset, the secondary button doesn’t render either, even with both of its own halves set.
-- `:page-hero-image:`/`:page-hero-image-alt:` is optional — the hero renders fine as text-only with no image. There’s no dark-mode variant for it (unlike feature/CTA images); pick artwork that reads on both themes, or skip it.
-- `:page-hero-image-bordered:` is an opt-in, presence-only switch (no value needed) — set it and the media slot (image or video) renders with a black/white frame and a 10px radius, instead of the bare slot the layout renders by default. Turn it on for artwork that carries no framing of its own; leave it off for a screenshot that already has its own bezel, which a second frame would just stack on top of.
-- `:page-hero-video:`/`:page-hero-video-poster:` is the same media slot, for a video instead of an image — if both `:page-hero-image:` and `:page-hero-video:` are set, the video wins. `:page-hero-image-bordered:` applies to whichever one renders.
-
-## Get started
-
-The site’s own real example:
-
-```asciidoc
-[cards,type=image-square,columns="1 s:2 m:4",width=container]
-====
-[card,subheader="Start here"]
-.xref:main:quickstart.adoc[Quickstart]
---
-image::card-placeholder.png[Placeholder card image]
-
-Scaffold a site and see it running locally in a few commands.
---
-====
-```
-
-What each attribute changes:
-
-- `type=` — `no-image` (default, text-only), `image-landscape`, `image-square`, or `image-portrait`. An unknown value warns and falls back to `no-image`.
-- `columns=` — space-separated `breakpoint:count` tokens (bare `count` = the base/ mobile column count); breakpoints are `s`, `m`, `l` only, max 4 columns per breakpoint. Defaults to `"1 s:2 m:3"` if omitted.
-- `width=` — `content` (default, matches the page’s text measure) or `container` (full page width — what this site’s own Get started section uses).
-- Per-card `subheader=` and `icon=` share one header row and can be combined — they are not alternatives to each other, despite how the two examples in [Custom AsciiDoc components](../reference-custom-asciidoc-components/) read side by side. `icon=` only accepts a bare icon name with a working CSS mask — see [Icon gallery](../guides-icon-gallery/) for which ones actually render.
-- Per-card `labels=` is a comma-separated list rendered as small grey chips, separate from `subheader=`.
-
-Adding, removing or reordering a card is just adding, removing or reordering a `[card]` block inside the `====`; there’s no fixed count (4 is this template’s starting point, not a limit).
-
-## Key features
-
-Each `[feature]` is one tab. At least one of `label=` (the tab’s own text) or `.Title` (a heading shown in the panel) is required — set both when the tab label and the in-panel heading should read differently, set just one otherwise:
-
-```asciidoc
-[feature,label="Scaffold in one command"]
---
-image::feature-placeholder.png[Placeholder feature image]
-image::feature-placeholder-dark.png[role=dark]
-
-Prose for this slide.
-
-[.cta]
-xref:main:quickstart.adoc[Try it]
---
-```
-
-The `role=dark` image is optional but recommended whenever the light one wouldn’t read on a dark background — it’s swapped in automatically under the dark theme. The `[.cta]` link is optional and limited to one per slide (a second one is dropped, not an error). Regardless of the order these are authored in, a slide always renders as media, then prose, then the call to action.
-
-Add, remove or reorder slides the same way as cards — one `[feature]` block per tab, no fixed count.
-
-## A CTA
-
-One pitch, one `[.primary]` action — and, less commonly needed, one `[.secondary]` action alongside it:
-
-```asciidoc
-[cta]
-====
-A short pitch.
-
-[.primary]
-https://github.com/InditexTech/docouture[View the repository]
-
-[.secondary]
-xref:main:faq.adoc[Read the FAQ]
-====
-```
-
-`align=` (`center`, the default, or `start`) controls whether the pitch and actions centre or left-align. `title=` adds a second, larger heading line inside the band itself — most callers don’t need it, since the `==` heading above the block (`Free & open source` on this site) already does that job.
-
-## FAQ
-
-Add or remove a question by adding or removing a `[%collapsible]` item inside the `[accordion]` block — see [Custom AsciiDoc components](../reference-custom-asciidoc-components/) for the `[%collapsible]` syntax itself. `%single-open` (an option on the `[accordion]` block, not this site’s current setting) closes whichever other item was open when a new one is expanded; without it, items toggle independently, which is what this landing page actually uses.
-
-## A different layout shape
-
-`:page-layout: home` (two-column: hero as a fixed side column, everything else scrolling in the main column) is one of two shipped landing shapes. `:page-layout: home-single` renders the identical hero and body content stacked in a single column instead — same attributes, same blocks, just a different arrangement. Switching is a one-line change on `index.adoc` itself.
-
-## Replacing the placeholder images
-
-`ROOT/images/{hero,card,feature,feature-dark}-placeholder.png` are stand-ins. Replace them with real artwork under the same filenames (or update the `image::` references to new ones) — they’re a separate concern from the **site** logo/favicon, which [Setup the product logo](../guides-setup-the-product-logo/) and [Setup a favicon](../guides-setup-a-favicon/) cover.
-
----
-
 # Versioning modes
 
 Source: https://inditextech.github.io/docouture/1.3.1/main/guides-versioning-modes/
@@ -909,19 +909,6 @@ Release tags live under `docs/` — `docs/stable` and `docs/vX.Y.Z`, not bare `s
 
 ---
 
-# Versioning &amp; publishing
-
-Source: https://inditextech.github.io/docouture/1.3.1/main/guides-versioning-publishing/
-
-Taking a site from a local build to a published, versioned one: the mode chosen at scaffold time, cutting a release, and the workflows that actually publish it.
-
-- [Versioning modes](../guides-versioning-modes/) — Standalone (Stable + Prerelease) vs. Versioned (Full History), decided once at scaffold time.
-- [Branching model](../guides-branching-model/) — trunk-based vs. git-flow, switchable later with `docouture branch-model`.
-- [Releasing a documentation](../guides-releasing-a-documentation/) — cutting a release via `docouture-release.yml`, manually or on a labelled merge to `main`.
-- [Publishing a documentation](../guides-publishing-a-documentation/) — the prerelease and release publish workflows that run `docouture publish gh-pages`.
-
----
-
 # About
 
 Source: https://inditextech.github.io/docouture/1.3.1/main/
@@ -941,6 +928,19 @@ Mainly InditexTech teams documenting an InditexTech Open Source project — this
 ## What it isn’t
 
 docouture is not a general-purpose static site generator — it’s opinionated about being an Antora site built with this specific UI bundle. Antora’s own content model (components, versions, modules, resource IDs) is the model docouture builds on, not one it hides; see [Architecture](architecture/) and [Glossary](glossary/) for the vocabulary.
+
+---
+
+# Versioning &amp; publishing
+
+Source: https://inditextech.github.io/docouture/1.3.1/main/guides-versioning-publishing/
+
+Taking a site from a local build to a published, versioned one: the mode chosen at scaffold time, cutting a release, and the workflows that actually publish it.
+
+- [Versioning modes](../guides-versioning-modes/) — Standalone (Stable + Prerelease) vs. Versioned (Full History), decided once at scaffold time.
+- [Branching model](../guides-branching-model/) — trunk-based vs. git-flow, switchable later with `docouture branch-model`.
+- [Releasing a documentation](../guides-releasing-a-documentation/) — cutting a release via `docouture-release.yml`, manually or on a labelled merge to `main`.
+- [Publishing a documentation](../guides-publishing-a-documentation/) — the prerelease and release publish workflows that run `docouture publish gh-pages`.
 
 ---
 
@@ -1516,28 +1516,6 @@ antora:
 
 ---
 
-# v1.1.0
-
-Source: https://inditextech.github.io/docouture/1.3.1/main/release-notes/1-1-0/
-
-This release makes the docs release workflow follow a real code release on its own, and stops a single repeated link from dominating the link check. Existing sites only get the workflow changes by running `docouture upgrade`.
-
-## Do this
-
-1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/scripts/`. See [CLI](../../reference-cli/).
-2. Run `docouture build` and fix whatever it reports, then `docouture doctor`.
-
-## What you get
-
-- **Docs release follows a code release.** `docouture-release.yml` now also runs when a GitHub Release is published, so a docs release no longer needs a separate `docs/release`-labeled pull request merge. When the same merge carries a `release-type/*` label (and not `skip-release`), the pull request trigger backs off so the workflow does not run twice for one merge. See [Releasing a documentation](../../guides-releasing-a-documentation/).
-- **Version validation up front.** `docs/.release-version`, or the manual dispatch input, is checked against the full SemVer 2.0.0 grammar before any tag is cut, instead of failing after the tag was pushed. `docouture-release-preview.yml` surfaces the same check as a pull request comment before merge.
-- **Faster link check.** The starter’s `check-links` script gained a timeout and per-host limiting, so a link repeated on every page, such as the repository link, no longer dominates the crawl.
-
-> **Note**
-> `check-links` was removed in [v1.3.0](../1-3-0/), so the last point only matters if you stay on v1.1.0 or v1.1.1.
-
----
-
 # v1.1.1
 
 Source: https://inditextech.github.io/docouture/1.3.1/main/release-notes/1-1-1/
@@ -1558,6 +1536,28 @@ release published. The guard now matches against the joined label list.
 **Where it applies.** The fix is mirrored into the starter template’s workflow, where it stays dormant unless you adopt the `release-type/*` label convention.
 
 **Changelog page.** The generated changelog no longer shows a literal backslash in front of the leading `[type]` tag of each entry.
+
+---
+
+# v1.1.0
+
+Source: https://inditextech.github.io/docouture/1.3.1/main/release-notes/1-1-0/
+
+This release makes the docs release workflow follow a real code release on its own, and stops a single repeated link from dominating the link check. Existing sites only get the workflow changes by running `docouture upgrade`.
+
+## Do this
+
+1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/scripts/`. See [CLI](../../reference-cli/).
+2. Run `docouture build` and fix whatever it reports, then `docouture doctor`.
+
+## What you get
+
+- **Docs release follows a code release.** `docouture-release.yml` now also runs when a GitHub Release is published, so a docs release no longer needs a separate `docs/release`-labeled pull request merge. When the same merge carries a `release-type/*` label (and not `skip-release`), the pull request trigger backs off so the workflow does not run twice for one merge. See [Releasing a documentation](../../guides-releasing-a-documentation/).
+- **Version validation up front.** `docs/.release-version`, or the manual dispatch input, is checked against the full SemVer 2.0.0 grammar before any tag is cut, instead of failing after the tag was pushed. `docouture-release-preview.yml` surfaces the same check as a pull request comment before merge.
+- **Faster link check.** The starter’s `check-links` script gained a timeout and per-host limiting, so a link repeated on every page, such as the repository link, no longer dominates the crawl.
+
+> **Note**
+> `check-links` was removed in [v1.3.0](../1-3-0/), so the last point only matters if you stay on v1.1.0 or v1.1.1.
 
 ---
 
@@ -1831,29 +1831,6 @@ What changed for users in each release, newest first — in contrast to [Changel
 
 ---
 
-# v1.3.0
-
-Source: https://inditextech.github.io/docouture/1.3.1/main/release-notes/1-3-0/
-
-This release removes `check-links`. Existing sites are cleaned up by running `docouture upgrade`.
-
-> **Important**
-> This release, like earlier ones, resolves the vulnerable `handlebars` 4.7.9 for existing lockfiles. Go straight to [v1.3.1](../1-3-1/).
-
-## Do this
-
-1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/package.json`. See [CLI](../../reference-cli/).
-2. Run your package manager’s `install` (for example `pnpm install`) to refresh the lockfile, which no longer contains `linkinator`.
-3. If you call `<pm> run check-links` from your own workflow or script, remove that call: `upgrade` warns about workflows that still mention it.
-
-## What changed
-
-- **Breaking: `check-links` is removed.** The `Check links` step is gone from `docouture-pr-verify.yml`, `docouture-release.yml` and `docouture-publish.yml`, and a scaffolded site no longer has `scripts/check-links.mjs`, the `check-links` script, the `linkinator` devDependency or `docouture.checkLinks`.
-- **Why.** The check depended on external hosts, failed releases on healthy links, and could never pass on the first publish of a version once `site.url` was set.
-- **What still protects you.** Antora’s strict build still fails on a broken `xref:` or a missing include.
-
----
-
 # Glossary
 
 Source: https://inditextech.github.io/docouture/1.3.1/main/glossary/
@@ -1893,6 +1870,29 @@ A package registered under the playbook’s `asciidoc.extensions` key — it hoo
 ## Publish driver
 
 The package a publish target resolves to: named `@inditextech/docouture-publish-<target>`, looked up in the site’s own `node_modules` when `docouture publish <target>` runs. It does the actual work of getting a built site live — for `gh-pages`, the only driver docouture ships today, that means pushing `output.dir` to a `gh-pages` branch, plus fixes the bare `gh-pages` npm package doesn’t provide on its own: a default `github-actions[bot]` git identity, surfaced failures instead of silent ones, a clean orphan first commit, and an always-written `.nojekyll`. See [Publishing a documentation](../guides-publishing-a-documentation/).
+
+---
+
+# v1.3.0
+
+Source: https://inditextech.github.io/docouture/1.3.1/main/release-notes/1-3-0/
+
+This release removes `check-links`. Existing sites are cleaned up by running `docouture upgrade`.
+
+> **Important**
+> This release, like earlier ones, resolves the vulnerable `handlebars` 4.7.9 for existing lockfiles. Go straight to [v1.3.1](../1-3-1/).
+
+## Do this
+
+1. Run `docouture upgrade`, review the diff, and commit `.github/workflows/` and `docs/package.json`. See [CLI](../../reference-cli/).
+2. Run your package manager’s `install` (for example `pnpm install`) to refresh the lockfile, which no longer contains `linkinator`.
+3. If you call `<pm> run check-links` from your own workflow or script, remove that call: `upgrade` warns about workflows that still mention it.
+
+## What changed
+
+- **Breaking: `check-links` is removed.** The `Check links` step is gone from `docouture-pr-verify.yml`, `docouture-release.yml` and `docouture-publish.yml`, and a scaffolded site no longer has `scripts/check-links.mjs`, the `check-links` script, the `linkinator` devDependency or `docouture.checkLinks`.
+- **Why.** The check depended on external hosts, failed releases on healthy links, and could never pass on the first publish of a version once `site.url` was set.
+- **What still protects you.** Antora’s strict build still fails on a broken `xref:` or a missing include.
 
 ---
 

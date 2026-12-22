@@ -2,12 +2,12 @@
 
 ## Documentation
 
-- [Additional information](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/additional-information-overview.md)
 - [Contributing](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/contributing.md)
 - [Adding a page](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-adding-a-page.md)
+- [Additional information](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/additional-information-overview.md)
 - [Branding &amp; customization](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-branding.md)
-- [Content &amp; structure](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-content-structure.md)
 - [Modifying the navigation](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-modifying-the-navigation.md)
+- [Content &amp; structure](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-content-structure.md)
 - [Guides](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-overview.md)
 - [Publishing a documentation](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-publishing-a-documentation.md)
 - [Releasing a documentation](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-releasing-a-documentation.md)
@@ -16,10 +16,10 @@
 - [Prerequisites](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/prerequisites.md)
 - [AI-First approach](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-ai-first-approach.md)
 - [AsciiDoc](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-asciidoc.md)
-- [Configuration](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-configuration.md)
 - [CLI](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-cli.md)
-- [Integrations](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-integrations.md)
+- [Configuration](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-configuration.md)
 - [Reference](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-overview.md)
+- [Integrations](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-integrations.md)
 - [UI Bundle](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-ui-bundle.md)
 - [Architecture](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/architecture.md)
 - [Icon gallery](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-icon-gallery.md)
@@ -39,8 +39,8 @@
 - [v1.0.0](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/release-notes/1-0-0.md)
 - [Branching model](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/guides-branching-model.md)
 - [FAQ](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/faq.md)
-- [AsciiDoc basics](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-asciidoc-basics.md)
 - [Custom AsciiDoc components](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-custom-asciidoc-components.md)
+- [AsciiDoc basics](https://inditextech.github.io/docouture/1.2.0/_agent/pages/main/reference-asciidoc-basics.md)
 
 ## Docouture
 

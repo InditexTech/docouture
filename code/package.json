@@ -35,7 +35,7 @@
     "eslint-config-prettier": "~10.1.8",
     "globals": "~17.11.0",
     "lcov-result-merger": "~6.0.0",
-    "nx": "~23.2.1",
+    "nx": "~24.1.1",
     "prettier": "~3.9.6",
     "stylelint": "~17.14.1",
     "stylelint-config-standard": "~40.0.0",
@@ -50,19 +50,18 @@
       "qs": "^6.16.1",
       "fast-uri": "^3.1.9",
       "nx>brace-expansion": "^5.0.9",
-      "minimatch@10.2.5>brace-expansion": "^5.0.9",
       "nx>smol-toml": "^1.7.1",
       "cosmiconfig>js-yaml": "^4.3.2",
       "axios": "^1.20.0",
       "postcss-selector-parser": "^7.1.6",
       "source-map-js": "^1.2.2",
       "follow-redirects": "^1.16.2",
-      "minimatch@10": "^11.0.1",
-      "nx>minimatch": "10.2.5",
+      "minimatch@10": "^11.0.10",
       "websocket-driver": "^0.8.3",
       "cross-spawn": "^7.1.1",
       "semver@6": "^6.3.2",
-      "css-what": "^8.1.0"
+      "css-what": "^8.1.0",
+      "nx>minimatch": "^11.0.10"
     }
   }
 }

@@ -1,4 +1,6 @@
 = UI Bundle
+:page-kind: reference
+:description: The themed Antora UI bundle: its built-in chrome, layouts and partials.
 
 `@inditextech/docouture-ui-bundle` — a themed fork of
 https://gitlab.com/antora/antora-ui-default[antora-ui-default], read by

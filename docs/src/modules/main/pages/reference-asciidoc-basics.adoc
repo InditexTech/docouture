@@ -1,4 +1,6 @@
 = AsciiDoc basics
+:page-kind: reference
+:description: Plain AsciiDoc syntax, nothing docouture-specific, rendered live.
 :page-toclevels: 3
 :experimental:
 

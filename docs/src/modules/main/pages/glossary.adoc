@@ -1,4 +1,6 @@
 = Glossary
+:page-kind: concept
+:description: Definitions of the Antora and docouture terms used across this site, such as component, module and version.
 
 == Component
 

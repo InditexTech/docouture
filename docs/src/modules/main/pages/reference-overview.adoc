@@ -1,4 +1,6 @@
 = Reference
+:page-kind: reference
+:description: What each piece of docouture is: configuration, CLI, UI bundle, AsciiDoc, integrations and the AI-first approach.
 
 What each piece of docouture actually is, not how to use it task-by-task — see
 xref:main:guides-overview.adoc[Guides] for the how-tos. Grouped by what it is:

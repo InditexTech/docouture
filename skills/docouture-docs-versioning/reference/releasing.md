@@ -74,7 +74,52 @@ advanced or touched by this step; its own `docs/src/antora.yml` permanently keep
 released version, e.g. a docs typo caught after the tag went out) is a deliberate,
 ordinary act, not something needing a separate flag.
 
-## `docs/.release-version` after a release
+## Version sources
+
+`docs/package.json`'s `docouture.versionSource` picks where the version comes from;
+`docouture release resolve` implements all three for both workflows (release and preview).
+
+| source | version | notes |
+| --- | --- | --- |
+| `descriptor` (default) | `docs/.release-version` | the post-release bump and the git-flow sync below apply only here |
+| `github-release` | tag of the published GitHub Release, minus `docouture.versionSourcePrefix` | a merged docs-only `docs/release` PR republishes the highest published stable Release (highest SemVer, filtered by the prefix, prereleases ignored; no Release means a clear failure); no version file |
+| `tag-bump` | highest `docs/v*` tag + bump | `docs/release` patch, `docs/release-minor` minor, `docs/release-major` major (highest wins); semver-aware, prerelease tags included; the first release needs an explicit version via `workflow_dispatch`; no version file |
+
+`docouture version-source [descriptor|github-release|tag-bump] [--prefix <p>] [--version <v>]
+[--dry-run]` shows or changes it (refuses standalone sites): `descriptor` creates
+`docs/.release-version` seeded with the next patch of the latest tag, the others remove it
+(warning if it held a pending value), and `tag-bump` prints the `gh label create` commands
+for the two extra labels. Workflows read the source at run time, so none are re-rendered, but
+they run the project's installed CLI: bump `@inditextech/docouture-cli` and install first,
+then `docouture upgrade` (writes `"versionSource": "descriptor"` where missing), then
+optionally `docouture version-source`. `docouture doctor` shows the active source and warns
+about a stray or missing `.release-version` and about a CLI without `release resolve`.
+
+The preview comment follows the source: `descriptor` reads the file (no install),
+`github-release` shows the version a docs-only PR would republish (or says the docs follow the code release when the PR also has `release-type/*`), and `tag-bump`
+shows the version released if the PR merged now (it can change if another release lands
+first). Under `tag-bump`, a run started by a published GitHub Release has no PR labels, so it
+bumps patch; use `workflow_dispatch` with an explicit version for a minor or major bump there.
+
+### Which trigger releases what
+
+"Code release" = the PR has `release-type/*` (no `skip-release`) and the code release publishes a GitHub Release.
+
+| scenario | `github-release` | `tag-bump` | `descriptor` (default) |
+| --- | --- | --- | --- |
+| PR with code + docs | not released on merge; on the Release, docs released at that Release's tag | not released on merge; on the Release, latest `docs/v*` tag + patch (a Release event has no labels) | not released on merge; on the Release, version in `docs/.release-version` |
+| PR with only docs (`docs/release`) | released on merge: republishes the highest published stable Release; fails if none qualifies | released on merge: latest `docs/v*` + the label's bump (`docs/release` patch, `-minor`, `-major`) | released on merge at `docs/.release-version`, then the file is bumped forward |
+| manual (`workflow_dispatch`) | version typed in the form | version typed in the form (the only way to cut the first release or a non-patch bump after a Release event) | version typed in the form; no bump on a republish |
+
+Under `github-release` the workflow lists the non-draft, non-prerelease Releases and
+`docouture release resolve --releases` filters by `versionSourcePrefix`, ignores non-SemVer
+and SemVer-prerelease tags and picks the highest. The prefix applies to the *Release* tags
+(input, e.g. `my-lib@1.4.1`), never to the `docs/v*` tags the workflow creates (output). With
+no prefix only plain SemVer Release tags (`1.4.1`) count and prefixed ones are ignored, so
+declare the prefix when Release tags carry one; this repo's own Releases are plain (`1.4.0`),
+so it sets none. The tag is force-recreated; no descriptor bump or git-flow sync.
+
+## `docs/.release-version` after a release (`descriptor` only)
 
 Nothing clears it — it's bumped forward instead, except on a republish. On a genuine
 forward release (the target tag was new), a final step in the workflow advances the file

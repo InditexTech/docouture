@@ -192,3 +192,7 @@ antora:
     # latter. See changelog-pages.js's own header comment.
     - require: '@inditextech/docouture-antora-extensions'
       changelog_path: ../../CHANGELOG.md
+      # On by default: every version also publishes agent-ready artifacts under
+      # `_agent/`, and `llms.txt` links to them. Uncomment to turn all of that
+      # off, page metadata checks included.
+      # agent_docs: false

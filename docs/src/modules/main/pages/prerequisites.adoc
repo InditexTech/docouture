@@ -1,4 +1,6 @@
 = Prerequisites
+:page-kind: tutorial
+:description: What must be true before scaffolding a site, and before a scaffolded site builds and publishes.
 
 What has to be true before scaffolding a site, and — separately — before a scaffolded
 site can actually publish to a live URL.

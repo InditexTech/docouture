@@ -1,4 +1,6 @@
 = Landing page modifications
+:page-kind: guide
+:description: Customize the ROOT landing page: the hero, its page attributes and the blocks the home layout renders.
 
 The landing page (`ROOT/pages/index.adoc`) is the one page rendered through the UI
 bundle's `home` layout (`:page-layout: home`). The layout itself builds only the hero

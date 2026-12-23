@@ -1,4 +1,6 @@
 = Adding a page
+:page-kind: guide
+:description: Create an AsciiDoc page under a module's pages directory and add it to the module's navigation.
 
 Create an https://asciidoc.org[AsciiDoc] file under a module's `pages/` directory, then
 add it to that module's `nav.adoc` so it's reachable:

@@ -1,4 +1,6 @@
 = Architecture
+:page-kind: concept
+:description: How docouture turns a git repository into a themed, versioned Antora documentation site: its packages and how they fit together.
 
 docouture turns a git repository into a themed https://antora.org[Antora] documentation
 site. It has no engine of its own — it wires together an existing content pipeline

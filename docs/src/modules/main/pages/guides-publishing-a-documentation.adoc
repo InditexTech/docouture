@@ -1,4 +1,6 @@
 = Publishing a documentation
+:page-kind: guide
+:description: The workflows docouture new scaffolds to build, verify and publish the documentation site.
 
 `docouture new` already scaffolds two workflows that build the site and run
 `docouture publish gh-pages`:

@@ -56,5 +56,8 @@
   "analytics": false,
   "tui": {
     "enabled": false
+  },
+  "affected": {
+    "legacy": true
   }
 }

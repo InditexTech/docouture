@@ -1,4 +1,6 @@
 = v1.1.1
+:page-kind: release-notes
+:description: docouture 1.1.1: a release-type guard fix in the docs release workflow.
 
 [.lead]
 A single workflow fix for v1.1.0. Existing sites only get it by running

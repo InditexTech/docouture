@@ -1,4 +1,6 @@
 = Changelog
+:page-kind: release-notes
+:description: docouture's own Keep a Changelog record of every change, generated from code/CHANGELOG.md.
 
 docouture's own changelog is `code/CHANGELOG.md` in the
 https://github.com/InditexTech/docouture[source repository] — the unabridged,

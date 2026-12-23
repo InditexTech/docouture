@@ -5,12 +5,45 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Each entry is `- [#PR_ID](PR_URL) PR_NAME`, where `PR_NAME` matches the title of the
-GitHub issue that tracks the change (see the `changelog` skill for the full convention:
-which GitHub label maps to which section below, and why some merged PRs carry no entry
-at all).
+The `[Unreleased]` entries are generated at release time from the issues that merged
+PRs close, so do not edit them by hand. Each entry is `- [#ISSUE_ID](ISSUE_URL) ISSUE_TITLE`
+and its section comes from the issue's `kind/*` label (see the `changelog` skill for the
+full convention, including why some issues produce no entry at all). Entries below
+`[1.3.2]` predate this and link the PR that shipped the change.
 
 ## [Unreleased]
+
+## [1.6.0] - 2026-12-22
+
+### Added
+
+- [#329](https://github.com/InditexTech/docouture/issues/329) \[seo] /latest/ alias pages are missing from sitemap.xml
+
+## [1.5.0] - 2026-12-02
+
+### Added
+
+- [#321](https://github.com/InditexTech/docouture/issues/321) \[indexing] Publish per-page Markdown, chunks and a page manifest for coding agents
+
+### Fixed
+
+- [#319](https://github.com/InditexTech/docouture/issues/319) \[indexing] llms.txt and llms-full.txt merge all versions; code fences lose their language
+
+## [1.4.1] - 2026-11-12
+
+### Added
+
+- [#313](https://github.com/InditexTech/docouture/issues/313) \[cli] github-release: let a docs-only PR (docs/release) republish the docs at the latest Release
+
+## [1.4.0] - 2026-11-11
+
+### Added
+
+- [#299](https://github.com/InditexTech/docouture/issues/299) Pluggable docs version resolvers: descriptor, github-release, tag-bump
+
+### Fixed
+
+- [#298](https://github.com/InditexTech/docouture/issues/298) docouture-release: bump release descriptor rejected (GH013) when the App token is narrowed
 
 ## [1.3.2] - 2026-10-27
 
@@ -155,18 +188,15 @@ at all).
 - [#47](https://github.com/InditexTech/docouture/pull/47) \[internal] migrate Weave.js content to example package
 - [#33](https://github.com/InditexTech/docouture/pull/33) \[skills] Correct the iop-ds-components skill against the shipped package
 
-[Unreleased]: https://github.com/InditexTech/docouture/compare/1.3.2...HEAD
-
+[Unreleased]: https://github.com/InditexTech/docouture/compare/1.6.0...HEAD
+[1.6.0]: https://github.com/InditexTech/docouture/compare/1.5.0...1.6.0
+[1.5.0]: https://github.com/InditexTech/docouture/compare/1.4.1...1.5.0
+[1.4.1]: https://github.com/InditexTech/docouture/compare/1.4.0...1.4.1
+[1.4.0]: https://github.com/InditexTech/docouture/compare/1.3.2...1.4.0
 [1.3.2]: https://github.com/InditexTech/docouture/compare/1.3.1...1.3.2
-
 [1.3.1]: https://github.com/InditexTech/docouture/compare/1.3.0...1.3.1
-
 [1.3.0]: https://github.com/InditexTech/docouture/compare/1.2.0...1.3.0
-
 [1.2.0]: https://github.com/InditexTech/docouture/compare/1.1.1...1.2.0
-
 [1.1.1]: https://github.com/InditexTech/docouture/compare/1.1.0...1.1.1
-
 [1.1.0]: https://github.com/InditexTech/docouture/compare/1.0.0...1.1.0
-
 [1.0.0]: https://github.com/InditexTech/docouture/releases/tag/1.0.0

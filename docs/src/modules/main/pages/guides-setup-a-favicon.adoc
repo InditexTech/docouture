@@ -1,4 +1,6 @@
 = Setup a favicon
+:page-kind: guide
+:description: Set the browser tab icon through site.keys.favicon in antora-playbook.yml.
 
 The browser tab icon is a `site.keys.favicon` value in `antora-playbook.yml`, served
 from a file under `ui.supplemental_files`:

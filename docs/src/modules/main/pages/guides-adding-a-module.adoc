@@ -1,4 +1,6 @@
 = Adding a module
+:page-kind: guide
+:description: Add a module to a scaffolded site beyond the default ROOT and main, and wire it into the navigation.
 
 A scaffolded site starts with two modules: `ROOT` (the landing page only) and `main`
 (everything else). Add a module when a section of the site earns its own switchable

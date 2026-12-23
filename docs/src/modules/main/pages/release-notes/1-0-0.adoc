@@ -1,4 +1,6 @@
 = v1.0.0
+:page-kind: release-notes
+:description: docouture 1.0.0: scaffold, version, theme and publish a documentation site from the repository it documents.
 
 image::v1.0.0-release-notes-hero.jpg[Pipeline diagram showing docouture's four stages — scaffold, version, theme/search/diagrams, publish — turning scattered source documents into a published, versioned documentation site,role=text-center]
 

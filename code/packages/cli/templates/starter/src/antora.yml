@@ -83,3 +83,14 @@ footer:
           url: ROOT:index.adoc
         - text: Getting started
           url: main:getting-started.adoc
+
+# Page kinds beyond the defaults (concept, tutorial, guide, reference,
+# migration, release-notes, faq, contributing), read by
+# @inditextech/docouture-antora-extensions. A page declares its kind with
+# `:page-kind: <kind>` in its header, and an unknown kind fails the build. A
+# kind declared by any version of this component is accepted in every version
+# of it. Left commented out: the defaults cover a new site until a page needs
+# another kind.
+# agent:
+#   kinds:
+#     - api

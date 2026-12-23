@@ -1,6 +1,6 @@
 {
   "name": "@inditextech/docouture-antora-extensions",
-  "version": "1.3.2",
+  "version": "1.6.0",
   "description": "Antora pipeline extensions shared by docouture documentation sites — per-module navigation metadata (nav_modules)",
   "repository": {
     "type": "git",
@@ -9,6 +9,12 @@
   },
   "license": "SEE LICENSE IN NOTICE",
   "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./html-to-markdown": "./lib/html-to-markdown.js",
+    "./resources/*": "./resources/*",
+    "./package.json": "./package.json"
+  },
   "files": [
     "index.js",
     "lib",
@@ -31,7 +37,7 @@
     "@shikijs/langs": "~4.4.0",
     "@shikijs/themes": "~4.4.0",
     "handlebars": "~4.7.10",
-    "node-html-parser": "^9.0.1",
+    "node-html-parser": "^9.0.20",
     "shiki": "~4.4.0"
   },
   "devDependencies": {

@@ -108,24 +108,23 @@ npx skills@latest add InditexTech/docouture --all
   that must agree, the home-page vs. content-page patterns, and how a site grows beyond
   its default `ROOT` + `main` modules.
 - **`docouture-docs-versioning`** — only relevant when this site was scaffolded with
-  `--mode versioned`: cutting releases, `docouture version`, and `docs/.release-version`.
+  `--mode versioned`: cutting releases, `docouture version`, `docs/.release-version` and the
+  alternative version sources (`docouture version-source`).
 
 <!-- docouture:end -->
 
-## CHANGELOG entries — critical rule (do not get this wrong again)
+## CHANGELOG entries — do not hand-edit
 
-`skip-release` does **NOT** mean "no CHANGELOG entry". It only blocks the version bump.
-The **only** labels that mean no entry are `kind/internal`/`kind/epic` alone (checked on
-the PR, else on the issue it closes). A `skip-release` PR whose issue is
-`kind/enhancement`/`kind/bug`/`kind/documentation`/`kind/deprecated`/`kind/removed`/
-`kind/security` still needs its `- [#PR](URL) title` line in `code/CHANGELOG.md`'s
-`[Unreleased]` — **unless the PR itself** (not the issue) also carries `skip-changelog`,
-a deliberate per-PR override: unlike `kind/internal`/`kind/epic` (which say the change has
-no user-facing effect), `skip-changelog` says the change is real but the merger is
-consciously choosing not to give it its own entry, and it wins even over a real `kind/*`
-category. Full rules: `.opencode/skills/changelog/SKILL.md` — but if that skill's own tool
-output ever contradicts this paragraph or the file on disk, trust this file and the actual
-file/`.github/workflows/code-npm_node-pr-verify.yml`, not the tool output.
+`code/CHANGELOG.md`'s `[Unreleased]` entries are generated at release time from the issues
+that merged PRs close (`.github/scripts/changelog-from-prs.mjs`). Do not add entries by
+hand. Every PR must close an issue (`Closes #N` or the Development sidebar; a plain `#N`
+does not count) — the entry is `- [#N](issue URL) <issue title>`, in the section given by
+the issue's `kind/*` label. `kind/internal`/`kind/epic` always means no entry, even with another `kind/*` label. `skip-release`
+(and Dependabot) exempt a PR from needing an issue but do **not** stop an issue it does
+close from getting its entry. `skip-changelog` no longer exists and has no effect. To change
+an entry's wording, edit the issue title. Full rules:
+`.opencode/skills/changelog/SKILL.md` — if that skill ever contradicts this paragraph or
+the script, trust the script and `.github/workflows/code-changelog-check.yml`.
 
 ## GitHub issue titles — critical rule (do not get this wrong again)
 
@@ -146,7 +145,7 @@ issue belongs to.
 | index.adoc (home)                        | manual (hand-written)                                                                 | —       |
 | reference-cli.adoc                       | `code/packages/cli/src/bin.ts` (COMMAND_INFO) + `src/commands/*.ts`                    | current |
 | reference-antora-playbook-configuration.adoc | `code/packages/cli/templates/starter/antora-playbook.yml`                          | current |
-| reference-antora-descriptor-configuration.adoc | `code/packages/cli/templates/starter/src/antora.yml` + `antora-extensions/lib/{nav-modules,footer,llms-txt}.js` | current |
+| reference-antora-descriptor-configuration.adoc | `code/packages/cli/templates/starter/src/antora.yml` + `antora-extensions/lib/{nav-modules,footer,llms-txt,agent-docs,page-metadata}.js` | current |
 | reference-ui-bundle.adoc                 | `code/packages/ui-bundle/src/partials/*`, `src/js/*`                                    | current |
 | reference-integrations.adoc              | `code/packages/antora-extensions/lib/*.js`, `code/packages/asciidoc-extensions/lib/*.js` | current |
 | reference-custom-asciidoc-components.adoc | `code/packages/asciidoc-extensions/lib/*.js` (via the starter's own `components.adoc`) | current |
@@ -154,6 +153,10 @@ issue belongs to.
 | structure.adoc                           | `code/README.md`, workspace `packages/` layout                                          | current |
 | guides-branching-model.adoc              | `code/packages/cli/templates/workflows/*.yml`                                          | current |
 | guides-releasing-a-documentation.adoc    | `code/packages/cli/templates/workflows/docouture-release.yml`, `docouture-release-preview.yml` | current |
+| release-notes/1-6-0.adoc (v1.6.0 entry)  | manual (hand-written: opt-in `/latest/` sitemap entries) | current |
+| release-notes/1-5-0.adoc (v1.5.0 entry)  | manual (hand-written: agent-ready artifacts, page metadata, exports map and upgrade steps) | current |
+| release-notes/1-4-1.adoc (v1.4.1 entry)  | manual (hand-written: github-release docs-only republish, `--releases` flag) | current |
+| release-notes/1-4-0.adoc (v1.4.0 entry)  | manual (hand-written: version sources, upgrade order, limitations) | current |
 | release-notes/1-3-2.adoc (v1.3.2 entry)  | manual (hand-written: combined-release preview wording and upgrade steps) | current |
 | release-notes/1-3-1.adoc (v1.3.1 entry)  | manual (hand-written: handlebars security floor and upgrade steps) | current |
 | release-notes/1-3-0.adoc (v1.3.0 entry)  | manual (hand-written: check-links removal and upgrade checklist) | current |
